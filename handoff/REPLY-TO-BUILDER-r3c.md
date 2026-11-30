@@ -106,7 +106,9 @@ not on a crate choice. Confirm you have read them and that your benchmark plan
 ## 6. Repo head, and what to send next
 
 ```
-repo head          3476dfd...   (this commit: contract patch + count fix)
+repo head          the latest commit on main; the contract patch is in 3476dfd
+                   (this note is committed after it, so trust main, not a SHA
+                   printed in this file)
 BUILD-PACKAGE.zip  rebuilt, 1.38 MB
 ```
 
