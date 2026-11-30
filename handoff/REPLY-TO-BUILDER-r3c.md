@@ -106,7 +106,7 @@ not on a crate choice. Confirm you have read them and that your benchmark plan
 ## 6. Repo head, and what to send next
 
 ```
-repo head          3d1c0f9...   (this commit: contract patch + count fix)
+repo head          3476dfd...   (this commit: contract patch + count fix)
 BUILD-PACKAGE.zip  rebuilt, 1.38 MB
 ```
 
