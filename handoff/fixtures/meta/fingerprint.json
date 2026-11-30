@@ -1,0 +1,55 @@
+{
+ "generated": "2026-11-30T16:50:17.194Z",
+ "revision": "B",
+ "revisionNote": "B adds code/aggregate.js, code/bars-store.js, code/replay-store.js, code/study-cache.js and code/feed-*.js so tv-agg.js loads without shims and the store fold is present. Data files (bars, series, tables, stores, pine, traces, tests) are unchanged from revision A.",
+ "bars": 60156,
+ "series": 35,
+ "tables": [
+  [
+   "bar_meta",
+   23
+  ],
+  [
+   "bars",
+   60156
+  ],
+  [
+   "blobs",
+   131
+  ],
+  [
+   "drawings",
+   14
+  ],
+  [
+   "resources",
+   300
+  ],
+  [
+   "schema_meta",
+   1
+  ],
+  [
+   "script_versions",
+   5
+  ],
+  [
+   "scripts",
+   25
+  ],
+  [
+   "sessions",
+   0
+  ],
+  [
+   "study_cache",
+   26
+  ],
+  [
+   "users",
+   1
+  ]
+ ],
+ "pineSources": 162,
+ "registryScripts": 165
+}

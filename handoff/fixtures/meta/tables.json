@@ -1,0 +1,142 @@
+[
+ {
+  "table": "bar_meta",
+  "rows": 23,
+  "columns": [
+   "symbol",
+   "tf",
+   "first_t",
+   "last_t",
+   "gap_json",
+   "updated_at"
+  ]
+ },
+ {
+  "table": "bars",
+  "rows": 60156,
+  "columns": [
+   "symbol",
+   "tf",
+   "t",
+   "o",
+   "h",
+   "l",
+   "c",
+   "v",
+   "src"
+  ]
+ },
+ {
+  "table": "blobs",
+  "rows": 131,
+  "columns": [
+   "id",
+   "owner_id",
+   "mime",
+   "bytes",
+   "storage_key",
+   "created_at"
+  ]
+ },
+ {
+  "table": "drawings",
+  "rows": 14,
+  "columns": [
+   "id",
+   "owner_id",
+   "layout_id",
+   "storage_key",
+   "symbol",
+   "data",
+   "updated_at",
+   "deleted_at"
+  ]
+ },
+ {
+  "table": "resources",
+  "rows": 300,
+  "columns": [
+   "id",
+   "owner_id",
+   "type",
+   "external_id",
+   "name",
+   "data",
+   "version",
+   "created_at",
+   "updated_at",
+   "deleted_at"
+  ]
+ },
+ {
+  "table": "schema_meta",
+  "rows": 1,
+  "columns": [
+   "key",
+   "value"
+  ]
+ },
+ {
+  "table": "script_versions",
+  "rows": 5,
+  "columns": [
+   "id",
+   "script_id",
+   "version",
+   "source",
+   "metainfo",
+   "created_at"
+  ]
+ },
+ {
+  "table": "scripts",
+  "rows": 25,
+  "columns": [
+   "id",
+   "owner_id",
+   "script_id_part",
+   "name",
+   "title",
+   "kind",
+   "created_at",
+   "updated_at",
+   "deleted_at"
+  ]
+ },
+ {
+  "table": "sessions",
+  "rows": 0,
+  "columns": [
+   "token",
+   "user_id",
+   "created_at",
+   "expires_at"
+  ]
+ },
+ {
+  "table": "study_cache",
+  "rows": 26,
+  "columns": [
+   "script_key",
+   "symbol",
+   "tf",
+   "inputs_hash",
+   "last_bar_t",
+   "plots_json",
+   "state_json",
+   "updated_at"
+  ]
+ },
+ {
+  "table": "users",
+  "rows": 1,
+  "columns": [
+   "id",
+   "username",
+   "email",
+   "password_hash",
+   "created_at",
+   "deleted_at"
+  ]
+ }
+]

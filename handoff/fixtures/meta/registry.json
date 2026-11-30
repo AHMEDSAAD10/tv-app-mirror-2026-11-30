@@ -1,0 +1,662 @@
+[
+ {
+  "file": "24-hour-volume.js",
+  "bytes": 94350
+ },
+ {
+  "file": "abandoned-baby-bearish.js",
+  "bytes": 89813
+ },
+ {
+  "file": "abandoned-baby-bullish.js",
+  "bytes": 89467
+ },
+ {
+  "file": "accumulation-distribution.js",
+  "bytes": 81789
+ },
+ {
+  "file": "advance-decline-line.js",
+  "bytes": 78126
+ },
+ {
+  "file": "advance-decline-ratio-bars.js",
+  "bytes": 79777
+ },
+ {
+  "file": "advance-decline-ratio.js",
+  "bytes": 77992
+ },
+ {
+  "file": "all-candlestick-patterns.js",
+  "bytes": 161787
+ },
+ {
+  "file": "arnaud-legoux-moving-average.js",
+  "bytes": 79437
+ },
+ {
+  "file": "aroon-oscillator.js",
+  "bytes": 81120
+ },
+ {
+  "file": "aroon.js",
+  "bytes": 79270
+ },
+ {
+  "file": "auto-fib-extension.js",
+  "bytes": 139189
+ },
+ {
+  "file": "auto-fib-retracement.js",
+  "bytes": 122665
+ },
+ {
+  "file": "auto-pitchfork.js",
+  "bytes": 124791
+ },
+ {
+  "file": "average-daily-range.js",
+  "bytes": 78346
+ },
+ {
+  "file": "average-directional-index.js",
+  "bytes": 79926
+ },
+ {
+  "file": "average-true-range.js",
+  "bytes": 82644
+ },
+ {
+  "file": "awesome-oscillator.js",
+  "bytes": 90108
+ },
+ {
+  "file": "balance-of-power.js",
+  "bytes": 78187
+ },
+ {
+  "file": "bbtrend.js",
+  "bytes": 95548
+ },
+ {
+  "file": "bollinger-bands-b.js",
+  "bytes": 85756
+ },
+ {
+  "file": "bollinger-bands.js",
+  "bytes": 86847
+ },
+ {
+  "file": "bollinger-bandwidth.js",
+  "bytes": 86300
+ },
+ {
+  "file": "bollinger-bars.js",
+  "bytes": 78852
+ },
+ {
+  "file": "bull-bear-power.js",
+  "bytes": 79139
+ },
+ {
+  "file": "chaikin-money-flow.js",
+  "bytes": 83200
+ },
+ {
+  "file": "chaikin-oscillator.js",
+  "bytes": 82596
+ },
+ {
+  "file": "chande-kroll-stop.js",
+  "bytes": 80445
+ },
+ {
+  "file": "chande-momentum-oscillator.js",
+  "bytes": 80357
+ },
+ {
+  "file": "chandelier-exit.js",
+  "bytes": 80140
+ },
+ {
+  "file": "chop-zone.js",
+  "bytes": 79918
+ },
+ {
+  "file": "choppiness-index.js",
+  "bytes": 84225
+ },
+ {
+  "file": "commodity-channel-index.js",
+  "bytes": 92811
+ },
+ {
+  "file": "connors-rsi.js",
+  "bytes": 85305
+ },
+ {
+  "file": "coppock-curve.js",
+  "bytes": 79148
+ },
+ {
+  "file": "correlation-coefficient.js",
+  "bytes": 83905
+ },
+ {
+  "file": "cumulative-volume-delta.js",
+  "bytes": 95881
+ },
+ {
+  "file": "cumulative-volume-index.js",
+  "bytes": 79101
+ },
+ {
+  "file": "dark-cloud-cover-bearish.js",
+  "bytes": 89953
+ },
+ {
+  "file": "detrended-price-oscillator.js",
+  "bytes": 79741
+ },
+ {
+  "file": "directional-movement-index.js",
+  "bytes": 81408
+ },
+ {
+  "file": "doji-neutral.js",
+  "bytes": 87290
+ },
+ {
+  "file": "doji-star-bearish.js",
+  "bytes": 89170
+ },
+ {
+  "file": "doji-star-bullish.js",
+  "bytes": 89170
+ },
+ {
+  "file": "donchian-channels.js",
+  "bytes": 84248
+ },
+ {
+  "file": "double-exponential-moving-average.js",
+  "bytes": 78853
+ },
+ {
+  "file": "downside-tasuki-gap-bearish.js",
+  "bytes": 89939
+ },
+ {
+  "file": "dragonfly-doji-bullish.js",
+  "bytes": 87169
+ },
+ {
+  "file": "ease-of-movement.js",
+  "bytes": 82411
+ },
+ {
+  "file": "elder-039-s-force-index.js",
+  "bytes": 82253
+ },
+ {
+  "file": "engulfing-bearish.js",
+  "bytes": 89367
+ },
+ {
+  "file": "engulfing-bullish.js",
+  "bytes": 89377
+ },
+ {
+  "file": "envelope.js",
+  "bytes": 84461
+ },
+ {
+  "file": "evening-doji-star-bearish.js",
+  "bytes": 90060
+ },
+ {
+  "file": "evening-star-bearish.js",
+  "bytes": 89843
+ },
+ {
+  "file": "exponential-moving-average.js",
+  "bytes": 91685
+ },
+ {
+  "file": "falling-three-methods-bearish.js",
+  "bytes": 90819
+ },
+ {
+  "file": "falling-window-bearish.js",
+  "bytes": 89333
+ },
+ {
+  "file": "fisher-transform.js",
+  "bytes": 82228
+ },
+ {
+  "file": "gaps.js",
+  "bytes": 106835
+ },
+ {
+  "file": "gravestone-doji-bearish.js",
+  "bytes": 87085
+ },
+ {
+  "file": "hammer-bullish.js",
+  "bytes": 88804
+ },
+ {
+  "file": "hanging-man-bearish.js",
+  "bytes": 88926
+ },
+ {
+  "file": "harami-bearish.js",
+  "bytes": 89134
+ },
+ {
+  "file": "harami-bullish.js",
+  "bytes": 89149
+ },
+ {
+  "file": "harami-cross-bearish.js",
+  "bytes": 89463
+ },
+ {
+  "file": "harami-cross-bullish.js",
+  "bytes": 89355
+ },
+ {
+  "file": "historical-volatility.js",
+  "bytes": 78503
+ },
+ {
+  "file": "hull-moving-average.js",
+  "bytes": 78742
+ },
+ {
+  "file": "ichimoku-cloud.js",
+  "bytes": 89349
+ },
+ {
+  "file": "inverted-hammer-bullish.js",
+  "bytes": 88927
+ },
+ {
+  "file": "kaufman-039-s-adaptive-moving-average.js",
+  "bytes": 81761
+ },
+ {
+  "file": "keltner-channels.js",
+  "bytes": 86379
+ },
+ {
+  "file": "kicking-bearish.js",
+  "bytes": 87878
+ },
+ {
+  "file": "kicking-bullish.js",
+  "bytes": 88059
+ },
+ {
+  "file": "klinger-oscillator.js",
+  "bytes": 82314
+ },
+ {
+  "file": "know-sure-thing.js",
+  "bytes": 83369
+ },
+ {
+  "file": "least-squares-moving-average.js",
+  "bytes": 79016
+ },
+ {
+  "file": "linear-regression-channel.js",
+  "bytes": 95031
+ },
+ {
+  "file": "long-lower-shadow-bullish.js",
+  "bytes": 87273
+ },
+ {
+  "file": "long-upper-shadow-bearish.js",
+  "bytes": 87278
+ },
+ {
+  "file": "marubozu-black-bearish.js",
+  "bytes": 87432
+ },
+ {
+  "file": "marubozu-white-bullish.js",
+  "bytes": 87426
+ },
+ {
+  "file": "mass-index.js",
+  "bytes": 79099
+ },
+ {
+  "file": "mcginley-dynamic.js",
+  "bytes": 78650
+ },
+ {
+  "file": "median.js",
+  "bytes": 85357
+ },
+ {
+  "file": "momentum.js",
+  "bytes": 78679
+ },
+ {
+  "file": "money-flow-index.js",
+  "bytes": 83123
+ },
+ {
+  "file": "moon-phases.js",
+  "bytes": 100805
+ },
+ {
+  "file": "morning-doji-star-bullish.js",
+  "bytes": 90207
+ },
+ {
+  "file": "morning-star-bullish.js",
+  "bytes": 89965
+ },
+ {
+  "file": "moving-average-convergence-divergence.js",
+  "bytes": 84083
+ },
+ {
+  "file": "moving-average-crossover.js",
+  "bytes": 80224
+ },
+ {
+  "file": "moving-average-ribbon.js",
+  "bytes": 89536
+ },
+ {
+  "file": "multi-time-period-charts.js",
+  "bytes": 94108
+ },
+ {
+  "file": "my-buy-signals.js",
+  "bytes": 93184
+ },
+ {
+  "file": "negative-volume-index.js",
+  "bytes": 79367
+ },
+ {
+  "file": "net-volume.js",
+  "bytes": 93570
+ },
+ {
+  "file": "on-balance-volume.js",
+  "bytes": 90852
+ },
+ {
+  "file": "on-neck-bearish.js",
+  "bytes": 89276
+ },
+ {
+  "file": "open-interest.js",
+  "bytes": 82596
+ },
+ {
+  "file": "parabolic-sar.js",
+  "bytes": 78450
+ },
+ {
+  "file": "percentage-volume-oscillator.js",
+  "bytes": 83510
+ },
+ {
+  "file": "performance.js",
+  "bytes": 105531
+ },
+ {
+  "file": "piercing-bullish.js",
+  "bytes": 89775
+ },
+ {
+  "file": "pivot-points-high-low.js",
+  "bytes": 81185
+ },
+ {
+  "file": "pivot-points-standard.js",
+  "bytes": 117629
+ },
+ {
+  "file": "positive-volume-index.js",
+  "bytes": 79367
+ },
+ {
+  "file": "price-momentum-oscillator.js",
+  "bytes": 83661
+ },
+ {
+  "file": "price-oscillator.js",
+  "bytes": 83615
+ },
+ {
+  "file": "price-target.js",
+  "bytes": 91652
+ },
+ {
+  "file": "price-volume-trend.js",
+  "bytes": 81522
+ },
+ {
+  "file": "pring-039-s-special-k.js",
+  "bytes": 81968
+ },
+ {
+  "file": "rank-correlation-index.js",
+  "bytes": 92618
+ },
+ {
+  "file": "rate-of-change.js",
+  "bytes": 79275
+ },
+ {
+  "file": "rci-ribbon.js",
+  "bytes": 85930
+ },
+ {
+  "file": "relative-strength-index.js",
+  "bytes": 101658
+ },
+ {
+  "file": "relative-vigor-index.js",
+  "bytes": 80800
+ },
+ {
+  "file": "relative-volatility-index.js",
+  "bytes": 93205
+ },
+ {
+  "file": "relative-volume-at-time.js",
+  "bytes": 117140
+ },
+ {
+  "file": "rising-three-methods-bullish.js",
+  "bytes": 90778
+ },
+ {
+  "file": "rising-window-bullish.js",
+  "bytes": 89286
+ },
+ {
+  "file": "rob-booker-ziv-ghost-pivots.js",
+  "bytes": 84045
+ },
+ {
+  "file": "rsi-divergence-indicator.js",
+  "bytes": 98972
+ },
+ {
+  "file": "seasonality.js",
+  "bytes": 124930
+ },
+ {
+  "file": "shooting-star-bearish.js",
+  "bytes": 88855
+ },
+ {
+  "file": "simple-moving-average.js",
+  "bytes": 91637
+ },
+ {
+  "file": "smi-ergodic-indicator.js",
+  "bytes": 80078
+ },
+ {
+  "file": "smi-ergodic-oscillator.js",
+  "bytes": 79446
+ },
+ {
+  "file": "smoothed-moving-average.js",
+  "bytes": 78970
+ },
+ {
+  "file": "spinning-top-black-neutral.js",
+  "bytes": 87372
+ },
+ {
+  "file": "spinning-top-white-neutral.js",
+  "bytes": 87409
+ },
+ {
+  "file": "stochastic-momentum-index.js",
+  "bytes": 86697
+ },
+ {
+  "file": "stochastic-rsi.js",
+  "bytes": 85650
+ },
+ {
+  "file": "stochastic.js",
+  "bytes": 85026
+ },
+ {
+  "file": "supertrend.js",
+  "bytes": 84871
+ },
+ {
+  "file": "technical-ratings.js",
+  "bytes": 130822
+ },
+ {
+  "file": "three-black-crows-bearish.js",
+  "bytes": 88740
+ },
+ {
+  "file": "three-white-soldiers-bullish.js",
+  "bytes": 88776
+ },
+ {
+  "file": "time-weighted-average-price.js",
+  "bytes": 82782
+ },
+ {
+  "file": "trading-sessions.js",
+  "bytes": 111277
+ },
+ {
+  "file": "trend-strength-index.js",
+  "bytes": 85265
+ },
+ {
+  "file": "tri-star-bearish.js",
+  "bytes": 89582
+ },
+ {
+  "file": "tri-star-bullish.js",
+  "bytes": 89696
+ },
+ {
+  "file": "triple-exponential-moving-average.js",
+  "bytes": 78575
+ },
+ {
+  "file": "trix.js",
+  "bytes": 78730
+ },
+ {
+  "file": "true-strength-index.js",
+  "bytes": 80830
+ },
+ {
+  "file": "tweezer-bottom-bullish.js",
+  "bytes": 89646
+ },
+ {
+  "file": "tweezer-top-bearish.js",
+  "bytes": 89569
+ },
+ {
+  "file": "ulcer-index.js",
+  "bytes": 81147
+ },
+ {
+  "file": "ultimate-oscillator.js",
+  "bytes": 80608
+ },
+ {
+  "file": "up-down-volume.js",
+  "bytes": 98417
+ },
+ {
+  "file": "upside-tasuki-gap-bullish.js",
+  "bytes": 89880
+ },
+ {
+  "file": "visible-average-price.js",
+  "bytes": 90499
+ },
+ {
+  "file": "volatility-stop.js",
+  "bytes": 83527
+ },
+ {
+  "file": "volume-delta.js",
+  "bytes": 94806
+ },
+ {
+  "file": "volume-weighted-average-price.js",
+  "bytes": 111365
+ },
+ {
+  "file": "volume-weighted-moving-average.js",
+  "bytes": 79204
+ },
+ {
+  "file": "vortex-indicator.js",
+  "bytes": 80040
+ },
+ {
+  "file": "weighted-moving-average.js",
+  "bytes": 79164
+ },
+ {
+  "file": "williams-alligator.js",
+  "bytes": 82447
+ },
+ {
+  "file": "williams-fractal.js",
+  "bytes": 83384
+ },
+ {
+  "file": "williams-percent-range.js",
+  "bytes": 83681
+ },
+ {
+  "file": "woodies-cci.js",
+  "bytes": 82876
+ },
+ {
+  "file": "zigzag.js",
+  "bytes": 84484
+ }
+]

@@ -29,6 +29,11 @@ Read this file first. It tells you what to read next, in what order, and what
 
 Rule: if `build-brief.md` and any other document disagree, **build-brief wins**.
 
+Rule: entries 1, 2, 3 and 6-10 are in `handoff/specs/`. Entries 4, 5, 11, 12, 13
+are vendor dumps and exist **only inside `BUILD-PACKAGE.zip` / `PARITY-FIXTURES.zip`**
+under `vendor/`. They are not in the repository, and no gate may be declared
+unverifiable because of that: open the zip.
+
 You do not need to read the six earlier exploratory documents
 (`application-structure-language-map.md` and the anatomy/contract pair above
 are optional reference; the blueprint is required only for dependency lists).
@@ -223,8 +228,15 @@ No phase is reported complete without its numbers.
 
 ## 10. What already exists in this folder
 
+In the repository (`handoff/`), the ten documents:
+
 ```
+BUILDER-HANDOFF.md                            this file
+REPO-ACCESS.md                                clone and token mechanics
+REPLY-TO-VERIFIER-r3.md                       answers to the P0/P1 parity report
+BUILD-PACKAGE.md                              all ten documents merged, for grepping
 specs/2026-11-30-build-brief.md              27 KB    authoritative brief
+specs/2026-12-03-builder-answers.md          normative rulings, read second
 specs/2026-12-02-source-to-rust-ledger.md    every file, every family, deletions
 specs/2026-11-30-component-handoff.md        80.9 KB   per-component, 14 sections
 specs/2026-11-30-ui-technology-map.md        28.0 KB   UI now -> Rust, canvas rules
@@ -232,17 +244,54 @@ specs/2026-11-30-rewrite-blueprint.md        18.0 KB   stack, deps, route famili
 specs/2026-11-30-full-application-contract.md 11.8 KB  coverage ledger
 specs/2026-11-30-full-application-anatomy.md 16.4 KB   file census
 specs/2026-11-30-application-structure-language-map.md 7.5 KB  language map
-specs/vendor/                                 17 files token dumps and censuses
-    index.json          3,988 vendor files: family, bytes, modules, exports
-    census.md/.json     115,573 webpack modules, 2,575 unique chunks
-    tokens-shell.md     936 tokens with light/dark pairs
-    tokens-chart.md     953 tokens
-    tools.md            74 drawing tools with property keys
-    studies.md          265 study ids
-    ui-strings.txt      19,549 English labels
-    classes.md          18,635 class prefixes
-    api-surface.json    17,137 exports
 ```
+
+Vendor dumps are **not** in `handoff/specs/`. They ship inside `BUILD-PACKAGE.zip` and
+`PARITY-FIXTURES.zip` under `vendor/`, and both zips are committed in the repo at
+`handoff/artifacts/`:
+
+```
+handoff/artifacts/BUILD-PACKAGE.zip    1.41 MB   docs/ + vendor/ (17 dumps)
+handoff/artifacts/PARITY-FIXTURES.zip  1.69 MB   code/, db/, meta/, stores/, pine/,
+                                                 tests/, traces/ — the P1-P4 oracle
+handoff/artifacts/PARITY-PINE.zip      3.42 MB   165 registry scripts, 162 .pine,
+                                                 the 4 engine files
+```
+
+The P1 inputs are also committed **uncompressed**, so a reader that cannot open a
+zip still gets them:
+
+```
+handoff/fixtures/db/bars.ndjson      60,156 rows, 7,245 KB, NDJSON, symbols sorted
+handoff/fixtures/db/schema.sql       the exact schema, WAL and FK settings
+handoff/fixtures/db/bar_meta.json    23 rows
+handoff/fixtures/meta/fingerprint.json   revision B, generated 2026-11-30T16:50:17.194Z
+handoff/fixtures/meta/series.json    35 (symbol, tf) series with first/last t
+handoff/fixtures/meta/tables.json    11 tables with row counts and columns
+handoff/fixtures/meta/registry.json  165 registry scripts with byte sizes
+handoff/fixtures/README-FIXTURES.md  what each file is and how to read it
+```
+
+The vendor dumps inside the zips:
+
+```
+vendor/index.json          3,988 vendor files: file, kind, bytes
+vendor/census.md/.json     115,573 webpack modules, 2,575 unique chunks
+vendor/tokens-shell.md     936 tokens with light/dark pairs
+vendor/tokens-chart.md     953 tokens
+vendor/tokens.json         1,771 distinct CSS custom property names
+vendor/tools.md/.json      74 drawing tools with property keys
+vendor/studies.md/.json    265 study ids
+vendor/ui-strings.txt      19,561 lines (19,549 labels, 8 split across lines)
+vendor/classes.md/.json    18,635 class prefixes, 1,500 exported
+vendor/api-surface.json    17,137 exports, 4,000 exported
+vendor/chunks-named.txt    named chunk list
+vendor/summary.md          dump provenance
+```
+
+Section 1 of the read order lists the two `vendor/tokens-*.md` files as required
+reading. Read them from `handoff/artifacts/BUILD-PACKAGE.zip`, not from
+`handoff/specs/`. Everything else in the read order is in `handoff/specs/`.
 
 Measured scale of what is being replaced: 94 MB JS in 2,575 chunks, 5.45 MB CSS,
 2,067 DOM nodes, 294 stylesheets, 1,908 CSS custom properties, 7 canvases all

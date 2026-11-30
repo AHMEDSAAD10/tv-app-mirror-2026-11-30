@@ -1,0 +1,186 @@
+[
+ {
+  "symbol": "CRYPTO:NEARUSD",
+  "tf": "1",
+  "first_t": 1795666740,
+  "last_t": 1795966680,
+  "gap_json": "[]",
+  "updated_at": 1795966707021
+ },
+ {
+  "symbol": "CRYPTO:NEARUSD",
+  "tf": "60",
+  "first_t": 1791637200,
+  "last_t": 1795955700,
+  "gap_json": "[]",
+  "updated_at": 1795955739378
+ },
+ {
+  "symbol": "CRYPTO:NEARUSD",
+  "tf": "5",
+  "first_t": 1794466800,
+  "last_t": 1795966500,
+  "gap_json": "[]",
+  "updated_at": 1795966684991
+ },
+ {
+  "symbol": "OANDA:USDCAD",
+  "tf": "1D",
+  "first_t": 1759352400,
+  "last_t": 1795730400,
+  "gap_json": "[]",
+  "updated_at": 1795955290641
+ },
+ {
+  "symbol": "OANDA:USDCAD",
+  "tf": "60",
+  "first_t": 1789938000,
+  "last_t": 1795813200,
+  "gap_json": "[]",
+  "updated_at": 1795955035907
+ },
+ {
+  "symbol": "OANDA:USDCAD",
+  "tf": "5",
+  "first_t": 1795456800,
+  "last_t": 1795816500,
+  "gap_json": "[]",
+  "updated_at": 1795955291125
+ },
+ {
+  "symbol": "OANDA:USDCAD",
+  "tf": "15",
+  "first_t": 1794391200,
+  "last_t": 1795815900,
+  "gap_json": "[]",
+  "updated_at": 1795955080803
+ },
+ {
+  "symbol": "OANDA:USDCAD",
+  "tf": "1",
+  "first_t": 1795655520,
+  "last_t": 1795816740,
+  "gap_json": "[]",
+  "updated_at": 1795955290651
+ },
+ {
+  "symbol": "CRYPTO:NEARUSD",
+  "tf": "1D",
+  "first_t": 1769817600,
+  "last_t": 1795910400,
+  "gap_json": "[]",
+  "updated_at": 1795966360964
+ },
+ {
+  "symbol": "COINBASE:BTCUSD",
+  "tf": "1",
+  "first_t": 1795883760,
+  "last_t": 1795955700,
+  "gap_json": "[]",
+  "updated_at": 1795955754323
+ },
+ {
+  "symbol": "COINBASE:BTCUSD",
+  "tf": "1D",
+  "first_t": 1770076800,
+  "last_t": 1795910400,
+  "gap_json": "[]",
+  "updated_at": 1795955754321
+ },
+ {
+  "symbol": "COINBASE:BTCUSD",
+  "tf": "5",
+  "first_t": 1795596000,
+  "last_t": 1795955700,
+  "gap_json": "[]",
+  "updated_at": 1795955754325
+ },
+ {
+  "symbol": "CRYPTO:NEARUSD",
+  "tf": "15",
+  "first_t": 1794877200,
+  "last_t": 1795956300,
+  "gap_json": "[]",
+  "updated_at": 1795956723531
+ },
+ {
+  "symbol": "COINBASE:XRPUSD",
+  "tf": "1",
+  "first_t": 1795666740,
+  "last_t": 1795968360,
+  "gap_json": "[]",
+  "updated_at": 1795968391915
+ },
+ {
+  "symbol": "CRYPTO:LINKUSD",
+  "tf": "1",
+  "first_t": 1795896120,
+  "last_t": 1795973220,
+  "gap_json": "[]",
+  "updated_at": 1795973243562
+ },
+ {
+  "symbol": "COINBASE:XRPUSD",
+  "tf": "5",
+  "first_t": 1795608600,
+  "last_t": 1795973100,
+  "gap_json": "[]",
+  "updated_at": 1795973235167
+ },
+ {
+  "symbol": "OANDA:XAUUSD",
+  "tf": "1",
+  "first_t": 1795541400,
+  "last_t": 1795808640,
+  "gap_json": "[]",
+  "updated_at": 1795971807096
+ },
+ {
+  "symbol": "OANDA:XAUUSD",
+  "tf": "5",
+  "first_t": 1795425300,
+  "last_t": 1795808400,
+  "gap_json": "[]",
+  "updated_at": 1795971821259
+ },
+ {
+  "symbol": "CRYPTO:XLMUSD",
+  "tf": "5",
+  "first_t": 1765670400,
+  "last_t": 1796024100,
+  "gap_json": "[]",
+  "updated_at": 1796024351383
+ },
+ {
+  "symbol": "CRYPTO:XLMUSD",
+  "tf": "1D",
+  "first_t": 1770076800,
+  "last_t": 1795996800,
+  "gap_json": "[]",
+  "updated_at": 1796021833937
+ },
+ {
+  "symbol": "CRYPTO:XLMUSD",
+  "tf": "15",
+  "first_t": 1794897900,
+  "last_t": 1796020200,
+  "gap_json": "[]",
+  "updated_at": 1796020464285
+ },
+ {
+  "symbol": "CRYPTO:XLMUSD",
+  "tf": "60",
+  "first_t": 1795977900,
+  "last_t": 1795977900,
+  "gap_json": "[]",
+  "updated_at": 1795978098259
+ },
+ {
+  "symbol": "INV1122657:XLM/USD",
+  "tf": "5",
+  "first_t": 1794523200,
+  "last_t": 1796043600,
+  "gap_json": "[]",
+  "updated_at": 1796043716687
+ }
+]
