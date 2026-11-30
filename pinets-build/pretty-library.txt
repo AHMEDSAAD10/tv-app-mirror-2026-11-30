@@ -1,0 +1,290 @@
+urn this._vertlines}
+lines(){
+return this._lines}
+hlines(){
+return this._hlines}
+textmarks(){
+return this._textmarks}
+shapemarks(){
+return this._shapemarks}
+backgrounds(){
+return this._backgrounds}
+polygons(){
+return this._polygons}
+trendchannels(){
+return this._trendchannels}
+hhists(){
+return this._hhists}
+ovp(){
+return this._ovp}
+dwglabels(){
+return this._dwglabels}
+dwglines(){
+return this._dwglines}
+dwgpolylines(){
+return this._dwgpolylines}
+dwgboxes(){
+return this._dwgboxes}
+dwgtables(){
+return this._dwgtables}
+dwgtablecells(){
+return this._dwgtablecells}
+dwglinefills(){
+return this._dwglinefills}
+tpos(){
+return this._tpos}
+tpoBlockSets(){
+return this._tpoBlockSets}
+tpoLevels(e){
+return this._tpoLevelGroups}
+tpoVolumeRows(e){
+return this._tpoVolumeRows}
+tpoSummaryInfo(e){
+return this._tpoSummaryInfo}
+logs(){
+return this._logs}
+performance(){
+return this._performance}
+footprints(){
+return this._footprints}
+footprintLevels(){
+return this._footprintLevels}
+hhistsByTimePointIndex(){
+return this._hhistsByTimePointIndex}
+constructor(e,t){
+if(this._indexes=[],this._horizlines=new Map,this._vertlines=new Map,this._lines=new Map,this._hlines=new Map,this._textmarks=new Map,this._shapemarks=new Map,this._backgrounds=new Map,this._polygons=new Map,this._trendchannels=new Map,this._hhists=new Map,this._ovp=new Map,this._dwglabels=new Map,this._dwglines=new Map,this._dwgpolylines=new Map,this._dwgboxes=new Map,this._dwgtables=new Map,this._dwgtablecells=new Map,this._dwglinefills=new Map,this._tpos=new Map,this._tpoBlockSets=new Map,this._tpoLevelGroups=new Map,this._tpoVolumeRows=new Map,this._tpoSummaryInfo=new Map,this._logs=new Map,this._performance=new Map,this._footprints=new Map,this._footprintLevels=new Map,"data"===e){
+const e=t;
+this._indexes=e.indexes,this._vertlines=P(e.vertlines,this._indexes,u),this._horizlines=P(e.horizlines,this._indexes,c),this._polygons=P(e.polygons,this._indexes,f),this._hhists=P(e.hhists,this._indexes,m),this._backgrounds=P(e.backgrounds,this._indexes,b)}
+else if("state"===e){
+const e=t;
+this._indexes=e.indexes||[],this._vertlines=x(e.vertlines,this._indexes,u),this._horizlines=x(e.horizlines,this._indexes,c),this._polygons=x(e.polygons,this._indexes,f),
+this._hhists=x(e.hhists,this._indexes,m),this._backgrounds=x(e.backgrounds,this._indexes,b)}
+this._hhistsByTimePointIndex=(0,r.splitHHistsByTimePointIndex)(this._hhists)}
+}
+function P(e,t,i){
+return new Map(Array.from(e.entries()).map((e=>[e[0],new Set(Array.from(e[1]).map((e=>i(e,t))).filter(o.notNull))])))}
+function x(e,t,i){
+const s=new Map;
+if(void 0===e)return s;
+for(const r of e){
+const e=r.styleId,o=s.get(e)||new Set;
+r.data.forEach((e=>{
+const s=i(e,t);
+null!==s&&o.add(s)}
+)),s.set(e,o)}
+return s}
+function I(e,t,i){
+let s=null;
+for(const i of e)i.styleId===t&&(s=i);
+null===s&&(s={
+styleId:t,data:[]}
+,e.push(s)),s.data.push(i)}
+function M(e,t,i,s,r,o){
+const n=[];
+return e.forEach(((e,a)=>{
+e.forEach((e=>{
+(null===r||s(e,r))&&I(n,a,o(e,t(e),i))}
+))}
+)),n.length>0?n:void 0}
+function L(){
+return new T}
+function A(e){
+return new T("state",e)}
+function E(e,t){
+const i=function(e){
+const t=new Set,i=e=>{
+null!=e&&t.add(e)}
+;
+e.horizlines().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.startIndex??n.INVALID_TIME_POINT_INDEX),t.add(e.endIndex)}
+))}
+)),e.vertlines().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.index)}
+))}
+)),e.lines().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.startIndex),t.add(e.endIndex)}
+))}
+)),e.textmarks().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.time)}
+))}
+)),e.shapemarks().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.time)}
+))}
+)),e.backgrounds().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(null!==e.start?e.start:n.INVALID_TIME_POINT_INDEX),t.add(e.stop)}
+))}
+)),e.polygons().forEach(((e,i)=>{
+e.forEach((e=>{
+e.points.forEach((e=>{
+t.add(e.index)}
+))}
+))}
+)),e.trendchannels().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.startIndex),t.add(e.endIndex)}
+))}
+)),e.hhists().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.firstBarTime??n.INVALID_TIME_POINT_INDEX),t.add(e.lastBarTime)}
+))}
+)),e.ovp().forEach(((e,i)=>{
+e.forEach((e=>{
+t.add(e.time)}
+))}
+)),e.dwglabels().forEach((e=>{
+e.forEach((e=>{
+e.forEach((e=>{
+t.add(e.x)}
+))}
+))}
+)),e.dwglines().forEach((e=>{
+e.forEach((e=>{
+e.forEach((e=>{
+t.add(e.x1??n.INVALID_TIME_POINT_INDEX),t.add(e.x2??n.INVALID_TIME_POINT_INDEX)}
+))}
+))}
+)),e.dwgpolylines().forEach((e=>{
+e.forEach((e=>{
+e.forEach((e=>{
+for(const i of e.points)t.add(i.x??n.INVALID_TIME_POINT_INDEX)}
+))}
+))}
+)),e.dwgboxes().forEach((e=>{
+e.forEach((e=>{
+e.forEach((e=>{
+t.add(e.left??n.INVALID_TIME_POINT_INDEX),t.add(e.right??n.INVALID_TIME_POINT_INDEX)}
+))}
+))}
+)),e.tpos().forEach((e=>{
+e.forEach((e=>{
+t.add(e.firstBarTime),t.add(e.lastBarTime)}
+))}
+)),e.tpoLevels().forEach((e=>{
+e.forEach((e=>{
+e.forEach((e=>{
+i(e.poorHighExtendTo),i(e.poorLowExtendTo),i(e.tpoPocExtendTo),(e.singleprints??[]).map((e=>e.extendTo)).map(i)}
+))}
+))}
+)),e.footprints().forEach((e=>{
+e.forEach((e=>{
+t.add(e.index)}
+))}
+)),e.footprintLevels().forEach((e=>{
+e.forEach((e=>{
+t.add(e.startIndex),i(e.extendTo)}
+))}
+));
+const s=Array.from(t);
+return s.sort(((e,t)=>e-t)),s}
+(e),s={
+indexes:i}
+;
+let r=0;
+const o=()=>++r;
+return s.vertlines=M(e.vertlines(),o,i,p,t,_),s.horizlines=M(e.horizlines(),o,i,d,t,h),s.polygons=M(e.polygons(),o,i,v,t,y),s.hhists=M(e.hhists(),o,i,S,t,g),s.backgrounds=M(e.backgrounds(),o,i,w,t,C),s}
+var k=i(24230),D=i(901175);
+class R{
+horizlines(){
+
+return this._primitivesCollection.horizlines}
+vertlines(){
+return this._primitivesCollection.vertlines}
+lines(){
+return this._primitivesCollection.lines}
+hlines(){
+return this._primitivesCollection.hlines}
+textmarks(){
+return this._primitivesCollection.textmarks}
+shapemarks(){
+return this._primitivesCollection.shapemarks}
+backgrounds(){
+return this._primitivesCollection.backgrounds}
+polygons(){
+return this._primitivesCollection.polygons}
+trendchannels(){
+return this._primitivesCollection.trendchannels}
+hhists(){
+return this._primitivesCollection.hhists}
+ovp(){
+return this._primitivesCollection.ovp}
+dwglabels(){
+return this._primitivesCollection.dwglabels}
+dwglines(){
+return this._primitivesCollection.dwglines}
+dwgpolylines(){
+return this._primitivesCollection.dwgpolylines}
+dwgboxes(){
+return this._primitivesCollection.dwgboxes}
+dwgtables(){
+return this._primitivesCollection.dwgtables}
+dwgtablecells(){
+return this._primitivesCollection.dwgtablecells}
+dwglinefills(){
+return this._primitivesCollection.dwglinefills}
+tpos(){
+return this._primitivesCollection.tpos}
+tpoBlockSets(){
+return this._primitivesCollection.tpoBlockSets}
+tpoLevels(){
+return this._primitivesCollection.tpoLevels}
+tpoVolumeRows(){
+return this._primitivesCollection.tpoVolumeRows}
+tpoSummaryInfo(){
+return this._primitivesCollection.tpoSummaryInfo}
+logs(){
+return this._primitivesCollection.logs}
+observableLogs(){
+return this._primitivesCollection.logs}
+performance(){
+return this._primitivesCollection.performance}
+observablePerformance(){
+return this._primitivesCollection.performance}
+footprints(){
+return this._primitivesCollection.footprints}
+footprintLevels(){
+return this._primitivesCollection.footprintLevels}
+observableDwgtables(){
+return this._primitivesCollection.dwgtables}
+observableDwgtablecells(){
+return this._primitivesCollection.dwgtablecells}
+hhistsByTimePointIndex(){
+return this._hhistsByTimePointIndex}
+clear(){
+this._indexes=[];
+for(const e of r.regularPrimitiveNames)this._primitivesCollection[e].forEach((e=>e.clear()));
+for(const e of r.groupedPrimitiveNames)this._primitivesCollection[e].forEach((e=>{
+e.forEach((e=>e.clear()))}
+));
+this._hhistsByTimePointIndex=new Map}
+extract(){
+const e={
+indexes:this._indexes,horizlines:O(this._primitivesCollection.horizlines),vertlines:O(this._primitivesCollection.vertlines),lines:O(this._primitivesCollection.lines),hlines:O(this._primitivesCollection.hlines),textmarks:O(this._primitivesCollection.textmarks),shapemarks:O(this._primitivesCollection.shapemarks),backgrounds:O(this._primitivesCollection.backgrounds),polygons:O(this._primitivesCollection.polygons),trendchannels:O(this._primitivesCollection.trendchannels),hhists:O(this._primitivesCollection.hhists),ovp:O(this._primitivesCollection.ovp),dwglabels:N(this._primitivesCollection.dwglabels),dwglines:N(this._primitivesCollection.dwglines),dwgpolylines:N(this._primitivesCollection.dwgpolylines),dwgboxes:N(this._primitivesCollection.dwgboxes),dwgtables:N(this._primitivesCollection.dwgtables),dwgtablecells:O(this._primitivesCollection.dwgtablecells),dwglinefills:O(this._primitivesCollection.dwglinefills),
+tpos:O(this._primitivesCollection.tpos),tpoBlockSets:N(this._primitivesCollection.tpoBlockSets),tpoLevels:N(this._primitivesCollection.tpoLevels),tpoVolumeRows:N(this._primitivesCollection.tpoVolumeRows),tpoSummaryInfo:N(this._primitivesCollection.tpoSummaryInfo),logs:new Map,performance:new Map,footprints:O(this._primitivesCollection.footprints),footprintLevels:O(this._primitivesCollection.footprintLevels)}
+;
+return this._hhistsByTimePointIndex=new Map,new T("data",e)}
+replaceIndexesTo(e){
+this._indexes=e;
+const t=e=>e.replaceIndexesTo(this._indexes);
+for(const e of r.regularPrimitiveNames)this._primitivesCollection[e].forEach(t);
+for(const e of r.groupedPrimitiveNames)this._primitivesCollection[e].forEach((e=>{
+e.forEach(t)}
+));
+this._hhistsByTimePointIndex=(0,r.splitHHistsByTimePointIndex)(this._primitivesCollection.hhists)}
+processCommands(e){
+void 0!==e.erase&&this._processEraseCommands(e.erase),void 0!==e.create&&this._processCreateCommands(e.create)}
+_processCreateCommands(e){
+for(const t in e){
+if(!e.hasOwnProperty(t))continue;
+const i=t;
+switch(i){
+case"hhists":F(this._indexes,this._primitivesCollection.hhists,e[i]);
+break;
+case"horizlines":F(this._indexes,this._primitivesCollection.horizlines,e[i]);
+break;
+case"ver

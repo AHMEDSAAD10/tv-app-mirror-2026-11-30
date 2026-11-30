@@ -1,0 +1,11 @@
+//@version=5
+// Fixture: market entry. The order is recorded on bar 1 and fills at the
+// open of bar 2 (101.5); strategy.close("L") on bar 4 fills at bar 5's open
+// (100.5). Two units -> profit (100.5 - 101.5) * 2 = -2.00.
+strategy("Market entry", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+if bar_index == 4
+    strategy.close("L")
+plot(close)
+plot(strategy.position_size, "pos")

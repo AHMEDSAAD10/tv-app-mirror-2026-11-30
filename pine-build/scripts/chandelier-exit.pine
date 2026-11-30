@@ -1,0 +1,30 @@
+// Chandelier exit — TradingView built-in (STD;Chandelier_Exit v4.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+__ta_chandelier(length, atrLength, mult) =>
+    float atr = ta.atr(atrLength) * mult
+    [ta.highest(length) - atr, ta.lowest(length) + atr]
+
+// @function                An alternative function to `__ta_chandelier()` that supports a "series float" ATR length.
+// @param length            (series int) The number of bars for the highest high and lowest low.
+// @param atrLength         (series int/float) The ATR length.
+// @param mult              (series int/float) The ATR multiplier.
+// @returns                 ([float, float]) A tuple containing the following values:
+//                           - The long Chandelier Exit value.
+//                           - The short Chandelier Exit value.
+
+indicator("Chandelier exit", "Chandelier", true, timeframe = "", timeframe_gaps = true)
+
+
+
+// Inputs
+int   lengthInput  = input.int(22,    "Length",         1)
+int   atrLenInput  = input.int(22,    "ATR length",     1)
+float atrMultInput = input.float(3.0, "ATR multiplier", 0.0, step = 0.01)
+
+// Calculate and plot the long and short exit values.
+[longCE, shortCE] = __ta_chandelier(lengthInput, atrLenInput, atrMultInput)
+
+plot(longCE,  "Long exit")
+plot(shortCE, "Short exit", #ff6d00)

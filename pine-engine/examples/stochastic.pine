@@ -1,0 +1,17 @@
+//@version=5
+// Stochastic: raw %K over the window, %K and %D smoothed with SMA
+// (the TradingView built-in structure).
+indicator("Stochastic", shorttitle="Stoch", overlay=false, format=format.price, precision=2)
+
+kLen = input.int(14, "%K Length")
+kSmooth = input.int(3, "%K Smoothing")
+dLen = input.int(3, "%D Smoothing")
+
+rawK = ta.stoch(close, high, low, kLen)
+k = ta.sma(rawK, kSmooth)
+d = ta.sma(k, dLen)
+
+plot(k, "%K", color=#2962FF)
+plot(d, "%D", color=#FF6D00)
+hline(80, "Overbought", color=#787B86, linestyle=hline.style_dotted)
+hline(20, "Oversold", color=#787B86, linestyle=hline.style_dotted)

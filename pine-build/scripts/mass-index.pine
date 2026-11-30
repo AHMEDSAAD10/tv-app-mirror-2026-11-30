@@ -1,0 +1,9 @@
+// Mass index — TradingView built-in (STD;Mass%1Index v30.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+indicator(title="Mass index", format=format.price, precision=2, timeframe="", timeframe_gaps=true)
+length = input.int(10, minval=1)
+span = high - low
+mi = math.sum(ta.ema(span, 9) / ta.ema(ta.ema(span, 9), 9), length)
+plot(mi, "Mass Index")

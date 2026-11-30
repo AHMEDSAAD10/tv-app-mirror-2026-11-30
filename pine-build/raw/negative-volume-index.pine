@@ -1,0 +1,15 @@
+//@version=6
+indicator("Negative volume index", "NVI", timeframe = "", timeframe_gaps = true)
+
+int maLengthInput = input.int(255, "EMA length", 1)
+
+// Calculate and plot the NVI and its EMA.
+float nvi = ta.nvi * 1000.0
+float ema = ta.ema(nvi, maLengthInput)
+
+plot(nvi, "NVI")
+plot(ema, "NVI-based EMA", #ff9800)
+
+// Raise an error if no volume data is available.
+if ta.cum(nz(volume)) == 0.0 and barstate.islastconfirmedhistory
+    runtime.error("No volume is provided by the data vendor.")

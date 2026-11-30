@@ -1,0 +1,11 @@
+.git
+node_modules
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/cloud-postgres.sql
+backups
+logs
+*.log
+proxy-debug.log
+deploy/.env

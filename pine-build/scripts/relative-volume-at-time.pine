@@ -1,0 +1,424 @@
+// Relative volume at time — TradingView built-in (STD;Relative%1Volume%1at%1Time v7.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+float bid = na
+float ask = na
+
+type collectedData
+    array<float> data
+    array<int>   times
+    int          startTime
+
+// @function                Adds a new `collectedData` ID to the end of an array, then removes the array's first
+//                          element if its size exceeds the specified maximum. Callable as a method or a function.
+// @param id                (array<collectedData>) The ID of an array containing `collectedData` references.
+// @param maxSize           (simple int) The maximum size of the `id` array.
+// @param data              (collectedData) The `collectedData` ID to insert at the end of the `id` array.
+// @returns                 (collectedData) The removed `collectedData` ID if the array's size reached the specified
+//                          maximum, and `na` otherwise.
+method maintainArray(array<collectedData> id, maxSize, data) =>
+    id.push(data)
+    if id.size() > maxSize
+        id.shift()
+
+// @function                Searches the arrays of each `collectedData` object referenced by the `id` array to find the
+//                          earliest saved `data` array element corresponding to a specified time offset, and calculates
+//                          the average of all the retrieved values. Callable as a method or a function.
+// @param id                (array<collectedData>) The ID of an array containing `collectedData` references.
+// @param timeOffset        (series int) The millisecond time offset from the `startTime` field of each `collectedData`
+//                          instance. The function searches each object's `times` array to find the earliest element
+//                          corresponding to the offset, and then retrieves the corresponding element from the object's
+//                          `data` array for the average calculation.
+// @returns                 (float) The average `data` value corresponding to the time offset across all `collectedData`
+//                          objects referenced by the `id` array.
+method calcAverageByTime(array<collectedData> id, timeOffset) =>
+    float sum = 0.0
+    for eachItem in id
+        int   startTime = eachItem.startTime
+        int   index     = eachItem.times.binary_search_leftmost(startTime + timeOffset)
+        float adjData   = eachItem.data.size() - 1 >= index ? eachItem.data.get(index) : eachItem.data.last()
+        sum += adjData
+    float result = sum / id.size()
+
+// @function                Calculates the cumulative sum of a series since the last bar where the specified `anchor`
+//                          value was `true`.
+// @param source            (series float) The series of values to process.
+// @param anchor            (series bool) When `true`, the cumulative sum resets and includes only the current `source`
+//                          value. When `false`, the function continues to accumulate `source` values without resetting.
+// @param adjustRealtime    (simple bool) Optional. If `true`, the function estimates the expected closing cumulative
+//                          value on an open bar based on the data since the opening time of the latest bar where the
+//                          `anchor` value was `true`. If `false`, it calculates current sum using the bar's latest
+//                          data only, without estimating the closing value. The default is `false`.
+// @returns                 (float) The current or projected cumulative sum of the `source` series since the last
+//                          `anchor` occurrence.
+__RelativeValue_calcCumulativeSeries(source, anchor, adjustRealtime = false) =>
+    var float sum = 0.0
+    var int lastAnchor = na
+    if anchor
+        sum := 0.0
+        lastAnchor := time
+    sum += source
+    if adjustRealtime and not barstate.isconfirmed
+        int    timePassed   = math.min(timenow, time_close) - lastAnchor
+        int    timeTotal    = time_close - lastAnchor
+        float  currentRatio = sum / timePassed
+        sum := currentRatio * timeTotal
+    float result = sum
+
+// @function                (Overload 1 of 2) Calculate the average value of a series over a specified number of
+//                          periods, where the values in the average are from each bar whose opening time offset from
+//                          the start of its respective period is closest to that of the current bar in the most recent
+//                          period.
+// @param source            (series float) The series of values to process.
+// @param length            (simple int) The number of periods to analyze in the historical average calculation.
+// @param anchor            (series bool) Specifies when a new period starts. If `true`, the current bar represents the
+//                          first bar of a new period. If `false`, the current bar belongs to the period that started
+//                          on the last bar where the value was `true`.
+// @param isCumulative      (simple bool) Optional. If `true`, the function calculates the average `source` value
+//                          accumulated from the start of each period to the current time offset. If `false`, the
+//                          function calculates the average non-cumulative value at the offset. The default is `true`.
+// @returns                 (float) The historical average cumulative or non-cumulative `source` value at the current
+//                          bar's time offset.
+__RelativeValue_averageAtTime(source, length, anchor, isCumulative = true) =>
+    var array<collectedData> historicalData = array.new<collectedData>()
+    var collectedData newData = collectedData.new(array.new<float>(), array.new<int>())
+    float src = isCumulative ? __RelativeValue_calcCumulativeSeries(source, anchor) : source
+    if anchor
+        historicalData.maintainArray(length, newData)
+        newData := collectedData.new(array.new<float>(), array.new<int>(), time)
+    newData.times.push(time)
+    newData.data.push(src)
+    float result = calcAverageByTime(historicalData, time - newData.startTime)
+
+// @function                (Overload 2 of 2) Calculate the average value of a series over a specified number of
+//                          periods, where the values in the average are from each bar whose opening time offset from
+//                          the start of its respective period is closest to that of the current bar in the most recent
+//                          period.
+// @param source            (series float) The series of values to process.
+// @param length            (simple int) The number of periods to analyze in the historical average calculation.
+// @param timeframe         (simple string) Specifies the span of each period in the average calculation. A new period
+//						    begins when a new bar opens on the specified timeframe.
+// @param isCumulative      (simple bool) Optional. If `true`, the function calculates the average `source` value
+//                          accumulated from the start of each period to the current time offset. If `false`, the
+//                          function calculates the average non-cumulative value at the offset. The default is `true`.
+// @returns                 (float) The historical average cumulative or non-cumulative `source` value at the current
+//                          bar's time offset.
+__RelativeValue_averageAtTime(source, length, timeframe, isCumulative = true) =>
+    var array<collectedData> historicalData = array.new<collectedData>()
+    var collectedData newData = collectedData.new(array.new<float>(), array.new<int>(), time(timeframe))
+    bool anchor = timeframe.change(timeframe)
+    float src = isCumulative ? __RelativeValue_calcCumulativeSeries(source, anchor) : source
+    if anchor
+        historicalData.maintainArray(length, newData)
+        newData := collectedData.new(array.new<float>(), array.new<int>(), time(timeframe))
+    newData.times.push(time)
+    newData.data.push(src)
+    float result = calcAverageByTime(historicalData, time - newData.startTime)
+//#endregion
+
+//#region ———————————————————— Example Code
+
+// Color variables
+color  TEAL  = color.new(color.teal, 50)
+color  RED   = color.new(color.red,  50)
+color  GRAY  = color.new(color.gray, 70)
+
+// String options
+string MI01  = "Cumulative"
+string MI02  = "Regular"
+string EQ01  = "On"
+string EQ02  = "Off"
+
+// Tooltips
+string TT_RT = "The timeframe for the period reset condition."
+string TT_LI = "The number of periods in the average volume calculation."
+string TT_MI = ( "If 'Cumulative', the indicator calculates a running total of volume since the start of each period. " + "If 'Regular', it uses non-cumulative volume values." )
+string TT_SR = ( "If enabled, the indicator displays relative volume values, which represent the ratio of the current volume to " + "the historical average volume at the period-based time offset." )
+string TT_AR = ( "If the calculation mode is 'Cumulative', enable this input to estimate the final cumulative volume on open bars " + "using the volume data for the current period." )
+
+// @variable The timeframe of the periods to use in the average.
+string resetTimeInput = input.timeframe("1D", "Anchor timeframe", tooltip = TT_RT)
+// @variable The number of periods to include in the average calculation.
+int lengthInput = input.int(5, "No. of periods to avg.", tooltip = TT_LI)
+// @variable Controls whether the average calculation uses cumulative or non-cumulative values.
+string modeInput = input.string("Cumulative", "Calculation mode", tooltip = TT_MI, options = [MI01, MI02])
+// @variable `true` if the `modeInput` value is `"Cumulative"`, and `false` otherwise.
+bool isCumulative = modeInput == MI01
+// @variable If `true`, the script displays the relative volume ratio.
+bool showRvolInput = input.string(EQ02, "Show as relative ratio", tooltip = TT_SR, options = [EQ01, EQ02]) == EQ01
+// @variable If `true` and `isCumulative` is `true`, the script estimates the closing cumulative volume on open bars.
+bool estimateInput = input.string(EQ02, "Estimate unconfirmed",   tooltip = TT_AR, options = [EQ01, EQ02], active = isCumulative) == EQ01
+
+// @variable `true` when a new bar opens on the `resetTimeInput` timeframe, and `false` otherwise.
+bool anchor = timeframe.change(resetTimeInput)
+
+// @variable The average cumulative or non-cumulative volume at the current time offset over the last `lengthInput` periods.
+float pastVolume = __RelativeValue_averageAtTime(volume, lengthInput, resetTimeInput, isCumulative)
+// @variable The latest or estimated cumulative or non-cumulative volume in the current period.
+float currentVolume = isCumulative ? __RelativeValue_calcCumulativeSeries(volume, anchor, estimateInput) : volume
+// @variable The relative volume ratio.
+float relativeValue = currentVolume / pastVolume
+
+// Dispaly the values.
+
+__ta_relativeVolume(length, anchorTimeframe = "1D", isCumulative = true, adjustRealtime = true) =>
+    bool  anchor   = timeframe.change(anchorTimeframe)
+    float currVol  = isCumulative ? __RelativeValue_calcCumulativeSeries(volume, anchor, adjustRealtime) : volume
+    float pastVol  = __RelativeValue_averageAtTime(volume, length, anchorTimeframe, isCumulative)
+    float volRatio = currVol / pastVol
+    [currVol, pastVol, volRatio]
+
+// @function                A helper function for use in `upAndDownVolumeCalc()` and `upAndDownVolumeTickCalc()`. It
+//                          classifies the bar's data as positive or negative based on the values of `open` and `close`.
+//                          The volume calculation functions use this helper to categorize volume data when they cannot
+//                          directly determine the category using `bid` and `ask` values.
+// @param currentValue      (series bool) Represents the latest category assigned to the data: `true` for positive, and
+//                          `false` for negative. The function returns this value if the price-based conditions do not
+//                          produce a different result.
+// @returns                 (bool) `true` if the current bar's data is considered positive, and `false` otherwise.
+priceCalc(currentValue)=>
+    bool result = switch
+        close > open     => true
+        close < open     => false
+        close > close[1] => true
+        close < close[1] => false
+        => currentValue
+
+// @function                A helper function for use in `__ta_requestUpAndDownVolume()` and `__ta_requestVolumeDelta()`. It
+//                          calculates sums of polarized (positive and negative) `volume` values within a bar on
+//                          script's main timeframe, and uses the sums to compute the bar's volume delta. The function
+//                          also tracks the highest and lowest volume delta values observed within the bar.
+//
+//                          If the timeframe is "1T", and the values of `bid` and `ask` are *not* equal, the function
+//                          uses the following logic to categorize each `volume` value as positive or negative:
+//                              - If the `close` value is greater than or equal to the `ask` value, the volume is
+//                                positive.
+//                              - If the `close` value is less than or equal to the `bid` value, the volume is negative.
+//                              - If the `close` value is *between* the `bid` and `ask` values, the volume is positive
+//                                if the `close` value is greater than the median of those values, or negative if the
+//                                value is less than the median.
+//
+//                          If the timeframe is higher than "1T", the `bid` and `ask` values are equal, or the `close`
+//                          value equals the median of the `bid` and `ask` values, the function calls `priceCalc()` to
+//                          use the following logic instead:
+//                              - If the `close` value is greater than the `open` value, the volume is positive.
+//                              - If the `close` value is less than the `open` value, the volume is negative.
+//                              - If the `close` and `open` values are equal, the volume is positive if the current
+//                                `close` value is greater than the previous value, or negative if the current value is
+//                                less than the previous value.
+//                              - If none of the above conditions apply, the current volume has the same positive or
+//                                negative status as that of the previous bar's volume.
+//
+//                          NOTE: This function is intended for use in *lower-timeframe (LTF)* requests, as demonstrated
+//                          by this library's `__ta_requestUpAndDownVolume()` and `__ta_requestVolumeDelta()` functions.
+//                          When used in an LTF request, the function's results represent data calculated from
+//                          the available intrabars within the *current bar* on the script's *main timeframe*. The
+//                          calculations reset at the open of each bar on that timeframe.
+// @returns                 ([float, float, float, float, float]) A tuple containing the following values:
+//                              - The total positive (up) volume within the bar on the script's main timeframe.
+//                              - The total negative (down) volume within the bar, expressed as a negative quantity.
+//                              - The bar's volume delta (i.e., the net difference between up and down volume).
+//                              - The highest volume delta observed within the bar.
+//                              - The lowest volume delta observed within the bar.
+upAndDownVolumeCalc() =>
+    var float posVol      = 0.0
+    var float negVol      = 0.0
+    var float hiVol       = 0.0
+    var float loVol       = 0.0
+    var bool  isBuyVolume = close >= open
+    bool newBar = switch
+        timeframe.isticks => ta.change(request.security("", timeframe.main_period, time)) > 0
+        => timeframe.change(timeframe.main_period)
+    if newBar
+        posVol := 0.0
+        negVol := 0.0
+        hiVol  := 0.0
+        loVol  := 0.0
+    if timeframe.isticks
+        float avg = math.avg(ask, bid)
+        isBuyVolume := switch
+            close == ask and close == bid => priceCalc(isBuyVolume)
+            close >= ask => true
+            close <= bid => false
+            close >  avg => true
+            close <  avg => false
+            => priceCalc(isBuyVolume)
+    else
+        isBuyVolume := priceCalc(isBuyVolume)
+    if isBuyVolume
+        posVol += volume
+    else
+        negVol -= volume
+    float delta = posVol + negVol
+    hiVol := math.max(delta, hiVol)
+    loVol := math.min(delta, loVol)
+    [posVol, negVol, delta, hiVol, loVol]
+
+// @function                A helper function for use in `__ta_requestUpAndDownVolume()` and `__ta_requestVolumeDelta()`. It
+//                          categorizes the volume of a tick-timeframe bar as positive (up) or negative (down).
+//                          The function uses `bid` and `ask` values when available and falls back to `priceCalc()`
+//                          when it cannot directly determine the volume category.
+// @returns                 ([float, float, float]) A tuple containing the following values:
+//                              - The positive (up) volume, or 0 if the volume is negative.
+//                              - The negative (down) volume, expressed as a negative quantity, or 0 if the volume is
+//                                positive.
+//                              - The polarized volume value.
+upAndDownVolumeTickCalc() =>
+    float posVol = 0.0
+    float negVol = 0.0
+    var bool isBuyVolume = close >= open
+    float avg = math.avg(ask, bid)
+    isBuyVolume := switch
+        close == ask and close == bid => priceCalc(isBuyVolume)
+        close >= ask => true
+        close <= bid => false
+        close >  avg => true
+        close <  avg => false
+        => priceCalc(isBuyVolume)
+    if isBuyVolume
+        posVol += volume
+    else
+        negVol -= volume
+    [posVol, negVol, posVol + negVol]
+
+// @function                Checks whether a specified timeframe string represents a smaller timeframe than the
+//                          script's main timeframe. If the specified string represents a higher timeframe, the
+//                          function raises a runtime error.
+// @param lowerTimeframe    (series string) The timeframe string to inspect.
+// @returns                 (void) The function does not return a usable value.
+checkLTF(lowerTimeframe) =>
+    if timeframe.in_seconds(lowerTimeframe) > timeframe.in_seconds(timeframe.main_period)
+        runtime.error( str.format( "Invalid lower timeframe: {2}{0}{2}. The timeframe must be lower than or equal to {2}{1}{2}", lowerTimeframe, timeframe.main_period, "'" ) )
+
+// @function                Calculates the cumulative sum of values in an array, starting from the first element, and
+//                          tracks the highest and lowest sums achieved throughout the accumulation. The function
+//                          returns `na` values until it encounters the first nonempty array. Afterward, an empty array
+//                          returns 0 for all values.
+// @param arr               (array<float>) The array of numeric values to analyze.
+// @returns                 ([float, float, float]) A tuple containing the following:
+//                              - The highest cumulative sum achieved during the calculation.
+//                              - The lowest cumulative sum achieved during the calculation.
+//                              - The final cumulative sum after adding all element values.
+arrayHighLowCalc(arr) =>
+    var bool useNa = true
+    if useNa and arr.size() > 0
+        useNa := false
+    float last = useNa ? na : 0.0
+    float max  = useNa ? na : 0.0
+    float min  = useNa ? na : 0.0
+    for item in arr
+        last := nz(last) + item
+        max  := math.max(nz(max), last)
+        min  := math.min(nz(min), last)
+    [max, min, last]
+
+// @function                Requests data from a specified lower timeframe and categorizes the volume of each intrabar
+//                          within the chart bar as positive (up) or negative (down). The function uses this polarized
+//                          volume data to calculate the total positive volume, total negative volume, and volume delta
+//                          for a bar on the script's main timeframe.
+//
+//                          Calls to this function count toward a script's `request.*()` call limit.
+// @param lowerTimeframe    (series string) The timeframe of the requested intrabar data. Accepts a valid time-based or
+//                          tick-based timeframe string (e.g., "1T", "10T", "5", "15", "1D"), an empty string,
+//                          `timeframe.period`, or `timeframe.main_period`. Smaller timeframes provide higher precision
+//                          but cover fewer bars on the script's main timeframe. Larger timeframes cover more bars on
+//                          the script's main timeframe but offer less granularity. If the specified timeframe is higher
+//                          than the script's main timeframe, it causes a runtime error.
+// @returns                 ([float, float, float]) A tuple containing the following values:
+//                              - The total positive (up) intrabar volume within the bar on the script's main timeframe.
+//                              - The total negative (down) intrabar volume within the bar on the script's main
+//                                timeframe, expressed as a negative quantity.
+//                              - The bar's volume delta (i.e., the net difference between up and down intrabar volume).
+__ta_requestUpAndDownVolume(lowerTimeframe) =>
+    checkLTF(lowerTimeframe)
+    bool isTickTimeframe = str.endswith(lowerTimeframe, "T") or
+         (str.length(str.trim(lowerTimeframe)) == 0 and timeframe.isticks)
+    [tickPosVol, tickNegVol, tickVolume] = upAndDownVolumeTickCalc()
+    [posVol, negVol, volumeDelta, hiVol, loVol] = upAndDownVolumeCalc()
+    switch
+        isTickTimeframe =>
+            [posVolArray, negVolArray, _] = request.security_lower_tf( syminfo.tickerid, lowerTimeframe, [tickPosVol, tickNegVol, tickVolume], calc_bars_count = 200000 )
+            float requestedPosVol = posVolArray.sum()
+            float requestedNegVol = negVolArray.sum()
+            [requestedPosVol, requestedNegVol, requestedPosVol + requestedNegVol]
+        =>
+            [requestedPosVol, requestedNegVol, requestedDelta, _, _] = request.security( syminfo.tickerid, lowerTimeframe, [posVol, negVol, volumeDelta, hiVol, loVol], calc_bars_count = 200000 )
+            [requestedPosVol, requestedNegVol, requestedDelta]
+
+// @function                Requests data from a specified lower timeframe and categorizes the volume of each
+//                          intrabar within a bar on the script's main timeframe as positive (up) or negative (down).
+//                          The function uses this information to calculate the bar's volume delta, i.e., the difference
+//                          between the total up and down intrabar volume.
+//
+//                          If the call specifies a `cumulativePeriod` argument representing a period larger than the
+//                          main timeframe, it calculates the cumulative volume delta (CVD), which is a running sum
+//                          of volume delta across all bars within the period. In addition, the function tracks the
+//                          highest and lowest CVD values calculated within each bar over the period. The sum and
+//                          highest/lowest calculations reset when a new period starts.
+//
+//                          Calls to this function count toward a script's `request.*()` call limit.
+// @param lowerTimeframe    (series string) The timeframe of the requested intrabar data. Accepts a valid time-based or
+//                          tick-based timeframe string (e.g., "1T", "10T", "5", "15", "1D"), an empty string,
+//                          `timeframe.period`, or `timeframe.main_period`. Smaller timeframes provide higher precision
+//                          but cover fewer bars on the script's main timeframe. Larger timeframes cover more bars on
+//                          the script's main timeframe but offer less granularity. If the specified timeframe is higher
+//                          than the script's main timeframe, it causes a runtime error.
+// @param cumulativePeriod  (series string) Determines the span of the CVD period. Accepts a valid timeframe string
+//                          (e.g., "5", "15", "1D"), an empty string, `timeframe.period`, or `timeframe.main_period`.
+//                          The calculations reset after a new period starts. For example, a value of "1D" means that
+//                          the function accumulates and tracks the values from each bar within a "1D" period and resets
+//                          at the open of a new "1D" bar.
+// @returns                 ([float, float, float, float]) A tuple containing the following values:
+//                              - The opening volume delta/CVD at the start the bar on the script's main timeframe.
+//                                This value is always 0 when a new cumulative period starts.
+//                              - The maximum volume delta/CVD within the current cumulative period.
+//                              - The minimum volume delta/CVD within the current cumulative period.
+//                              - The current volume delta/CVD value.
+__ta_requestVolumeDelta(lowerTimeframe, cumulativePeriod = "") =>
+    checkLTF(lowerTimeframe)
+    bool isTickTimeframe = str.endswith(lowerTimeframe, "T") or
+         (str.length(str.trim(lowerTimeframe)) == 0 and timeframe.isticks)
+    [_, _, tickVolume] = upAndDownVolumeTickCalc()
+    [posVol, negVol, volumeDelta, hiVol, loVol] = upAndDownVolumeCalc()
+    [delta, maxVolume, minVolume] = switch
+        isTickTimeframe =>
+            diffVolArray = request.security_lower_tf( syminfo.tickerid, lowerTimeframe, tickVolume, calc_bars_count = 200000 )
+            [arrayMaxVolume, arrayMinVolume, arrayLastVolume] = arrayHighLowCalc(diffVolArray)
+            [arrayLastVolume, arrayMaxVolume, arrayMinVolume]
+        =>
+            [_, _, requestedDelta, requestedMaxVolume, requestedMinVolume] = request.security( syminfo.tickerid, lowerTimeframe, [posVol, negVol, volumeDelta, hiVol, loVol], calc_bars_count = 200000 )
+            [requestedDelta, requestedMaxVolume, requestedMinVolume]
+    var float lastVolume = 0.0
+    bool anchorChange = str.length(str.trim(cumulativePeriod)) == 0 or
+         timeframe.change(cumulativePeriod) or (not na(lastVolume) and na(lastVolume[1]))
+    float openVolume = anchorChange ? 0.0 : lastVolume[1]
+    float hiVolume  = openVolume + maxVolume
+    float loVolume  = openVolume + minVolume
+    lastVolume := openVolume + delta
+    [openVolume, hiVolume, loVolume, lastVolume]
+
+// @function                An alternative function to `ta.rma()` that supports a "series float" length value.
+// @param source            (series int/float) Series of values to process.
+// @param length            (series int/float) Length for the smoothing factor calculation.
+// @returns                 (float) The rolling moving average of the `source`.
+
+indicator("Relative volume at time", "Rel vol")
+
+
+
+anchorTimeframeInput = input.timeframe("1D", "Anchor Timeframe", tooltip = "When Chart Timeframe >= `Anchor Timeframe`, the indicator will use last `Length` bars in its calculations.")
+lengthInput          = input.int(10, "Length", minval = 1)
+calculationModeInput = input.string("Cumulative", "Calculation Mode", options = ["Cumulative", "Regular"])
+const string TT_AR = "If checked, the volume on bars that have not yet closed will be adjusted based on the previous volume data for the current session, extrapolating the volume at the end of the period."
+adjustRealtimeInput  = input.bool(true, "Adjust Unconfirmed", tooltip = TT_AR)
+
+[currentVolume, pastVolume, _] = __ta_relativeVolume(lengthInput, anchorTimeframeInput, calculationModeInput == "Cumulative", adjustRealtimeInput)
+
+plot(currentVolume / pastVolume, "Relative Volume Ratio", color.new(currentVolume / pastVolume > 1 ? color.green: color.red, 70), 1, plot.style_columns, histbase = 1)
+hline(1, color = color.new(color.gray, 50))
+
+var cumVol = 0.
+cumVol += nz(volume)
+if barstate.islast and cumVol == 0
+    runtime.error("The data vendor doesn't provide volume data for this symbol.")

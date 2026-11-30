@@ -1,0 +1,11 @@
+// Bull bear power — TradingView built-in (STD;Bull%Bear%Power v7.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+indicator("Bull bear power", shorttitle="BBP")
+lengthInput = input.int(13, title="Length")
+bullPower = high - ta.ema(close, lengthInput)
+bearPower = low - ta.ema(close, lengthInput)
+bbp = bullPower + bearPower 
+plot(bbp, color = bbp >= 0 ? #089981 : #f23645, title="BBPower", style = plot.style_columns)
+hline(0, "Zero line")

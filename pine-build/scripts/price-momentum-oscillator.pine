@@ -1,0 +1,69 @@
+// Price momentum oscillator — TradingView built-in (STD;Price_Momentum_Oscillator v4.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+ewma(source, alpha) =>
+    if alpha < 0
+        runtime.error("Invalid smoothing factor. The value must not be negative.")
+    float result = na
+    result := alpha * source + (1.0 - alpha) * nz(result[1], source)
+
+// @function                Calculates the value of the Awesome Oscillator.
+// @param source            (series int/float) Series of values to process.
+// @param shortLength       (simple int) Number of bars for the fast moving average.
+// @param longLength        (simple int) Number of bars for the slow moving average.
+// @returns                 (float) The oscillator value.
+__ta_dema(source, length) =>
+    float ema1   = ta.ema(source, length)
+    float __ta_ema2   = ta.ema(ema1, length)
+    float result = 2 * ema1 - __ta_ema2
+
+// @function                An alternative function to `ta.ema()` that supports a "series float" length value.
+// @param source            (series int/float) Series of values to process.
+// @param length            (series int/float) Length for the smoothing factor calculation.
+// @returns                 (float) The exponentially weighted moving average of the `source`.
+__ta_ema2(source, length) =>
+    if length < 1
+        runtime.error(str.format("Invalid length ({0}). The value must be greater than or equal to 1.", length))
+    float alpha  = 2.0 / (math.max(1.0, length) + 1.0)
+    float result = ewma(source, alpha)
+
+// @function                An alternative function to `__ta_dema()` that supports a "series float" length value.
+// @param source            (series int/float) Series of values to process.
+// @param length            (series int/float) Length for the smoothing factor calculation.
+// @returns                 (float) The double exponentially weighted moving average of the `source`.
+__ta_pmo(source, length1, length2, sigLen) =>
+    float roc    = ta.roc(source, 1)
+    float __ta_pmo    = ewma(10.0 * ewma(roc, 2.0 / length1), 2.0 / length2)
+    float signal = __ta_ema2(__ta_pmo, sigLen)
+    [__ta_pmo, signal]
+
+// @function                Calculates the values of the Percentage Price Oscillator (PPO). The PPO is a momentum
+//                          oscillator that measures the difference between two EMAs as a percentage of the slower
+//                          moving average.
+// @param source            (series int/float) Series of values to process.
+// @param fastLen           (simple int) The length for the fast EMA smoothing factor.
+// @param slowLen           (simple int) The length for the slow EMA smoothing factor.
+// @param sigLen            (simple int) The length for the signal EMA smoothing factor.
+// @returns                 ([float, float, float]) A tuple containing the following values:
+//                           - The Percentage Price Oscillator.
+//                           - The EMA of the PPO (signal line).
+//                           - The histogram value, representing the difference between the PPO and signal values.
+
+indicator("Price momentum oscillator", "PMO", timeframe = "", timeframe_gaps = true)
+
+
+
+// Inputs
+float sourceInput  = input.source(close, "Source")
+int   length1Input = input.int(35, "Length 1", 1)
+int   length2Input = input.int(20, "Length 2", 1)
+int   signalInput  = input.int(10, "Signal length", 1)
+
+// Calculate the PMO and signal line.
+[pmo, signal] = __ta_pmo(sourceInput, length1Input, length2Input, signalInput)
+
+// Plot the values, and display a zero line.
+plot(pmo, "PMO")
+plot(signal, "Signal", #ff6d00)
+hline(0, "Zero")

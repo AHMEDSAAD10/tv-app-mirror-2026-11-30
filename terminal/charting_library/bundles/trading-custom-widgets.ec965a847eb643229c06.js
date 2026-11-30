@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunktradingview=self.webpackChunktradingview||[]).push([[28386],{368435(e,n,r){r.r(n),r.d(n,{render:()=>d});var t=r(413274),u=(r(779474),r(214041)),a=r(182833),i=r(928334);function d(e,n,r){e?u.render((0,t.jsx)(i.QuantityCalculator,{...(0,a.ensureDefined)(r)}),n):u.unmountComponentAtNode(n)}}}]);

@@ -1,0 +1,12 @@
+//@version=5
+// Fixture: limit entries (pyramiding=2 so a second entry is allowed while
+// "L" is open). "L" (limit 100.5, placed bar 1) fills inside bar 4, whose
+// path is 101.5 -> 102 -> 100 -> 100.5, at the limit price 100.5. "G"
+// (limit 101, bar 5) fills at bar 6's open 99.5 because the bar opens
+// through the limit (the open wins).
+strategy("Limit entry", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, limit=100.5)
+if bar_index == 5
+    strategy.entry("G", strategy.long, limit=101)
+plot(close)

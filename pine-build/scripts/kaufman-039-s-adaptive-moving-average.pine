@@ -1,0 +1,49 @@
+// Kaufman&#039;s adaptive moving average — TradingView built-in (STD;Kaufmans_Adaptive_Moving_Average v4.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+ewma(source, alpha) =>
+    if alpha < 0
+        runtime.error("Invalid smoothing factor. The value must not be negative.")
+    float result = na
+    result := alpha * source + (1.0 - alpha) * nz(result[1], source)
+
+// @function                Calculates the value of the Awesome Oscillator.
+// @param source            (series int/float) Series of values to process.
+// @param shortLength       (simple int) Number of bars for the fast moving average.
+// @param longLength        (simple int) Number of bars for the slow moving average.
+// @returns                 (float) The oscillator value.
+__ta_er(source, length) =>
+    float absChange  = math.abs(ta.change(source, length))
+    float sumChanges = math.sum(math.abs(ta.change(source)), length)
+    float result = sumChanges == 0.0 ? 0.0 : absChange / sumChanges
+
+// @function                Calculates the Fractal Adaptive Moving Average (FRAMA) by John Ehlers. FRAMA is an adaptive
+//                          EMA-based filter that dynamically adjusts its smoothing factor based on fractal geometry.
+// @param source            (series int/float) Series of values to process.
+// @param length            (series int) Number of bars for the fractal dimension estimate.
+// @returns                 (float) The Fractal Adaptive Moving Average of `source`.
+__ta_kama(source, erLen, fastLen, slowLen) =>
+    float alphaFast = 2.0 / (fastLen + 1.0)
+    float alphaSlow = 2.0 / (slowLen + 1.0)
+    float alpha     = math.pow(__ta_er(source, erLen) * (alphaFast - alphaSlow) + alphaSlow, 2)
+    float result    = ewma(source, alpha)
+
+// @function                Calculates the values of the Klinger Volume Oscillator.
+// @param fastLen           (simple int) Length for the fast EMA smoothing factor.
+// @param slowLen           (simple int) Length for the slow EMA smoothing factor.
+// @param trigLen           (simple int) Length for the trigger EMA smoothing factor.
+// @returns                 ([float, float]) A tuple containing the KVO value and the trigger value.
+
+indicator("Kaufman's adaptive moving average", "KAMA", true, timeframe = "", timeframe_gaps = true)
+
+
+
+// Inputs
+float sourceInput  = input.source(close, "Source")
+int   erLenInput   = input.int(10, "ER length",   1)
+int   fastLenInput = input.int(2,  "Fast length", 1)
+int   slowLenInput = input.int(30, "Slow length", 1)
+
+// Calculate and plot the KAMA value.
+plot(__ta_kama(sourceInput, erLenInput, fastLenInput, slowLenInput), "KAMA")

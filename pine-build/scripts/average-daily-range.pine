@@ -1,0 +1,8 @@
+// Average daily range — TradingView built-in (STD;Average%Day%Range v9.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+indicator("Average daily range", shorttitle="ADR", timeframe="", timeframe_gaps=true)
+lengthInput = input.int(14, title="Length")
+adr = ta.sma(high - low, lengthInput)
+plot(adr, title="ADR")

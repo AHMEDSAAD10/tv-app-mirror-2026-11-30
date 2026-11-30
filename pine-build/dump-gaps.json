@@ -1,0 +1,62 @@
+{
+ "__labels__": {
+  "n": 0,
+  "sample": []
+ },
+ "__lines__": {
+  "n": 0,
+  "sample": []
+ },
+ "__boxes__": {
+  "n": 0,
+  "sample": []
+ },
+ "__polylines__": {
+  "n": 0,
+  "sample": []
+ },
+ "__tables__": {
+  "n": 1,
+  "sample": [
+   {
+    "id": 0,
+    "position": "bottom_right",
+    "columns": 1,
+    "rows": 1,
+    "bgcolor": "",
+    "frame_color": "",
+    "frame_width": 0,
+    "border_color": "",
+    "border_width": 0,
+    "force_overlay": false,
+    "_deleted": false,
+    "cells": [
+     [
+      {
+       "text": "No gaps found on the current chart. \n The cause could be that some exchanges align the open of new bars on the close of the previous one, resulting in charts with no gaps. Alternatively, your Minimal Deviation might be too high.",
+       "width": 0,
+       "height": 0,
+       "text_color": "#1e293b",
+       "text_halign": "center",
+       "text_valign": "center",
+       "text_size": "normal",
+       "bgcolor": "#d1d4dc",
+       "tooltip": "",
+       "text_font_family": "default",
+       "text_formatting": "none",
+       "_merged": false,
+       "_merge_parent": null
+      }
+     ]
+    ],
+    "merges": []
+   }
+  ]
+ },
+ "__linefills__": {
+  "n": 0,
+  "sample": []
+ },
+ "bgcolor": [],
+ "plotTitles": []
+}

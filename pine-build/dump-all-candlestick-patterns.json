@@ -1,0 +1,83 @@
+{
+ "__labels__": {
+  "n": 42,
+  "sample": [
+   {
+    "id": 0,
+    "x": 15,
+    "y": null,
+    "text": "D",
+    "xloc": "bi",
+    "yloc": "pr",
+    "color": "#787B86",
+    "style": "style_label_up",
+    "textcolor": "#FFFFFF",
+    "size": "normal",
+    "textalign": "center",
+    "tooltip": "Doji\nWhen the open and close of a security are essentially equal to each other, a doji candle forms. The length of both upper and lower shadows may vary, causing the candlestick you are left with to either resemble a cross, an inverted cross, or a plus sign. Doji candles show the playout of buyer-seller indecision in a tug-of-war of sorts. As price moves either above or below the opening level during the session, the close is either at or near the opening level.",
+    "text_font_family": "default",
+    "force_overlay": false,
+    "text_formatting": "none",
+    "_deleted": false
+   },
+   {
+    "id": 1,
+    "x": 20,
+    "y": null,
+    "text": "D",
+    "xloc": "bi",
+    "yloc": "pr",
+    "color": "#787B86",
+    "style": "style_label_up",
+    "textcolor": "#FFFFFF",
+    "size": "normal",
+    "textalign": "center",
+    "tooltip": "Doji\nWhen the open and close of a security are essentially equal to each other, a doji candle forms. The length of both upper and lower shadows may vary, causing the candlestick you are left with to either resemble a cross, an inverted cross, or a plus sign. Doji candles show the playout of buyer-seller indecision in a tug-of-war of sorts. As price moves either above or below the opening level during the session, the close is either at or near the opening level.",
+    "text_font_family": "default",
+    "force_overlay": false,
+    "text_formatting": "none",
+    "_deleted": false
+   },
+   {
+    "id": 2,
+    "x": 52,
+    "y": 117.9242027171408,
+    "text": "D",
+    "xloc": "bi",
+    "yloc": "pr",
+    "color": "#787B86",
+    "style": "style_label_up",
+    "textcolor": "#FFFFFF",
+    "size": "normal",
+    "textalign": "center",
+    "tooltip": "Doji\nWhen the open and close of a security are essentially equal to each other, a doji candle forms. The length of both upper and lower shadows may vary, causing the candlestick you are left with to either resemble a cross, an inverted cross, or a plus sign. Doji candles show the playout of buyer-seller indecision in a tug-of-war of sorts. As price moves either above or below the opening level during the session, the close is either at or near the opening level.",
+    "text_font_family": "default",
+    "force_overlay": false,
+    "text_formatting": "none",
+    "_deleted": false
+   }
+  ]
+ },
+ "__lines__": {
+  "n": 0,
+  "sample": []
+ },
+ "__boxes__": {
+  "n": 0,
+  "sample": []
+ },
+ "__polylines__": {
+  "n": 0,
+  "sample": []
+ },
+ "__tables__": {
+  "n": 0,
+  "sample": []
+ },
+ "__linefills__": {
+  "n": 0,
+  "sample": []
+ },
+ "bgcolor": [],
+ "plotTitles": []
+}

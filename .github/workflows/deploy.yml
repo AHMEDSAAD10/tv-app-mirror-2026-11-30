@@ -1,0 +1,77 @@
+# Push to main -> test -> build image -> deploy to the cloud host.
+# Nothing here runs on your laptop.
+name: deploy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: syntax check
+        run: |
+          node --check serve.js
+          node --check wsproxy.js
+          node --check app-local/auth.js
+          node --check app-local/api/index.js
+          node --check app-local/db/index.js
+          node --check deploy/docker-entrypoint.mjs
+      - name: offline checks (blocking)
+        run: |
+          node tools/p3-check.mjs
+          node test-auth.js
+      - name: live-server checks (non-blocking)
+        continue-on-error: true
+        run: |
+          PORT=8288 WS_PROXY=127.0.0.1:8090 node wsproxy.js &
+          PORT=8288 WS_PROXY=127.0.0.1:8090 node serve.js &
+          sleep 6
+          for f in test-*.js; do echo "== $f"; node "$f" || true; done
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+  # Enable by setting repository variable DEPLOY_ENABLED=true and the secrets:
+  # DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY  (Settings -> Secrets and variables)
+  deploy:
+    needs: build
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            cd /opt/tv
+            docker compose pull
+            docker compose up -d

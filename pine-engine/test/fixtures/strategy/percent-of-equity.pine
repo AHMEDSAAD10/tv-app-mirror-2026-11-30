@@ -1,0 +1,14 @@
+//@version=5
+// Fixture: percent-of-equity sizing. 10% of equity at the bar's close:
+// bar 1: 10000 * 10% / 101.5 = 9.85 -> 9 units; after the first trade
+// (-9.00) bar 6 sizes 9991 * 10% / 101 = 9.89 -> 9 units again.
+strategy("Percent of equity", initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10)
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+if bar_index == 4
+    strategy.close("L")
+if bar_index == 6
+    strategy.entry("L", strategy.long)
+if bar_index == 8
+    strategy.close("L")
+plot(close)

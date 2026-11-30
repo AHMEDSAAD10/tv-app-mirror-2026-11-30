@@ -1,0 +1,62 @@
+# docker-compose.yml — one strong box: app + Caddy (TLS) + Postgres.
+# Copy .env.example to .env in this folder and edit DOMAIN first.
+#
+#   docker compose up -d --build     # build + start
+#   docker compose logs -f app       # follow the app
+#   docker compose pull && docker compose up -d   # update after a deploy
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ghcr.io/OWNER/REPO:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8288"
+      WS_PROXY: 127.0.0.1:8090
+      # When the Postgres repository backend lands, set:
+      # DATABASE_URL: postgres://tv:tv@postgres:5432/tv
+    volumes:
+      - app-data:/app/data
+      - app-backups:/app/backups
+    expose:
+      - "8288"
+    depends_on:
+      - postgres
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tv
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: tv
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ../app-local/db/schema.postgres.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+    expose:
+      - "5432"
+
+volumes:
+  app-data:
+  app-backups:
+  caddy-data:
+  caddy-config:
+  pg-data:

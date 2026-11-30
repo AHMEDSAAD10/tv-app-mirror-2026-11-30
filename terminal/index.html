@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradingView Terminal — local, unlimited indicators</title>
+<style>
+  html,body{margin:0;height:100%;background:#131722;overflow:hidden}
+  #tv_chart_container{height:100%;width:100%}
+</style>
+</head>
+<body>
+<div id="tv_chart_container"></div>
+
+<script>
+  // The datafeed talks the TradingView chart protocol through our local
+  // WebSocket re-origin proxy (wsproxy.js on 8090).
+  window.__TVWS_URL = 'ws://127.0.0.1:8090/socket.io/websocket';
+</script>
+<script src="/terminal/charting_library/charting_library.standalone.js"></script>
+<script src="/terminal/datafeed.js"></script>
+<script>
+(function () {
+  function boot() {
+    if (!window.TradingView || !window.TvDatafeed) { return setTimeout(boot, 60); }
+    var feed = new window.TvDatafeed();
+    window.__tvFeed = feed;
+    window.tvWidget = new TradingView.widget({
+      container: 'tv_chart_container',
+      library_path: '/terminal/charting_library/',
+      datafeed: feed,
+      symbol: 'OANDA:EURUSD',
+      interval: '60',
+      timezone: 'Etc/UTC',
+      locale: 'en',
+      theme: 'dark',
+      autosize: true,
+      fullscreen: true,
+      debug: false,
+      // Indicators are computed by the library itself — no study limit.
+      workers: { enabled: true },
+      disabled_features: ['use_localstorage_for_settings'],
+      enabled_features: [
+        'study_templates',
+        'seconds_resolution',
+        'secondary_series_extend_time_scale',
+        'items_favoriting',
+        'show_percent_option_for_right_margin',
+        'display_data_mode',
+        'pre_post_market_sessions'
+      ],
+      charts_storage_url: 'http://127.0.0.1:8088',
+      charts_storage_api_version: '1.1',
+      client_id: 'local_terminal',
+      user_id: 'local_user',
+      auto_save_delay: 2,
+      loading_screen: { backgroundColor: '#131722', foregroundColor: '#2962FF' },
+      widgetbar: { details: true, watchlist: true, datawindow: true, news: false }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

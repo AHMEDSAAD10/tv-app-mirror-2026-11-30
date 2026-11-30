@@ -1,0 +1,126 @@
+{
+ "__labels__": {
+  "n": 9,
+  "sample": [
+   {
+    "id": 0,
+    "x": 1707004800000,
+    "y": 144.79212310979563,
+    "text": "144.79 (0.00) \n48.015K",
+    "xloc": "bt",
+    "yloc": "ab",
+    "color": "",
+    "style": "style_none",
+    "textcolor": "#4CAF50",
+    "size": "normal",
+    "textalign": "center",
+    "tooltip": "",
+    "text_font_family": "default",
+    "force_overlay": false,
+    "text_formatting": "none",
+    "_deleted": false
+   },
+   {
+    "id": 1,
+    "x": 1710115200000,
+    "y": 97.35147299121533,
+    "text": "97.35 (-47.44) \n53.73K",
+    "xloc": "bt",
+    "yloc": "bl",
+    "color": "",
+    "style": "style_none",
+    "textcolor": "#F23645",
+    "size": "normal",
+    "textalign": "center",
+    "tooltip": "",
+    "text_font_family": "default",
+    "force_overlay": false,
+    "text_formatting": "none",
+    "_deleted": false
+   },
+   {
+    "id": 2,
+    "x": 1713052800000,
+    "y": 144.7301899896344,
+    "text": "144.73 (+47.38) \n47.775K",
+    "xloc": "bt",
+    "yloc": "ab",
+    "color": "",
+    "style": "style_none",
+    "textcolor": "#4CAF50",
+    "size": "normal",
+    "textalign": "center",
+    "tooltip": "",
+    "text_font_family": "default",
+    "force_overlay": false,
+    "text_formatting": "none",
+    "_deleted": false
+   }
+  ]
+ },
+ "__lines__": {
+  "n": 9,
+  "sample": [
+   {
+    "id": 0,
+    "x1": 1707004800000,
+    "y1": 144.79212310979563,
+    "x2": 1707004800000,
+    "y2": 144.79212310979563,
+    "xloc": "bt",
+    "extend": "none",
+    "color": "#2962FF",
+    "style": "style_solid",
+    "width": 2,
+    "force_overlay": false,
+    "_deleted": false
+   },
+   {
+    "id": 1,
+    "x1": 1707004800000,
+    "y1": 144.79212310979563,
+    "x2": 1710115200000,
+    "y2": 97.35147299121533,
+    "xloc": "bt",
+    "extend": "none",
+    "color": "#2962FF",
+    "style": "style_solid",
+    "width": 2,
+    "force_overlay": false,
+    "_deleted": false
+   },
+   {
+    "id": 2,
+    "x1": 1710115200000,
+    "y1": 97.35147299121533,
+    "x2": 1713052800000,
+    "y2": 144.7301899896344,
+    "xloc": "bt",
+    "extend": "none",
+    "color": "#2962FF",
+    "style": "style_solid",
+    "width": 2,
+    "force_overlay": false,
+    "_deleted": false
+   }
+  ]
+ },
+ "__boxes__": {
+  "n": 0,
+  "sample": []
+ },
+ "__polylines__": {
+  "n": 0,
+  "sample": []
+ },
+ "__tables__": {
+  "n": 0,
+  "sample": []
+ },
+ "__linefills__": {
+  "n": 0,
+  "sample": []
+ },
+ "bgcolor": [],
+ "plotTitles": []
+}

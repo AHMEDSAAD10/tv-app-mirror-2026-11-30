@@ -1,0 +1,8 @@
+// Advance-decline line — TradingView built-in (STD;Advance%1Decline%1Line v30.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+indicator(title = "Advance-decline line", shorttitle="ADL", format=format.price, precision=2)
+adlCalc(difference) => ta.cum(difference > 0 ? math.sqrt(difference) : -math.sqrt(-difference))
+adl = request.security("(USI:ADVN.NY - USI:DECL.NY) / (USI:UNCH.NY + 1)", timeframe.period, adlCalc(close))
+plot(adl, "Advance Decline Line")

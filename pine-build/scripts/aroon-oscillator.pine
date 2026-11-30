@@ -1,0 +1,30 @@
+// Aroon oscillator — TradingView built-in (STD;Aroon_Oscillator v4.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+__ta_aroon(length) =>
+    float aroonDown = 100 * (ta.lowestbars(low,   length + 1) + length) / length
+    float aroonUp   = 100 * (ta.highestbars(high, length + 1) + length) / length
+    [aroonUp, aroonDown]
+
+// @function                An alternative function to `ta.atr()` that supports a "series float" length value.
+// @param length            (series int/float) Length for the smoothing factor calculation.
+// @returns                 (float) The ATR value.
+
+indicator("Aroon oscillator", "Aroon osc", timeframe = "", timeframe_gaps = true)
+
+
+
+int lengthInput = input.int(14, "Length", 1)
+
+// Calculate Aroon Up and Aroon Down values, then compute their difference.
+[aroonUp, aroonDn] = __ta_aroon(lengthInput)
+float osc = aroonUp - aroonDn
+
+// Plot the oscillator and display threshold lines.
+oscPlot  = plot(osc, "Oscillator", osc >= 0 ? #4caf50 : #ff5252)
+zeroPlot = plot(0, "", na, display = display.none, editable = false)
+fill(oscPlot, zeroPlot, osc >= 0 ? #4caf501a : #ff52521a, "Oscillator fill")
+hline(0,   "Center")
+hline(90,  "Upper level")
+hline(-90, "Lower level")

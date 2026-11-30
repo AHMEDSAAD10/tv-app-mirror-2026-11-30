@@ -1,0 +1,431 @@
+/*
+ * Purple theme palette for the mirrored TradingView shell.
+ *
+ * Colours sampled from Brave Private / Private-with-Tor windows. The app chrome
+ * is driven by the raw --color-cold-gray-* ramp and the --color-tv-blue-*
+ * accent ramp, so tinting those two ramps recolours every semantic token at
+ * once. The chart canvas keeps its own colours.
+ *
+ * Three purple variations share one accent + tint base and differ in the
+ * neutral ramp and decoration:
+ *   purple  — Brave Private (deep #221527-ish)
+ *   tor     — Brave Private with Tor (lifted violet + concentric ring motif)
+ *   violet  — softer lavender variant
+ *
+ * Scoped to html[data-tvtheme=...] (specificity 0,1,1) so it wins over the
+ * :root palette (0,1,0) and is inert until a purple variant is selected.
+ */
+
+/* ------------------------------------------------ shared purple tint (all) */
+html[data-tvtheme] {
+  /* flat anchors */
+  --color-black: #1a1020;
+  --color-white: #f7f2fa;
+
+  /* accent ramp -> violet */
+  --color-tv-blue-50: #eae4ff;
+  --color-tv-blue-100: #d6ccff;
+  --color-tv-blue-200: #b9a8ff;
+  --color-tv-blue-300: #9c86ff;
+  --color-tv-blue-400: #8a70ff;
+  --color-tv-blue-500: #7c5cff;
+  --color-tv-blue-600: #6a49f0;
+  --color-tv-blue-700: #583ad6;
+  --color-tv-blue-800: #472fbd;
+  --color-tv-blue-900: #35239e;
+  --color-tv-blue-a100: #a08cff;
+  --color-tv-blue-a200: #8a72ff;
+  --color-tv-blue-a400: #7c5cff;
+  --color-tv-blue-a600: #7c5cff;
+  --color-tv-blue-a700: #3a2b7a;
+  --color-tv-blue-a800: #2c2166;
+  --color-tv-blue-a900: #241a52;
+
+  /* dark theme hard-codes a few translucent surfaces outside the ramp */
+  --color-background-glass-primary: #160f1ed9;
+  --color-background-glass-secondary: #160f1ebf;
+  --color-border-glass: #b0a0b91a;
+}
+
+/* ------------------------------------------------ variation: Private (purple) */
+html[data-tvtheme="purple"] {
+  --color-cold-gray-50: #faf7fb;
+  --color-cold-gray-100: #f4eef6;
+  --color-cold-gray-150: #ece4ef;
+  --color-cold-gray-200: #e0d5e5;
+  --color-cold-gray-250: #d1c2d8;
+  --color-cold-gray-300: #c0adc8;
+  --color-cold-gray-350: #ae98b8;
+  --color-cold-gray-400: #9c83a7;
+  --color-cold-gray-450: #8a6f97;
+  --color-cold-gray-500: #795c88;
+  --color-cold-gray-550: #6a4b7a;
+  --color-cold-gray-600: #5b3d6b;
+  --color-cold-gray-650: #4d305c;
+  --color-cold-gray-700: #3f254d;
+  --color-cold-gray-750: #321d3e;
+  --color-cold-gray-800: #281732;
+  --color-cold-gray-850: #211428;
+  --color-cold-gray-900: #1a1020;
+  --color-cold-gray-950: #120b18;
+}
+
+/* ------------------------------------------------ variation: Private with Tor */
+html[data-tvtheme="tor"] {
+  --color-accent-slider: #a98bff;
+  --color-cold-gray-50: #fbf8fd;
+  --color-cold-gray-100: #f6effa;
+  --color-cold-gray-150: #efe5f5;
+  --color-cold-gray-200: #e4d7ec;
+  --color-cold-gray-250: #d6c5e0;
+  --color-cold-gray-300: #c6b1d2;
+  --color-cold-gray-350: #b59dc3;
+  --color-cold-gray-400: #a489b4;
+  --color-cold-gray-450: #9378a4;
+  --color-cold-gray-500: #826892;
+  --color-cold-gray-550: #735a82;
+  --color-cold-gray-600: #634c71;
+  --color-cold-gray-650: #553f62;
+  --color-cold-gray-700: #473353;
+  --color-cold-gray-750: #3a2846;
+  --color-cold-gray-800: #33233f;
+  --color-cold-gray-850: #2b1d36;
+  --color-cold-gray-900: #23172c;
+  --color-cold-gray-950: #1b1122;
+  --color-tv-blue-500: #8f6dff;
+  --color-tv-blue-600: #7d5bf2;
+  --color-tv-blue-a700: #46318c;
+  --color-tv-blue-a800: #382676;
+  --color-tv-blue-a900: #2c1e5e;
+}
+
+/* Tor's signature: concentric purple rings anchored to the top-right corner,
+   drawn as a thin fixed strip along the top edge so it reads like browser
+   chrome without covering the chart or the side panels. */
+html[data-tvtheme="tor"] .chart-page {
+  background-color: var(--color-cold-gray-800);
+}
+html[data-tvtheme="tor"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 560px;
+  height: 240px;
+  pointer-events: none;
+  z-index: 5;
+  background-image:
+    radial-gradient(circle at 100% 0,
+      transparent 0, transparent 46px,
+      rgba(170, 142, 255, 0.55) 46px, rgba(170, 142, 255, 0.55) 49px, transparent 49px,
+      transparent 92px,
+      rgba(170, 142, 255, 0.46) 92px, rgba(170, 142, 255, 0.46) 95px, transparent 95px,
+      transparent 140px,
+      rgba(170, 142, 255, 0.36) 140px, rgba(170, 142, 255, 0.36) 143px, transparent 143px,
+      transparent 190px,
+      rgba(170, 142, 255, 0.26) 190px, rgba(170, 142, 255, 0.26) 193px, transparent 193px,
+      transparent 242px,
+      rgba(170, 142, 255, 0.17) 242px, rgba(170, 142, 255, 0.17) 245px, transparent 245px);
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: 560px 240px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 58%, transparent 100%);
+}
+
+/* ------------------------------------------------ variation: Violet Mist */
+html[data-tvtheme="violet"] {
+  --color-cold-gray-50: #faf8fd;
+  --color-cold-gray-100: #f3eefb;
+  --color-cold-gray-150: #eae2f5;
+  --color-cold-gray-200: #ddd2ee;
+  --color-cold-gray-250: #cbbde4;
+  --color-cold-gray-300: #b7a6d6;
+  --color-cold-gray-350: #a390c6;
+  --color-cold-gray-400: #907cb5;
+  --color-cold-gray-450: #7d69a2;
+  --color-cold-gray-500: #6b578f;
+  --color-cold-gray-550: #5b487d;
+  --color-cold-gray-600: #4c3b6b;
+  --color-cold-gray-650: #3f305a;
+  --color-cold-gray-700: #34274a;
+  --color-cold-gray-750: #2b203e;
+  --color-cold-gray-800: #241a35;
+  --color-cold-gray-850: #1d152c;
+  --color-cold-gray-900: #171024;
+  --color-cold-gray-950: #110b1b;
+}
+
+/* ------------------------------------------------ variation: Brave Tor Ripple
+   Overall colour = the Private-with-Tor tab-bar purple. Shapes = the two
+   overlapping concentric-ring clusters Brave draws in the top-right of that
+   tab strip, reproduced as SVG and clipped to the top edge. */
+html[data-tvtheme="tor-ripple"] {
+  --color-cold-gray-50: #f7f4f8;
+  --color-cold-gray-100: #eee9f0;
+  --color-cold-gray-150: #e3dce6;
+  --color-cold-gray-200: #d7cddb;
+  --color-cold-gray-250: #c9bccf;
+  --color-cold-gray-300: #bcadc3;
+  --color-cold-gray-350: #ae9db7;
+  --color-cold-gray-400: #a08daa;
+  --color-cold-gray-450: #927d9e;
+  --color-cold-gray-500: #846e92;
+  --color-cold-gray-550: #776086;
+  --color-cold-gray-600: #6a527b;
+  --color-cold-gray-650: #5d4570;
+  --color-cold-gray-700: #513966;
+  --color-cold-gray-750: #452f5d;
+  --color-cold-gray-800: #3a284f;
+  --color-cold-gray-850: #2e1e42;
+  --color-cold-gray-900: #241634;
+  --color-cold-gray-950: #1b0f28;
+  --color-tv-blue-500: #8a63d6;
+  --color-tv-blue-600: #7a53c9;
+  --color-tv-blue-a700: #43306e;
+  --color-tv-blue-a800: #362659;
+  --color-tv-blue-a900: #2a1e46;
+}
+html[data-tvtheme="tor-ripple"] .chart-page {
+  background-color: var(--color-cold-gray-800);
+}
+html[data-tvtheme="tor-ripple"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 620px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 5;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='260' viewBox='0 0 620 260'%3E%3Cg fill='none' stroke='%239a74c4' stroke-width='1.5'%3E%3Ccircle cx='572' cy='-18' r='24' opacity='.62'/%3E%3Ccircle cx='572' cy='-18' r='36' opacity='.58'/%3E%3Ccircle cx='572' cy='-18' r='48' opacity='.54'/%3E%3Ccircle cx='572' cy='-18' r='60' opacity='.5'/%3E%3Ccircle cx='572' cy='-18' r='72' opacity='.45'/%3E%3Ccircle cx='572' cy='-18' r='84' opacity='.41'/%3E%3Ccircle cx='572' cy='-18' r='96' opacity='.37'/%3E%3Ccircle cx='572' cy='-18' r='108' opacity='.32'/%3E%3Ccircle cx='572' cy='-18' r='120' opacity='.28'/%3E%3Ccircle cx='572' cy='-18' r='132' opacity='.24'/%3E%3Ccircle cx='572' cy='-18' r='144' opacity='.2'/%3E%3Ccircle cx='572' cy='-18' r='156' opacity='.16'/%3E%3Ccircle cx='572' cy='-18' r='168' opacity='.12'/%3E%3Cg%3E%3Ccircle cx='482' cy='64' r='14' opacity='.64'/%3E%3Ccircle cx='482' cy='64' r='26' opacity='.59'/%3E%3Ccircle cx='482' cy='64' r='38' opacity='.53'/%3E%3Ccircle cx='482' cy='64' r='50' opacity='.47'/%3E%3Ccircle cx='482' cy='64' r='62' opacity='.41'/%3E%3Ccircle cx='482' cy='64' r='74' opacity='.35'/%3E%3Ccircle cx='482' cy='64' r='86' opacity='.29'/%3E%3Ccircle cx='482' cy='64' r='98' opacity='.23'/%3E%3Ccircle cx='482' cy='64' r='110' opacity='.17'/%3E%3Ccircle cx='482' cy='64' r='122' opacity='.11'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='614' cy='104' r='10' opacity='.5'/%3E%3Ccircle cx='614' cy='104' r='22' opacity='.44'/%3E%3Ccircle cx='614' cy='104' r='34' opacity='.37'/%3E%3Ccircle cx='614' cy='104' r='46' opacity='.3'/%3E%3Ccircle cx='614' cy='104' r='58' opacity='.23'/%3E%3Ccircle cx='614' cy='104' r='70' opacity='.16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: 620px 260px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 60%, transparent 100%);
+}
+
+/* ------------------------------------------------ variation: Tab Purple
+   The same Private-with-Tor tab-bar purple as its own flat variation (no
+   ring motif) so the colour can be used on a normal, non-private look. */
+html[data-tvtheme="tab-purple"] {
+  --color-cold-gray-50: #f8f5f9;
+  --color-cold-gray-100: #efeaf1;
+  --color-cold-gray-150: #e4dde8;
+  --color-cold-gray-200: #d7cedd;
+  --color-cold-gray-250: #c8bdd1;
+  --color-cold-gray-300: #b9abc5;
+  --color-cold-gray-350: #ab9bb9;
+  --color-cold-gray-400: #9d8bad;
+  --color-cold-gray-450: #8f7ba1;
+  --color-cold-gray-500: #816c95;
+  --color-cold-gray-550: #745f89;
+  --color-cold-gray-600: #67527e;
+  --color-cold-gray-650: #5a4573;
+  --color-cold-gray-700: #4e3969;
+  --color-cold-gray-750: #42305e;
+  --color-cold-gray-800: #3a284f;
+  --color-cold-gray-850: #2f1f42;
+  --color-cold-gray-900: #251734;
+  --color-cold-gray-950: #1c1028;
+}
+
+/* ------------------------------------------------ dropdown + manager chrome */
+.tvx-theme-control {
+  display: inline-flex;
+  align-items: center;
+}
+.tvx-theme-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 4px 26px 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-primary-neutral-normal, #54445f);
+  background-color: var(--color-background-secondary, #170f1e);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--color-content-primary-neutral, #c0b0c7);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  outline: none;
+  max-width: 210px;
+}
+.tvx-theme-select:hover,
+.tvx-theme-select:focus-visible {
+  border-color: var(--color-tv-blue-500, #7c5cff);
+}
+.tvx-theme-select option {
+  background-color: #170f1e;
+  color: #e1d8e6;
+}
+
+/* theme manager modal */
+.tvx-manager-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(10, 6, 16, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tvx-manager {
+  width: 360px;
+  max-width: calc(100vw - 40px);
+  background: #1d1329;
+  color: #e1d8e6;
+  border: 1px solid #4d305c;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  font-family: inherit;
+  overflow: hidden;
+}
+.tvx-manager__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #3f254d;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tvx-manager__list {
+  max-height: 320px;
+  overflow: auto;
+  padding: 6px;
+}
+.tvx-manager__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px;
+  border-radius: 7px;
+}
+.tvx-manager__row:hover {
+  background: #281732;
+}
+.tvx-theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex: 0 0 auto;
+}
+.tvx-manager__name {
+  flex: 1 1 auto;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tvx-manager__name.is-deleted {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.tvx-manager__btn {
+  border: 1px solid #4d305c;
+  background: #241732;
+  color: #c0adc8;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.tvx-manager__btn:hover {
+  border-color: #7c5cff;
+  color: #f7f2fa;
+}
+.tvx-manager__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #3f254d;
+}
+.tvx-manager__x {
+  border: 0;
+  background: transparent;
+  color: #c0adc8;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tvx-manager__x:hover {
+  color: #fff;
+}
+
+/* -------------------------------------------- custom theme creator chrome */
+.tvx-creator-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(10, 6, 16, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tvx-creator {
+  width: 420px;
+  max-width: calc(100vw - 40px);
+  background: #1d1329;
+  color: #e1d8e6;
+  border: 1px solid #4d305c;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  font-family: inherit;
+  overflow: hidden;
+}
+.tvx-creator__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+}
+.tvx-creator__label {
+  flex: 0 0 100px;
+  font-size: 12px;
+  color: #c0adc8;
+}
+.tvx-creator__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+.tvx-creator__name {
+  flex: 1 1 auto;
+  background: #241732;
+  border: 1px solid #4d305c;
+  color: #e1d8e6;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+  outline: none;
+}
+.tvx-creator__hex {
+  width: 84px;
+  background: #241732;
+  border: 1px solid #4d305c;
+  color: #e1d8e6;
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 12px;
+  outline: none;
+}
+.tvx-creator__name:focus,
+.tvx-creator__hex:focus {
+  border-color: #7c5cff;
+}
+.tvx-creator__color {
+  width: 34px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid #4d305c;
+  border-radius: 6px;
+  background: #241732;
+  cursor: pointer;
+}

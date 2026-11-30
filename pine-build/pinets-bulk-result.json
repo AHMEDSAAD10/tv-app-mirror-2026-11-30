@@ -1,0 +1,2098 @@
+{
+  "total": 165,
+  "ok": 153,
+  "fail": 12,
+  "withSeries": 102,
+  "silent": 51,
+  "rows": [
+    {
+      "file": "24-hour-volume.pine",
+      "series": 1,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "24H Volume"
+      ],
+      "ok": true,
+      "ms": 112
+    },
+    {
+      "file": "abandoned-baby-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 39
+    },
+    {
+      "file": "abandoned-baby-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 30
+    },
+    {
+      "file": "accumulation-distribution.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Accumulation/distribution"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "advance-decline-line.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Advance Decline Line"
+      ],
+      "ok": true,
+      "ms": 20
+    },
+    {
+      "file": "advance-decline-ratio-bars.pine",
+      "series": 2,
+      "seriesPts": 592,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ADR_B",
+        "Equality Line"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "advance-decline-ratio.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "all-candlestick-patterns.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 42,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 204
+    },
+    {
+      "file": "arnaud-legoux-moving-average.pine",
+      "series": 1,
+      "seriesPts": 292,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ALMA"
+      ],
+      "ok": true,
+      "ms": 11
+    },
+    {
+      "file": "aroon-oscillator.pine",
+      "series": 6,
+      "seriesPts": 1486,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Oscillator",
+        "#1",
+        "Oscillator fill",
+        "Center",
+        "Upper level",
+        "Lower level"
+      ],
+      "ok": true,
+      "ms": 26
+    },
+    {
+      "file": "aroon.pine",
+      "series": 2,
+      "seriesPts": 572,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Aroon Up",
+        "Aroon Down"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "auto-fib-extension.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 23,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 231
+    },
+    {
+      "file": "auto-fib-retracement.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 59,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 376
+    },
+    {
+      "file": "auto-pitchfork.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 18,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 210
+    },
+    {
+      "file": "average-daily-range.pine",
+      "series": 1,
+      "seriesPts": 287,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ADR"
+      ],
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "file": "average-directional-index.pine",
+      "series": 1,
+      "seriesPts": 273,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ADX"
+      ],
+      "ok": true,
+      "ms": 15
+    },
+    {
+      "file": "average-true-range.pine",
+      "series": 1,
+      "seriesPts": 287,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ATR"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "awesome-oscillator.pine",
+      "series": 1,
+      "seriesPts": 267,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "AO"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "balance-of-power.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "BOP"
+      ],
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "file": "bbtrend.pine",
+      "series": 2,
+      "seriesPts": 551,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "BBTrend",
+        "Zero line"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "bollinger-bands-b.pine",
+      "series": 9,
+      "seriesPts": 1781,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Bollinger Bands %b",
+        "#1",
+        "Overbought",
+        "Middle Band",
+        "Oversold",
+        "#5"
+      ],
+      "ok": true,
+      "ms": 24
+    },
+    {
+      "file": "bollinger-bands.pine",
+      "series": 4,
+      "seriesPts": 843,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Basis",
+        "Upper",
+        "Lower",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "bollinger-bandwidth.pine",
+      "series": 3,
+      "seriesPts": 633,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Bollinger BandWidth",
+        "Highest Expansion",
+        "Lowest Contraction"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "bollinger-bars.pine",
+      "series": 2,
+      "seriesPts": 600,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "#0",
+        "#1"
+      ],
+      "ok": true,
+      "ms": 4
+    },
+    {
+      "file": "bull-bear-power.pine",
+      "series": 2,
+      "seriesPts": 588,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "BBPower",
+        "Zero line"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "chaikin-money-flow.pine",
+      "series": 2,
+      "seriesPts": 581,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "CMF",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "chaikin-oscillator.pine",
+      "series": 2,
+      "seriesPts": 591,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Chaikin oscillator",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "chande-kroll-stop.pine",
+      "series": 2,
+      "seriesPts": 582,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Stop Long",
+        "Stop Short"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "chande-momentum-oscillator.pine",
+      "series": 2,
+      "seriesPts": 591,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Chande MO",
+        "Zero Line"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "chandelier-exit.pine",
+      "series": 2,
+      "seriesPts": 558,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Long exit",
+        "Short exit"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "chop-zone.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Chop Zone"
+      ],
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "file": "choppiness-index.pine",
+      "series": 5,
+      "seriesPts": 1187,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "CHOP",
+        "Upper Band",
+        "Middle Band",
+        "Lower Band",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "commodity-channel-index.pine",
+      "series": 9,
+      "seriesPts": 1449,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "CCI",
+        "Upper Band",
+        "Middle Band",
+        "Lower Band",
+        "Background",
+        "CCI-based MA"
+      ],
+      "ok": true,
+      "ms": 31
+    },
+    {
+      "file": "connors-rsi.pine",
+      "series": 5,
+      "seriesPts": 1100,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "CRSI",
+        "Upper Band",
+        "Middle Band",
+        "Lower Band",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 22
+    },
+    {
+      "file": "coppock-curve.pine",
+      "series": 1,
+      "seriesPts": 277,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Coppock Curve"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "correlation-coefficient.pine",
+      "series": 4,
+      "seriesPts": 1181,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Correlation",
+        "#1",
+        "#2",
+        "#3"
+      ],
+      "ok": true,
+      "ms": 24
+    },
+    {
+      "file": "cumulative-volume-delta.pine",
+      "ok": false,
+      "err": "Undeclared identifier \"tickPosVol\"",
+      "ms": 33
+    },
+    {
+      "file": "cumulative-volume-index.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "CVI"
+      ],
+      "ok": true,
+      "ms": 26
+    },
+    {
+      "file": "dark-cloud-cover-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "detrended-price-oscillator.pine",
+      "series": 2,
+      "seriesPts": 569,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "DPO",
+        "Zero Line"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "directional-movement-index.pine",
+      "series": 3,
+      "seriesPts": 845,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ADX",
+        "+DI",
+        "-DI"
+      ],
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "file": "doji-neutral.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 17,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "doji-star-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 23
+    },
+    {
+      "file": "doji-star-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 30
+    },
+    {
+      "file": "donchian-channels.pine",
+      "series": 4,
+      "seriesPts": 843,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Basis",
+        "Upper",
+        "Lower",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "double-exponential-moving-average.pine",
+      "series": 1,
+      "seriesPts": 284,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "DEMA"
+      ],
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "file": "downside-tasuki-gap-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "dragonfly-doji-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "ease-of-movement.pine",
+      "series": 1,
+      "seriesPts": 286,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "EOM"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "elder-039-s-force-index.pine",
+      "series": 2,
+      "seriesPts": 587,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Elder Force Index",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "engulfing-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 11,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 20
+    },
+    {
+      "file": "engulfing-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 14,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "envelope.pine",
+      "series": 4,
+      "seriesPts": 843,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Basis",
+        "Upper",
+        "Lower",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 13
+    },
+    {
+      "file": "evening-doji-star-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "evening-star-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "exponential-moving-average.pine",
+      "series": 5,
+      "seriesPts": 292,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "EMA",
+        "EMA-based MA",
+        "Upper Bollinger Band",
+        "Lower Bollinger Band",
+        "Bollinger Bands Background Fill"
+      ],
+      "ok": true,
+      "ms": 22
+    },
+    {
+      "file": "falling-three-methods-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "falling-window-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "fisher-transform.pine",
+      "series": 7,
+      "seriesPts": 2083,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "0",
+        "1.5",
+        "0.75",
+        "-0.75",
+        "-1.5",
+        "Fisher"
+      ],
+      "ok": true,
+      "ms": 26
+    },
+    {
+      "file": "gaps.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 1,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 33
+    },
+    {
+      "file": "gravestone-doji-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "hammer-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "hanging-man-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 23
+    },
+    {
+      "file": "harami-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "harami-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "file": "harami-cross-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 23
+    },
+    {
+      "file": "harami-cross-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "historical-volatility.pine",
+      "series": 1,
+      "seriesPts": 290,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "HV"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "hull-moving-average.pine",
+      "series": 1,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "HMA"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "ichimoku-cloud.pine",
+      "series": 8,
+      "seriesPts": 1889,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Conversion Line",
+        "Base Line",
+        "Lagging Span",
+        "Leading Span A",
+        "Leading Span B",
+        "Kumo Cloud Upper Line"
+      ],
+      "ok": true,
+      "ms": 20
+    },
+    {
+      "file": "inverted-hammer-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "file": "kaufman-039-s-adaptive-moving-average.pine",
+      "series": 1,
+      "seriesPts": 290,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "KAMA"
+      ],
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "file": "keltner-channels.pine",
+      "series": 4,
+      "seriesPts": 843,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Upper",
+        "Basis",
+        "Lower",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "kicking-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 15
+    },
+    {
+      "file": "kicking-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "klinger-oscillator.pine",
+      "series": 2,
+      "seriesPts": 480,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Klinger Oscillator",
+        "Signal"
+      ],
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "file": "know-sure-thing.pine",
+      "series": 3,
+      "seriesPts": 804,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "KST",
+        "Signal",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "least-squares-moving-average.pine",
+      "series": 1,
+      "seriesPts": 276,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "LSMA"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "linear-regression-channel.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 6,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "file": "long-lower-shadow-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 13
+    },
+    {
+      "file": "long-upper-shadow-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "marubozu-black-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "marubozu-white-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "mass-index.pine",
+      "series": 1,
+      "seriesPts": 275,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Mass Index"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "mcginley-dynamic.pine",
+      "series": 1,
+      "seriesPts": 287,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "McGinley Dynamic"
+      ],
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "file": "median.pine",
+      "series": 5,
+      "seriesPts": 1168,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Median",
+        "Upper Band",
+        "Lower Band",
+        "Median EMA",
+        "Fill color"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "momentum.pine",
+      "series": 1,
+      "seriesPts": 290,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "MOM"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "money-flow-index.pine",
+      "series": 5,
+      "seriesPts": 1187,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "MF",
+        "Overbought",
+        "Middle Band",
+        "Oversold",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 13
+    },
+    {
+      "file": "moon-phases.pine",
+      "series": 2,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "New Moon",
+        "Full Moon",
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 44
+    },
+    {
+      "file": "morning-doji-star-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "morning-star-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "file": "moving-average-convergence-divergence.pine",
+      "series": 4,
+      "seriesPts": 1109,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Zero",
+        "Histogram",
+        "MACD",
+        "Signal line"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "moving-average-crossover.pine",
+      "series": 3,
+      "seriesPts": 580,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Short MA",
+        "Long MA",
+        "Cross"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "moving-average-ribbon.pine",
+      "series": 4,
+      "seriesPts": 834,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "MA #1",
+        "MA #2",
+        "MA #3",
+        "MA #4"
+      ],
+      "ok": true,
+      "ms": 38
+    },
+    {
+      "file": "multi-time-period-charts.pine",
+      "ok": false,
+      "err": "Undeclared identifier \"htfOpen\"",
+      "ms": 26
+    },
+    {
+      "file": "my-buy-signals.pine",
+      "series": 4,
+      "seriesPts": 572,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Fast EMA",
+        "Slow EMA",
+        "Buy",
+        "Sell"
+      ],
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "file": "negative-volume-index.pine",
+      "series": 2,
+      "seriesPts": 346,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "NVI",
+        "NVI-based EMA"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "net-volume.pine",
+      "ok": false,
+      "err": "Undeclared identifier \"tickPosVol\"",
+      "ms": 23
+    },
+    {
+      "file": "on-balance-volume.pine",
+      "series": 5,
+      "seriesPts": 299,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "OnBalanceVolume",
+        "OBV-based MA",
+        "Upper Bollinger Band",
+        "Lower Bollinger Band",
+        "Bollinger Bands Background Fill"
+      ],
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "file": "on-neck-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "open-interest.pine",
+      "series": 2,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Open Interest",
+        "#1"
+      ],
+      "ok": true,
+      "ms": 29
+    },
+    {
+      "file": "parabolic-sar.pine",
+      "series": 1,
+      "seriesPts": 299,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ParabolicSAR"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "percentage-volume-oscillator.pine",
+      "series": 4,
+      "seriesPts": 1109,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Zero",
+        "Histogram",
+        "PVO",
+        "Signal line"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "performance.pine",
+      "ok": false,
+      "err": "Failed to transpile Pine Script version 6: Syntax error: The quantities of tuple elements on each side of the assignment operator do not match. The right side h",
+      "ms": 3
+    },
+    {
+      "file": "piercing-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "pivot-points-high-low.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 8,
+      "bg": 0,
+      "titles": [],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "pivot-points-standard.pine",
+      "ok": false,
+      "err": "Not enough data available for pivot point calculation. Select a lower timeframe from the options in the 'Pivots timeframe' input.",
+      "ms": 149
+    },
+    {
+      "file": "positive-volume-index.pine",
+      "series": 2,
+      "seriesPts": 346,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "PVI",
+        "PVI-based EMA"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "price-momentum-oscillator.pine",
+      "series": 3,
+      "seriesPts": 898,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "PMO",
+        "Signal",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 23
+    },
+    {
+      "file": "price-oscillator.pine",
+      "series": 4,
+      "seriesPts": 1109,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Zero",
+        "Histogram",
+        "PPO",
+        "Signal line"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "price-target.pine",
+      "series": 3,
+      "seriesPts": 0,
+      "drawings": 1,
+      "bg": 0,
+      "titles": [
+        "Max",
+        "Avg",
+        "Min"
+      ],
+      "ok": true,
+      "ms": 23
+    },
+    {
+      "file": "price-volume-trend.pine",
+      "series": 1,
+      "seriesPts": 299,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "PVT"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "pring-039-s-special-k.pine",
+      "series": 3,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Special K",
+        "Signal",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 28
+    },
+    {
+      "file": "rank-correlation-index.pine",
+      "series": 9,
+      "seriesPts": 1467,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "RCI",
+        "Middle band",
+        "Upper band",
+        "Lower band",
+        "fill",
+        "RCI-based MA"
+      ],
+      "ok": true,
+      "ms": 29
+    },
+    {
+      "file": "rate-of-change.pine",
+      "series": 2,
+      "seriesPts": 591,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "ROC",
+        "Zero Line"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "rci-ribbon.pine",
+      "series": 7,
+      "seriesPts": 1710,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Short RCI",
+        "Middle RCI",
+        "Long RCI",
+        "Middle band",
+        "Upper band",
+        "Lower band"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "relative-strength-index.pine",
+      "series": 16,
+      "seriesPts": 1759,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "RSI",
+        "RSI Upper Band",
+        "RSI Middle Band",
+        "RSI Lower Band",
+        "RSI Background Fill",
+        "#5"
+      ],
+      "ok": true,
+      "ms": 59
+    },
+    {
+      "file": "relative-vigor-index.pine",
+      "series": 2,
+      "seriesPts": 573,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "RVGI",
+        "Signal"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "relative-volatility-index.pine",
+      "series": 9,
+      "seriesPts": 1447,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Upper Band",
+        "Middle Band",
+        "Lower Band",
+        "Background",
+        "RVI",
+        "RVI-based MA"
+      ],
+      "ok": true,
+      "ms": 29
+    },
+    {
+      "file": "relative-volume-at-time.pine",
+      "ok": false,
+      "err": "Identifier 'lengthInput' has already been declared (336:4)",
+      "ms": 10
+    },
+    {
+      "file": "rising-three-methods-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "rising-window-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "rob-booker-ziv-ghost-pivots.pine",
+      "series": 5,
+      "seriesPts": 1500,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Close Price",
+        "plotchar#0",
+        "plotchar#1",
+        "plotchar#2",
+        "plotchar#3"
+      ],
+      "ok": true,
+      "ms": 66
+    },
+    {
+      "file": "rsi-divergence-indicator.pine",
+      "series": 13,
+      "seriesPts": 1204,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "RSI",
+        "Middle Line",
+        "Overbought",
+        "Oversold",
+        "Background",
+        "Regular Bullish"
+      ],
+      "ok": true,
+      "ms": 58
+    },
+    {
+      "file": "seasonality.pine",
+      "ok": false,
+      "err": "Column index 1 is out of bounds, matrix has 0 columns.",
+      "ms": 39
+    },
+    {
+      "file": "shooting-star-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "simple-moving-average.pine",
+      "series": 5,
+      "seriesPts": 292,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "MA",
+        "SMA-based MA",
+        "Upper Bollinger Band",
+        "Lower Bollinger Band",
+        "Bollinger Bands Background Fill"
+      ],
+      "ok": true,
+      "ms": 20
+    },
+    {
+      "file": "smi-ergodic-indicator.pine",
+      "series": 2,
+      "seriesPts": 548,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "SMI",
+        "Signal"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "smi-ergodic-oscillator.pine",
+      "series": 1,
+      "seriesPts": 272,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "SMI ergodic oscillator"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "smoothed-moving-average.pine",
+      "series": 1,
+      "seriesPts": 294,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "SMMA"
+      ],
+      "ok": true,
+      "ms": 6
+    },
+    {
+      "file": "spinning-top-black-neutral.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 35,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "file": "spinning-top-white-neutral.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 35,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "stochastic-momentum-index.pine",
+      "series": 9,
+      "seriesPts": 1772,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "SMI",
+        "SMI-based EMA",
+        "Overbought Line",
+        "Oversold Line",
+        "Background",
+        "Middle Line"
+      ],
+      "ok": true,
+      "ms": 25
+    },
+    {
+      "file": "stochastic-rsi.pine",
+      "series": 6,
+      "seriesPts": 1464,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "K",
+        "D",
+        "Upper Band",
+        "Middle Band",
+        "Lower Band",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "file": "stochastic.pine",
+      "series": 6,
+      "seriesPts": 1472,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "%K",
+        "%D",
+        "Upper Band",
+        "Middle Band",
+        "Lower Band",
+        "Background"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "supertrend.pine",
+      "series": 5,
+      "seriesPts": 590,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Up Trend",
+        "Down Trend",
+        "Body Middle",
+        "Uptrend background",
+        "Downtrend background"
+      ],
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "file": "technical-ratings.pine",
+      "ok": false,
+      "err": "Identifier 'buyColor' has already been declared (470:4)",
+      "ms": 15
+    },
+    {
+      "file": "three-black-crows-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "three-white-soldiers-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "time-weighted-average-price.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "TWAP"
+      ],
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "file": "trading-sessions.pine",
+      "ok": false,
+      "err": "This indicator can only be used on intraday timeframes.",
+      "ms": 25
+    },
+    {
+      "file": "trend-strength-index.pine",
+      "series": 7,
+      "seriesPts": 1487,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Trend Strength Index",
+        "TSI Middle Band",
+        "TSI Bullish Band",
+        "TSI Bearish Band",
+        "#4",
+        "Bullish Gradient Fill"
+      ],
+      "ok": true,
+      "ms": 25
+    },
+    {
+      "file": "tri-star-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "tri-star-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "file": "triple-exponential-moving-average.pine",
+      "series": 1,
+      "seriesPts": 276,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "TEMA"
+      ],
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "file": "trix.pine",
+      "series": 2,
+      "seriesPts": 548,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "TRIX",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 10
+    },
+    {
+      "file": "true-strength-index.pine",
+      "series": 3,
+      "seriesPts": 814,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "True Strength Index",
+        "Signal",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 11
+    },
+    {
+      "file": "tweezer-bottom-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 11,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 22
+    },
+    {
+      "file": "tweezer-top-bearish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 19,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "ulcer-index.pine",
+      "series": 4,
+      "seriesPts": 874,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Ulcer Index",
+        "#1",
+        "fill",
+        "Zero"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "ultimate-oscillator.pine",
+      "series": 1,
+      "seriesPts": 272,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Oscillator"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "up-down-volume.pine",
+      "ok": false,
+      "err": "Undeclared identifier \"tickPosVol\"",
+      "ms": 22
+    },
+    {
+      "file": "upside-tasuki-gap-bullish.pine",
+      "series": 0,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 1,
+      "titles": [
+        "bgcolor#0"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "visible-average-price.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Avg Price"
+      ],
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "file": "volatility-stop.pine",
+      "series": 1,
+      "seriesPts": 300,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Volatility Stop"
+      ],
+      "ok": true,
+      "ms": 15
+    },
+    {
+      "file": "volume-delta.pine",
+      "ok": false,
+      "err": "Undeclared identifier \"tickPosVol\"",
+      "ms": 23
+    },
+    {
+      "file": "volume-weighted-average-price.pine",
+      "series": 10,
+      "seriesPts": 2100,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "VWAP",
+        "Upper Band #1",
+        "Lower Band #1",
+        "Bands Fill #1",
+        "Upper Band #2",
+        "Lower Band #2"
+      ],
+      "ok": true,
+      "ms": 37
+    },
+    {
+      "file": "volume-weighted-moving-average.pine",
+      "series": 1,
+      "seriesPts": 281,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "VWMA"
+      ],
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "file": "vortex-indicator.pine",
+      "series": 2,
+      "seriesPts": 572,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "VI +",
+        "VI -"
+      ],
+      "ok": true,
+      "ms": 10
+    },
+    {
+      "file": "weighted-moving-average.pine",
+      "series": 1,
+      "seriesPts": 292,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "WMA"
+      ],
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "file": "williams-alligator.pine",
+      "series": 3,
+      "seriesPts": 877,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Jaw",
+        "Teeth",
+        "Lips"
+      ],
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "file": "williams-fractal.pine",
+      "series": 2,
+      "seriesPts": 0,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "plotshape#0",
+        "plotshape#1"
+      ],
+      "ok": true,
+      "ms": 25
+    },
+    {
+      "file": "williams-percent-range.pine",
+      "series": 5,
+      "seriesPts": 1187,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "Upper Band",
+        "Middle Level",
+        "Lower Band",
+        "Background",
+        "%R"
+      ],
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "file": "woodies-cci.pine",
+      "series": 6,
+      "seriesPts": 1769,
+      "drawings": 0,
+      "bg": 0,
+      "titles": [
+        "CCI Turbo Histogram",
+        "CCI Turbo",
+        "CCI 14",
+        "Zero Line",
+        "Hundred Line",
+        "Minus Line"
+      ],
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "file": "zigzag.pine",
+      "ok": false,
+      "err": "Identifier 'deviationInput' has already been declared (454:4)",
+      "ms": 12
+    }
+  ]
+}

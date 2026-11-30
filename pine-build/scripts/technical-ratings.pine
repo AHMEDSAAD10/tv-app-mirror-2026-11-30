@@ -1,0 +1,429 @@
+// Technical ratings — TradingView built-in (STD;Technical%1Ratings v18.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+__ta_ao(source = hl2, shortLength = 5, longLength = 34) =>
+    float result = ta.sma(source, shortLength) - ta.sma(source, longLength)
+
+// @function                Calculates the values of the Aroon indicator.
+// @param length            (simple int) Number of bars (lookback length).
+// @returns                 ([float, float]) A tuple of the Aroon-Up and Aroon-Down values.
+__ta_cagr(entryTime, entryPrice, exitTime, exitPrice) =>
+    int   MS_IN_ONE_DAY = 24 * 60 * 60 * 1000
+    float daysBetween = (exitTime - entryTime) / MS_IN_ONE_DAY
+    float result = if daysBetween >= 1 and not (na(entryPrice) or na(exitPrice))
+        float years = daysBetween / 365.
+        float rate  = exitPrice / entryPrice
+        100 * (math.pow(rate, 1 / years) - 1)
+    else
+        na
+
+// @function                Calculates the long and short Chandelier Exit values. The long value subtracts
+//                          Average True Range (ATR), multiplied by a specified amount, from the highest high over
+//                          `length` bars. The short value adds the ATR to the lowest low over those bars.
+// @param length            (series int) The number of bars for the highest high and lowest low.
+// @param atrLength         (simple int) The ATR length.
+// @param mult              (series int/float) The ATR multiplier.
+// @returns                 ([float, float]) A tuple containing the following values:
+//                           - The long Chandelier Exit value.
+//                           - The short Chandelier Exit value.
+midpoint(length) =>
+    float result = math.avg(ta.highest(length), ta.lowest(length))
+
+// @function                Calculates values of the Ichimoku Cloud indicator, including tenkan, kijun, senkouSpan1,
+//                          senkouSpan2, and chikou.
+//                          NOTE: offsets forward or backward can be done using the `offset` argument in `plot()`.
+// @param conLength         (series int) Length for the Conversion Line (Tenkan). The default is 9 periods, which
+//                          returns the midpoint of the 9 period Donchian Channel.
+// @param baseLength        (series int) Length for the Base Line (Kijun-sen). The default is 26 periods, which returns
+//                          the midpoint of the 26 period Donchian Channel.
+// @param senkouLength      (series int) Length for the Senkou Span 2 (Leading Span B). The default is 52 periods,
+//                          which returns the midpoint of the 52 period Donchian Channel.
+// @returns                 ([float, float, float, float, float]) A tuple of the Tenkan, Kijun, Senkou Span 1,
+//                          Senkou Span 2, and Chikou Span values. NOTE: by default, the senkouSpan1 and senkouSpan2
+//                          should be plotted 26 periods in the future, and the Chikou Span plotted 26 days in the past.
+__ta_ichimoku(conLength = 9, baseLength = 26, senkouLength = 52) =>
+    float tenkan      = midpoint(conLength)
+    float kijun       = midpoint(baseLength)
+    float senkouSpan1 = math.avg(tenkan, kijun)
+    float senkouSpan2 = midpoint(senkouLength)
+    float chikou      = close
+    [tenkan, kijun, senkouSpan1, senkouSpan2, chikou]
+
+// @function                Calculates the value of the Inverse Fisher Transform indicator.
+// @param source            (series int/float) Series of values to process.
+// @returns                 (float) The oscillator value.
+__ta_stochFull(periodK, smoothK, periodD) =>
+    float k = ta.sma(ta.stoch(close, high, low, periodK), smoothK)
+    float d = ta.sma(k, periodD)
+    [k, d]
+
+// @function                Calculates the %K and %D values of the Stochastic RSI indicator.
+// @param lengthRsi         (simple int) Length for the RSI smoothing factor.
+// @param periodK           (simple int) Number of bars for the Stochastic calculation.
+// @param smoothK           (simple int) Number of bars for smoothing the %K series.
+// @param periodD           (simple int) Number of bars for smoothing the %D series.
+// @param source            (series int/float) Optional. Series of values to process. The default is `close`.
+// @returns                 ([float, float]) A tuple containing the slow %K and the %D moving average.
+__ta_stochRsi(lengthRsi, periodK, smoothK, periodD, source = close) =>
+    float rsi = ta.rsi(source, lengthRsi)
+    float k   = ta.sma(ta.stoch(rsi, rsi, rsi, periodK), smoothK)
+    float d   = ta.sma(k, periodD)
+    [k, d]
+
+// @function                Calculates the values of the SuperTrend indicator with the ability to take candle wicks
+//                          into account, rather than only the closing price.
+// @param factor            (series int/float) Multiplier for the ATR value.
+// @param atrLength         (simple int) Length for the ATR smoothing factor calculation.
+// @param wicks             (simple bool) Optional. Specifies whether the function uses `high` and `low` values to
+//                          identify trend reversals (if `true`), or uses only `close` values (if `false`). The default
+//                          is `false`.
+// @returns                 ([float, int]) A tuple containing the Supertrend and trend direction values.
+uoAverage(bp, trange, length) =>
+    float result = math.sum(bp, length) / math.sum(trange, length)
+
+// @function                Calculates the value of the Ultimate Oscillator.
+// @param fastLen           (series int) Number of bars for the fast smoothing average.
+// @param midLen            (series int) Number of bars for the middle smoothing average.
+// @param slowLen           (series int) Number of bars for the slow smoothing average.
+// @returns                 (float) The Ultimate Oscillator.
+__ta_uo(fastLen, midLen, slowLen) =>
+    float tMax   = math.max(high, close[1])
+    float tMin   = math.min(low,  close[1])
+    float tr     = tMax  - tMin
+    float bp     = close - tMin
+    float avg1   = uoAverage(bp, tr, fastLen)
+    float avg2   = uoAverage(bp, tr, midLen)
+    float avg3   = uoAverage(bp, tr, slowLen)
+    float result = 100 * (4 * avg1 + 2 * avg2 + avg3) / 7
+
+// @function                Calculates the value of the Vertical Horizontal Filter.
+// @param source            (series int/float) Series of values to process.
+// @param length            (simple int) Number of bars (lookback length).
+// @returns                 (float) The oscillator value.
+plot(__ta_cagr(time[1], close[1], time, close))
+
+calcRatingMA(ma, src) => 
+    float result = math.sign(src - ma)
+
+// @function            Calculates a rating value (+1/0/-1) based on two "bool" values representing bullish (upward) 
+//                      and bearish (downward) conditions, filtering its result based on whether the `src` value exists.
+// @param src           (<type>) The source to check for `na` conditions. This value must not be `na` to calculate a 
+//                      rating value. 
+// @param bullCond      (series bool) The `true` or `false` state of the bullish (upward) condition.
+// @param bearCond      (series bool) The `true` or `false` state of the bearish (downward) condition.
+// @returns             (int) `na` if the `src` is `na`. Otherwise, 1 if the `bullCond` is `true`, -1 if the `bearCond` 
+//                      is `true`, or 0 if both are `false`. 
+calcRating(src, bullCond, bearCond) => 
+    int result = na(src) ? na : bullCond ? 1 : bearCond ? -1 : 0
+
+// @function            Calculates three rating values (total rating, indicator rating, and MA rating), using 
+//                      aggregate conditions from 26 technical indicators.
+// @returns             ([float, float, float]) A tuple containing the following, each with a value between -1 and +1, 
+//                      or `na` if the information is not available:
+//                          - The total rating
+//                          - The oscillator and other indicator rating
+//                          - The moving average rating
+__TechnicalRating_calcRatingAll() =>
+    [con, base, lead1, lead2, _] = __ta_ichimoku()
+    [kStoch, dStoch]             = __ta_stochFull(14, 3, 3)
+    [kStochRsi, dStochRsi]       = __ta_stochRsi(14, 14, 3, 3)
+    [diP, diN, adx]              = ta.dmi(14, 14)
+    [macd, signal, _]            = ta.macd(close, 12, 26, 9)
+    float bullPower              = high - ta.ema(close, 13)
+    float bearPower              = low  - ta.ema(close, 13)
+    float rsi                    = ta.rsi(close, 14)
+    float cci                    = ta.cci(close, 20)
+    float mom                    = ta.mom(close, 10)
+    float priceAvg               = ta.ema(close, 50)
+    bool  downTrend              = close < priceAvg
+    bool  upTrend                = close > priceAvg
+    float uo                     = __ta_uo(7, 14, 28)
+    float wr                     = ta.wpr(14)
+    float ao                     = __ta_ao()
+
+    var array<float> indRatings = array.new<float>()
+    array.clear(indRatings)  
+    array.push(indRatings, calcRatingMA(ta.sma(close ,  10), close))
+    array.push(indRatings, calcRatingMA(ta.sma(close ,  20), close))
+    array.push(indRatings, calcRatingMA(ta.sma(close ,  30), close))  
+    array.push(indRatings, calcRatingMA(ta.sma(close ,  50), close))
+    array.push(indRatings, calcRatingMA(ta.sma(close , 100), close))
+    array.push(indRatings, calcRatingMA(ta.sma(close , 200), close)) 
+    array.push(indRatings, calcRatingMA(ta.ema(close ,  10), close))
+    array.push(indRatings, calcRatingMA(ta.ema(close ,  20), close)) 
+    array.push(indRatings, calcRatingMA(ta.ema(close ,  30), close))
+    array.push(indRatings, calcRatingMA(ta.ema(close ,  50), close))    
+    array.push(indRatings, calcRatingMA(ta.ema(close , 100), close))
+    array.push(indRatings, calcRatingMA(ta.ema(close , 200), close))
+    array.push(indRatings, calcRatingMA(ta.hma(close ,   9), close))
+    array.push(indRatings, calcRatingMA(ta.vwma(close,  20), close))
+    array.push(indRatings, calcRating(lead2, lead1[26] > lead2[26] and base > lead1[26] and con > base and close > con, lead1[26] < lead2[26] and base < lead1[26] and con < base and close < con))
+
+    float ratingMA = array.avg(indRatings)
+
+    array.clear(indRatings)
+    array.push(indRatings, calcRating(rsi[1], rsi < 30 and rsi[1] < rsi, rsi > 70 and rsi[1] > rsi))
+    array.push(indRatings, calcRating(dStoch[1], kStoch < 20 and dStoch < 20 and kStoch > dStoch, kStoch > 80 and dStoch > 80 and kStoch < dStoch))
+    array.push(indRatings, calcRating(cci[1], cci < -100 and cci > cci[1], cci >  100 and cci < cci[1]))
+    array.push(indRatings, calcRating(adx, adx > 20 and adx > adx[1] and diP > diN, adx > 20 and adx > adx[1] and diP < diN))
+    array.push(indRatings, calcRating(ao[1], ta.crossover(ao, 0) or (ao > 0 and ao[1] > 0 and ao > ao[1] and ao[2] > ao[1]), ta.crossunder(ao,0) or (ao < 0 and ao[1] < 0 and ao < ao[1] and ao[2] < ao[1])))
+    array.push(indRatings, calcRating(mom[1], mom > mom[1], mom < mom[1]))
+    array.push(indRatings, calcRating(signal, macd > signal, macd < signal))
+    array.push(indRatings, calcRating(priceAvg, downTrend and kStochRsi < 20 and dStochRsi < 20 and kStochRsi > dStochRsi, upTrend   and kStochRsi > 80 and dStochRsi > 80 and kStochRsi < dStochRsi))
+    array.push(indRatings, calcRating(wr[1], wr < -80 and wr > wr[1], wr > -20 and wr < wr[1]))
+    array.push(indRatings, calcRating(priceAvg, upTrend   and bearPower < 0 and bearPower > bearPower[1], downTrend and bullPower > 0 and bullPower < bullPower[1]))
+    array.push(indRatings, calcRating(uo, uo > 70, uo < 30))
+    float ratingOther = array.avg(indRatings)
+
+    float total = nz(ratingMA, 0) + nz(ratingOther, 0)
+    float ratingTotal = switch 
+        not na(ratingMA) and not na(ratingOther) => total / 2
+        not na(ratingMA) or  not na(ratingOther) => total
+        => na
+
+    [ratingTotal, ratingOther, ratingMA]
+
+ 
+// @function            Tracks the rising and falling absolute values in a `plot` series over five bars using a counter. 
+//                      It adds 1 to the count when the absolute value rises and subtracts 1 when the value falls. The 
+//                      count is limited to a maximum of 5 and minimum of 1. If the `plot` is 0, the counter resets to 
+//                      0 until the next nonzero value is available. 
+// @returns             (int) A value between 1 and 5 when the `plot` is nonzero, 0 otherwise. A value of 5 means the 
+//                      absolute series rose or remained consistent consecutively over the latest five bars since the 
+//                      last 0 value. 
+__TechnicalRating_countRising(plot) =>
+    float vPlot = math.abs(plot)
+    var int result = 0
+    result := switch 
+        vPlot == 0        => 0
+        vPlot >= vPlot[1] => math.min(5, result + 1)
+        vPlot <  vPlot[1] => math.max(1, result - 1)
+    result
+
+// @function            Determines the rating status of a given `ratingValue` based on its defined boundaries.
+// @param ratingValue   (series float) The rating value to process. 
+// @param strongBound   (series float) The threshold for a "strong" rating. The `ratingValue` has a "strong" status 
+//                      only if its absolute value is above this threshold.
+// @param weakBound     (series float) The threshold for a non-neutral rating. The `ratingValue` has a "Buy" or "Sell" 
+//                      status only if its absolute value is above this threshold. Otherwise, the status is "Neutral".
+// @returns             (string) A "string" representing the rating status assigned to the `ratingValue` 
+//                      ("Strong\nSell", "Sell", "Neutral", "Buy", or "Strong\nBuy"). If the `ratingValue` is `na`, 
+//                      the returned "string" is "-". 
+__TechnicalRating_ratingStatus(ratingValue, strongBound = 0.5, weakBound = 0.1) =>
+    string result = switch
+        na(ratingValue)            => "-"
+        ratingValue < -strongBound => "Strong\nSell"
+        ratingValue < -weakBound   => "Sell"
+        ratingValue >  strongBound => "Strong\nBuy "
+        ratingValue >  weakBound   => "Buy"
+        =>                            "Neutral"
+//#endregion
+
+//#region ———————————————————— Example code
+
+// Color constants
+color SOFT    = #5b9cf6
+color ROYAL   = #2962ff
+color MISCHKA = #a8adbc
+color PINK    = #ef9a9a
+color RED     = #f44336
+
+// Numeric constants
+float STRONG_BOUND = 0.5
+float WEAK_BOUND   = 0.1
+float BAND         = 0.2
+float ZERO         = 0.0
+
+// Calculate overall ratings.
+[ratingTotal, _, _]  = __TechnicalRating_calcRatingAll()
+
+// Calculate a color gradient for the plot and label based on the `ratingTotal` value.
+color buyColor  = color.from_gradient(ratingTotal,  ZERO, BAND, MISCHKA,   ROYAL)
+color sellColor = color.from_gradient(ratingTotal, -BAND, ZERO, RED,       MISCHKA)
+color gradColor = color.from_gradient(ratingTotal, -BAND, BAND, sellColor, buyColor)
+
+// Determine values and conditions for the positive and negative ratings series. 
+bool  posCond   = ratingTotal >  WEAK_BOUND
+bool  negCond   = ratingTotal < -WEAK_BOUND
+float posSeries = posCond ? ratingTotal : ZERO
+float negSeries = negCond ? ratingTotal : ZERO
+
+// Count bars with increasing positive or negative ratings to determine the transparency of the `gradColor`.
+int   posCount  = __TechnicalRating_countRising(posSeries)
+int   negCount  = __TechnicalRating_countRising(negSeries)
+int   perc      = posCond ? posCount : negCond ? negCount : 0
+color curColor  = color.new(gradColor, 50 - perc * 10)
+
+// Plot the total rating as columns. 
+plot(ratingTotal, "Rating", curColor, 1, plot.style_columns)
+
+// On the last bar, draw a label displaying the ratings status. 
+if barstate.islast
+    var label signal = label.new(bar_index, 0, "", textcolor = chart.fg_color, style = label.style_label_left)
+    label.set_xy(signal, bar_index + 1, ratingTotal)
+    label.set_text(signal, __TechnicalRating_ratingStatus(ratingTotal, STRONG_BOUND, WEAK_BOUND))
+    label.set_color(signal, curColor)
+//#endregion
+
+indicator("Technical ratings", "Technicals", precision = 2)
+
+
+
+// Constants
+float LEVEL_STRONG = 0.5
+float LEVEL_WEAK   = 0.1
+
+string PC_TT = "If enabled and the indicator's timeframe is higher than the chart's, the plotted rating and alert" + " conditions update only after a bar on that timeframe is confirmed. Otherwise, they also update during open bars on" + " the timeframe. Does not affect the table display."
+
+// Inputs
+string timeframe     = input.timeframe("", "Indicator Timeframe")
+string ratingSignal  = input.string("All", "Rating is based on", options = ["MAs", "Oscillators", "All"])
+bool   plotConfirmed = input.bool(false, "Plot confirmed ratings only", tooltip = PC_TT)
+
+string GRP1    = "Show MTF"
+bool   useMtf1 = input(false,           "MTF 1", inline = "mtf1", group = GRP1)
+string mtf1    = input.timeframe("60",  "", inline = "mtf1", group = GRP1, active = useMtf1)
+bool   useMtf2 = input(false,           "MTF 2", inline = "mtf2", group = GRP1)
+string mtf2    = input.timeframe("240", "", inline = "mtf2", group = GRP1, active = useMtf2)
+bool   useMtf3 = input(true,            "MTF 3", inline = "mtf3", group = GRP1)
+string mtf3    = input.timeframe("1D",  "", inline = "mtf3", group = GRP1, active = useMtf3)
+bool   useMtf4 = input(true,            "MTF 4", inline = "mtf4", group = GRP1)
+string mtf4    = input.timeframe("1W",  "", inline = "mtf4", group = GRP1, active = useMtf4)
+bool   useMtf5 = input(true,            "MTF 5", inline = "mtf5", group = GRP1)
+string mtf5    = input.timeframe("1M",  "", inline = "mtf5", group = GRP1, active = useMtf5)
+
+string GRP2            = "Table Settings"
+string tableSizeInput  = input.string("small", "Size",       inline = "Table Size",  group = GRP2, options = ["tiny", "small", "normal", "large", "huge", "auto"])
+string tableYPosInput  = input.string("middle", "Position",  inline = "Table Pos",   group = GRP2, options = ["top", "middle", "bottom"])
+string tableXPosInput  = input.string("right", "",           inline = "Table Pos",   group = GRP2, options = ["left", "center", "right"])
+color  colText         = input(#ffffff, "Text",            inline = "Text Color",  group = GRP2)
+color  colBuy          = input(#5b9cf6, "Buy",             inline = "Buy Colors",  group = GRP2)
+color  colStrongBuy    = input(#2962ff, "",                inline = "Buy Colors",  group = GRP2)
+color  colNeutral      = input(#a8adbc, "Neutral",         inline = "Neutral",     group = GRP2)
+color  colSell         = input(#ef9a9a, "Sell",            inline = "Sell Colors", group = GRP2)
+color  colStrongSell   = input(#f44336, "",                inline = "Sell Colors", group = GRP2)
+color  tableTitleColor = input(#295b79, "Headers",         inline = "Headers",     group = GRP2)
+
+//@function Retrieves a tuple of strings representing the status of `ratingTotal`, `ratingOsc`, and `ratingMA` on the 
+//          requested timeframe (`tf`), but only if `enable` is `true`. If `false`, returns a tuple of `na` values.
+reqRatingStatus(tf, enable, ratingTotal, ratingOsc, ratingMA) =>
+    if enable
+        request.security( "", tf, [__TechnicalRating_ratingStatus(ratingTotal), __TechnicalRating_ratingStatus(ratingOsc), __TechnicalRating_ratingStatus(ratingMA)] )
+
+//@function Retrieves an input color for cell background coloring based on the `status` string.
+cellBgColor(status) =>
+    color cellColor = switch status
+        "Sell"         => colSell
+        "Strong\nSell" => colStrongSell
+        "Buy"          => colBuy
+        "Strong\nBuy " => colStrongBuy
+        "Neutral"      => colNeutral
+        "-"            => colNeutral
+        =>                tableTitleColor
+
+//@function Returns a value for cell text alignment based on whether `cellText` represents a title. 
+cellAlign(cellText) =>
+    switch 
+        cellText == "MAs" or cellText == "Osc" or cellText == "All" or cellText == "-" => text.align_center 
+        => text.align_left
+
+//@function Initializes a cell in the `t` table at the specified `column` and `row`, colored based on `cellText`.
+method addCell(table t, column, row, cellText, textColor, textSize) =>
+    t.cell( column, row, cellText, text_color = textColor, text_halign = cellAlign(cellText), bgcolor = cellBgColor(cellText), text_size = textSize )
+
+//@variable A non-empty string representing the selected indicator timeframe.
+string currentTf = timeframe == "" ? timeframe.period : timeframe
+
+// Initialize arrays to store timeframes and their enabled status.
+var array<string> timeframes = array.from("TF", currentTf, mtf1, mtf2, mtf3, mtf4, mtf5)
+var array<bool>   enabled    = array.from(true, true, useMtf1, useMtf2, useMtf3, useMtf4, useMtf5)
+
+// On the first bar, check for and deactivate duplicate timeframes.
+if barstate.isfirst
+    for [i, enable] in enabled
+        if not enable or i == 0
+            continue
+        for j = 0 to i - 1
+            if not enabled.get(j)
+                continue
+            if timeframes.get(j) == timeframes.get(i)
+                enabled.set(i, false)
+                break
+
+// Calculate ratings.
+[rt, ro, rma]  = __TechnicalRating_calcRatingAll()
+
+// Request rating statuses for each enabled timeframe, and populate arrays for the table display.
+[sTotal0, sOsc0, sMA0] = reqRatingStatus(timeframes.get(1), enabled.get(1), rt, ro, rma)
+[sTotal1, sOsc1, sMA1] = reqRatingStatus(timeframes.get(2), enabled.get(2), rt, ro, rma)
+[sTotal2, sOsc2, sMA2] = reqRatingStatus(timeframes.get(3), enabled.get(3), rt, ro, rma)
+[sTotal3, sOsc3, sMA3] = reqRatingStatus(timeframes.get(4), enabled.get(4), rt, ro, rma)
+[sTotal4, sOsc4, sMA4] = reqRatingStatus(timeframes.get(5), enabled.get(5), rt, ro, rma)
+[sTotal5, sOsc5, sMA5] = reqRatingStatus(timeframes.get(6), enabled.get(6), rt, ro, rma)
+
+array<string> allRatings = array.from("All", sTotal0, sTotal1, sTotal2, sTotal3, sTotal4, sTotal5)
+array<string> oscRatings = array.from("Osc", sOsc0,   sOsc1,   sOsc2,   sOsc3,   sOsc4,   sOsc5)
+array<string> maRatings  = array.from("MAs", sMA0,    sMA1,    sMA2,    sMA3,    sMA4,    sMA5)
+
+//@variable References a table that displays rating statuses for each enabled timeframe.
+var table display = table.new( tableYPosInput + "_" + tableXPosInput, 4, 7, frame_color = color.white, frame_width = 2, border_width = 1, border_color = color.white )
+
+// On last bar, populate the table with rating status information.
+if barstate.islast
+    int row = 0
+    for [i, enable] in enabled
+        if not enable
+            continue
+        display.addCell(0, row, timeframes.get(i), colText, tableSizeInput)
+        switch ratingSignal
+            "All" =>
+                display.addCell(1, row, maRatings.get(i),  colText, tableSizeInput)
+                display.addCell(2, row, oscRatings.get(i), colText, tableSizeInput)
+                display.addCell(3, row, allRatings.get(i), colText, tableSizeInput)
+            "Oscillators" =>
+                display.addCell(1, row, oscRatings.get(i), colText, tableSizeInput)
+            "MAs" =>
+                display.addCell(1, row, maRatings.get(i), colText, tableSizeInput)
+        row += 1
+
+// Request ratings for the plot display.
+[plotTotal, plotOsc, plotMA] = switch
+    plotConfirmed and timeframe.in_seconds(currentTf) > timeframe.in_seconds() =>
+        request.security("", currentTf, [rt[1], ro[1], rma[1]], lookahead = barmerge.lookahead_on)
+    =>  request.security("", currentTf, [rt, ro, rma])
+
+//@variable The selected rating on the indicator timeframe, for plotting and alerts.
+float userRating = switch ratingSignal 
+    "MAs"         => plotMA
+    "Oscillators" => plotOsc
+    =>               plotTotal
+
+// Calculate conditions and gradient data based on `userRating`.
+bool  condBuy      = userRating >  LEVEL_WEAK
+bool  condSell     = userRating < -LEVEL_WEAK
+float valsBuy      = condBuy  ? userRating : 0
+float valsSell     = condSell ? userRating : 0
+int   risingBuys   = __TechnicalRating_countRising(valsBuy) 
+int   fallingSells = __TechnicalRating_countRising(valsSell)
+int   gradientLvl  = condBuy ? risingBuys : condSell ? fallingSells : 0
+color buyColor     = color.from_gradient(userRating,  0.0, 0.2, colNeutral, colStrongBuy)
+color sellColor    = color.from_gradient(userRating, -0.2, 0.0, colStrongSell, colNeutral)
+color gradColor    = color.from_gradient(userRating, -0.2, 0.2, sellColor, buyColor)
+
+// Plot `userRating`, display threshold lines, and create alert conditions.
+plot(userRating, "Rating (indicator timeframe)", color.new(gradColor, 50 - gradientLvl * 10), 1, plot.style_columns)
+
+hline(1,    color = color.new(colBuy,  50), linestyle = hline.style_solid)
+hline(0.5,  color = color.new(colBuy,  50), linestyle = hline.style_dashed)
+hline(-1,   color = color.new(colSell, 50), linestyle = hline.style_solid)
+hline(-0.5, color = color.new(colSell, 50), linestyle = hline.style_dashed)
+
+alertcondition(ta.crossunder(userRating, -LEVEL_WEAK),   "Sell",        "Ratings changed to \"Sell\"")
+alertcondition(ta.crossover(userRating,   LEVEL_WEAK),   "Buy",         "Ratings changed to \"Buy\"")
+alertcondition(ta.crossunder(userRating, -LEVEL_STRONG), "Strong Sell", "Ratings changed to \"Strong Sell\"")
+alertcondition(ta.crossover(userRating,   LEVEL_STRONG), "Strong Buy",  "Ratings changed to \"Strong Buy\"")
+
+// Raise error if `currentTf` is lower than the chart's timeframe.
+if timeframe.in_seconds(currentTf) < timeframe.in_seconds()
+    runtime.error( str.format( "Cannot plot ratings for all bars from the ''{0}'' timeframe on the current chart. Select a higher timeframe.", currentTf ) )

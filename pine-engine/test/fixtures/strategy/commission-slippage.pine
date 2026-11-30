@@ -1,0 +1,12 @@
+//@version=5
+// Fixture: commission and slippage. 0.1% commission, 2 ticks (0.02) of
+// slippage on market orders. Entry fills at 101.5 + 0.02 = 101.52
+// (commission 0.001 * 101.52 * 2 = 0.20304); the close fills at
+// 100.5 - 0.02 = 100.48 (commission 0.20096). Trade profit
+// (100.48 - 101.52) * 2 - 0.404 = -2.484; equity after the trade 9997.516.
+strategy("Costs", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=2, commission_type=strategy.commission.percent, commission_value=0.1, slippage=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, alert_message="entry {{strategy.order.action}}")
+if bar_index == 4
+    strategy.close("L", alert_message="exit", disable_alert=true)
+plot(close)

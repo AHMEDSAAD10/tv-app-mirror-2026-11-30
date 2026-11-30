@@ -1,0 +1,23 @@
+// Open interest — TradingView built-in (STD;Open%Interest v9.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+
+__tickstd(s) =>
+    s
+
+indicator('Open interest', 'OI', format = format.volume, dynamic_requests = true)
+var tickerOI = str.format('{0}_OI', __tickstd(syminfo.tickerid))
+[oiOpen, oiHigh, oiLow, oiClose, oiColorCond] = if timeframe.isintraday
+    request.security(tickerOI, timeframe.period, [open, high, low, close, close > close[1]], ignore_invalid_symbol = true)
+else
+    [na, na, na, na, false]
+[oiCloseD, oiColorCondD] = request.security(tickerOI, "1D", [close, close > close[1]], ignore_invalid_symbol = true)
+if barstate.islastconfirmedhistory and na(oiClose) and na(oiCloseD)
+    runtime.error(str.format('No Open Interest data found for the `{0}` symbol.', syminfo.prefix + ':' + syminfo.ticker))
+var hasIntraday = false
+if not na(oiClose)
+    hasIntraday := true
+plot(hasIntraday ? na : oiCloseD, 'Open Interest', oiColorCondD ? color.teal : color.red, style = plot.style_stepline, linewidth = 4)
+openInterestColor = oiColorCond ? color.teal : color.red
+plot(oiClose)

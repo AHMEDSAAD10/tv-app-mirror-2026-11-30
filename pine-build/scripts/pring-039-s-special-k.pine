@@ -1,0 +1,38 @@
+// Pring&#039;s special K — TradingView built-in (STD;Prings_Special_K v4.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+__ta_specialK(source, sigLen1, sigLen2) =>
+    float sk = ta.sma(ta.roc(source, 10), 10) + ta.sma(ta.roc(source,  40),  50) + ta.sma(ta.roc(source, 195), 130) + 2.0 * (ta.sma(ta.roc(source, 15), 10) + ta.sma(ta.roc(source,  65),  65) + ta.sma(ta.roc(source, 265), 130)) + 3.0 * (ta.sma(ta.roc(source, 20), 10) + ta.sma(ta.roc(source,  75),  75) + ta.sma(ta.roc(source, 390), 130)) + 4.0 * (ta.sma(ta.roc(source, 30), 15) + ta.sma(ta.roc(source, 100), 100) + ta.sma(ta.roc(source, 530), 195))
+    float signal = ta.sma(ta.sma(sk, sigLen1), sigLen2)
+    [sk, signal]
+
+// @function                Calculates the Schaff Trend Cycle indicator.
+// @param source            (series int/float) Series of values to process.
+// @param fast              (simple int) Length for the MACD fast smoothing factor.
+// @param slow              (simple int) Length for the MACD slow smoothing factor.
+// @param cycle             (simple int) Number of bars for the Stochastic calculation.
+// @param d1                (simple int) Length for the initial %D smoothing factor.
+// @param d2                (simple int) Length for the final %D smoothing factor.
+// @returns                 (float) The STC for the `source` series.
+
+indicator("Pring's special K", "Special K", timeframe = "", timeframe_gaps = true)
+
+
+
+// Inputs
+float sourceInput  = input.source(close, "Source")
+int   length1Input = input.int(100, "Signal length 1", 1)
+int   length2Input = input.int(100, "Signal length 2", 1)
+
+// Calculate the Special K and twice-smoothed signal line.
+[specialK, signal] = __ta_specialK(sourceInput, length1Input, length2Input)
+
+// Plot the values, and display a zero line.
+plot(specialK, "Special K")
+plot(signal, "Signal", #ff6d00)
+hline(0, "Zero")
+
+// Raise an error if the chart's history is insufficient.
+if (1e9) < 724
+    runtime.error("Not enough history on the chart. Choose a symbol or timeframe with a larger number of bars.")

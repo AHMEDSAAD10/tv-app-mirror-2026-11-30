@@ -1,0 +1,8 @@
+//@version=5
+// Fixture: pyramiding=0 means one open entry per direction: the entry on
+// bar 0 fills at bar 1's open; the entries on bars 1 and 2 are ignored.
+strategy("Pyramiding zero", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=0)
+if bar_index <= 2
+    strategy.entry("L", strategy.long)
+plot(close)
+plot(strategy.opentrades, "open")

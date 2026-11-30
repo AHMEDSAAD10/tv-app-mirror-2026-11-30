@@ -1,0 +1,17 @@
+//@version=6
+indicator("min")
+
+pair(a, b) =>
+    [a + b, a]
+
+chartThing(tf, useHA) =>
+    var float xOpen = na
+    var float yOpen = na
+    if timeframe.change(tf)
+        xOpen := open
+        yOpen := high
+    xOpen := math.max(close, xOpen)
+    switch
+        useHA => pair(xOpen, yOpen)[0]
+        => 0
+plot(chartThing("60", true))

@@ -1,0 +1,724 @@
+// Auto pitchfork — TradingView built-in (STD;Auto%1Pitchfork v13.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+type __CPt
+    float time
+    int index
+    float price
+
+type __ZigZag_Settings
+    float  devThreshold               = 5.0
+    int    depth                      = 10
+    color  lineColor                  = #2962FF
+    bool   projectionPivots           = true
+    bool   displayReversalPrice       = true
+    bool   displayCumulativeVolume    = true
+    bool   displayReversalPriceChange = true
+    string differencePriceMode        = "Absolute"
+    bool   draw                       = true
+    bool   allowZigZagOnOneBar        = true
+
+// @type                                A structure for objects that store chart point references, drawing references, and volume information for `__ZigZag_ZigZag` instances. 
+// @field ln                            References a `line` object that connects the coordinates from the `start` and `end` chart points. 
+// @field lb                            References a `label` object that displays pivot data at the `end` chart point's coordinates. 
+// @field isHigh                        Specifies whether the pivot at the `end` chart point's coordinates is a pivot high.
+// @field vol                           The cumulative volume across the bars between the `start` and `end` chart points.
+// @field start                         References a `__CPt` object containing the coordinates of the previous pivot point.
+// @field end                           References a `__CPt` object containing the coordinates of the current pivot point.
+type __ZigZag_Pivot
+    line        ln
+    label       lb
+    bool        isHigh 
+    float       vol
+    __CPt start
+    __CPt end
+
+// @type                                A structure for objects that maintain Zig Zag drawing settings, pivots, and cumulative volume data. 
+// @field settings                      References a `__ZigZag_Settings` object that specifies the Zig Zag drawing's calculation and display properties.
+// @field pivots                        References an array of `__ZigZag_Pivot` objects that store pivot point, drawing, and volume information. 
+// @field sumVol                        The cumulative volume across bars covered by the latest `__ZigZag_Pivot` object's line segment.
+// @field projection                    References a `__ZigZag_Pivot` object to store pivot, drawing, and volume information for a projected pivot point.
+type __ZigZag_ZigZag
+    __ZigZag_Settings     settings
+    array<__ZigZag_Pivot> pivots
+    float        sumVol     = 0
+    __ZigZag_Pivot        projection = na
+
+// @function                            Searches the values of a source series to detect a high or low pivot point.
+//                                      For a high pivot point, the value from `depth` bars back must be strictly above 
+//                                      all values from `depth + 1` to `2 * depth` bars back, and above or equal to all
+//                                      values from `depth - 1` to 0 bars back. For a low pivot point, the value from 
+//                                      `depth` bars back must be strictly below all values from `depth + 1` to
+//                                      `2 * depth` bars back, and below or equal to all values from `depth - 1` to 0
+//                                      bars back.
+// @param source                        (series float) The series of values to process.
+// @param depth                         (series int) The number of bars that the function checks to the left and right 
+//                                      of a bar to confirm a pivot point. 
+// @param isHigh                        (simple bool) If `true`, the function checks for a high pivot point. If `false`,
+//                                      it checks for a low pivot point. 
+// @returns                             (__CPt) The ID of a `__CPt` object that contains the `time`, 
+//                                      `bar_index`, and `source` values from `depth` bars back if the function 
+//                                      confirms that the offset bar is a pivot point, and `na` otherwise.
+findPivotPoint(source, depth, isHigh) =>
+    float pivotPrice = nz(source[depth])
+    if depth == 0
+        __CPt.new(time, bar_index, pivotPrice)
+    else if depth * 2 <= bar_index
+        bool isFound = true
+        for i = 0 to depth - 1
+            if (isHigh and source[i] > pivotPrice) or (not isHigh and source[i] < pivotPrice)
+                isFound := false
+                break
+        for i = depth + 1 to 2 * depth
+            if (isHigh and source[i] >= pivotPrice) or (not isHigh and source[i] <= pivotPrice)
+                isFound := false
+                break
+        if isFound
+            __CPt.new(time[depth], bar_index[depth], pivotPrice)
+
+// @function                            Calculates the percentage difference between a starting price and ending price. 
+// @param start                         (series float) The starting price.
+// @param end                           (series float) The ending price. 
+// @returns                             (float) The difference between the ending and starting prices, as a percentage 
+//                                      of the absolute value of the starting price. 
+calcDev(start, end) =>
+    float result = 100 * (end - start) / math.abs(start)
+
+// @function                            Calculates the difference between an ending price and a starting price, then 
+//                                      creates a formatted string to express the value as either a direct difference 
+//                                      or a percentage of the starting price.
+//                                      The library uses this helper function in `priceRotationAggregate()`.
+// @param start                         (series float) The starting price. 
+// @param end                           (series float) The ending price. 
+// @param settings                      (__ZigZag_Settings) The ID of a `__ZigZag_Settings` object. The object's 
+//                                      `differencePriceMode` field determines whether the result represents 
+//                                      a direct price difference or a percentage. 
+// @returns                             (string) A string representation of the price or percentage difference between 
+//                                      the starting and ending prices.
+priceRotationDiff(start, end, settings) =>
+    float  diff    = end - start
+    string sign    = math.sign(diff) > 0 ? "+" : ""
+    string diffStr = switch settings.differencePriceMode 
+        "Absolute" => str.tostring(diff, format.mintick)  
+        =>            str.tostring(diff * 100 / start, format.percent)
+    string result  = str.format("({0}{1})", sign, diffStr) 
+
+// @function                            Constructs a string containing formatted representations of the following data,
+//                                      depending on the `display*` fields of a specified `__ZigZag_Settings` object:
+//                                       - A specified ending price.
+//                                       - The difference between the ending price and a given starting price.
+//                                       - A cumulative volume value.
+// @param start                         (series float) The starting price. 
+// @param end                           (series float) The ending price. 
+// @param vol                           (series float) The cumulative volume between pivot points.
+// @param settings                      (__ZigZag_Settings) The ID of a `__ZigZag_Settings` object. The function uses the object's 
+//                                      `displayReversalPrice`, `displayReversalPriceChange`, and 
+//                                      `displayCumulativeVolume` fields to determine the information included in the 
+//                                      returned string. 
+// @returns                             (string) A formatted string containing the information allowed by the `__ZigZag_Settings` 
+//                                      object's fields.
+priceRotationAggregate(start, end, vol, settings) =>
+    string result = ""
+    if settings.displayReversalPrice
+        result += str.tostring(end, format.mintick) + " "
+    if settings.displayReversalPriceChange
+        result += priceRotationDiff(start, end, settings) + " "
+    if settings.displayCumulativeVolume
+        result += "\n" + str.tostring(vol, format.volume)
+    result
+
+// @function                            Creates a label for a high or low pivot point using coordinates from a 
+//                                      `__CPt` object if at least one `display*` field from a specified 
+//                                      `__ZigZag_Settings` object is `true`.
+// @param isHigh                        (series bool) Determines whether the label is for a pivot high or pivot low. 
+//                                      If `true`, the label appears above the bar and contains green text. 
+//                                      If `false`, it appears below the bar and contains red text. 
+// @param point                         (__CPt) The reference of a `__CPt` object. The function 
+//                                      uses the object's `time` and `price` fields to set the label's coordinates.
+// @param settings                      (__ZigZag_Settings) The ID of a `__ZigZag_Settings` object. The function creates 
+//                                      a new label only if the object's `displayReversalPrice`, 
+//                                      `displayReversalPriceChange`, or `displayCumulativeVolume` field is `true`. 
+// @returns                             (label) The ID of a new label if the properties of the `__ZigZag_Settings` object 
+//                                      allow pivot labels, and `na` otherwise.
+makePivotLabel(isHigh, point, settings) =>
+    if settings.displayReversalPrice or settings.displayReversalPriceChange or settings.displayCumulativeVolume
+        [yloc, txtColor] = switch 
+            isHigh => [yloc.abovebar, color.green]
+            =>        [yloc.belowbar, color.red]
+        label.new(point, style = label.style_none, xloc = xloc.bar_time, yloc = yloc, textcolor = txtColor)
+
+// @function                            Updates the properties of a `__ZigZag_Pivot` object, including its `end` chart point, 
+//                                      cumulative volume data, label text, and drawing coordinates.
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_Pivot) The ID of the `__ZigZag_Pivot` object to update.
+// @param end                           (__CPt) The ID of a `__CPt` object for the `end` field of 
+//                                      the `__ZigZag_Pivot` instance. 
+// @param vol                           (series float) The new cumulative volume value to use for the `__ZigZag_Pivot` object's 
+//                                      `vol` field and the text of its associated label. 
+// @param settings                      (__ZigZag_Settings) The ID of a `__ZigZag_Settings` object. The function uses 
+//                                      the object's `display*` fields to determine the text shown by the `__ZigZag_Pivot` 
+//                                      object's label.
+// @returns                             (void) The function does not return a usable value.
+method updatePivot(__ZigZag_Pivot this, end, vol, settings) =>
+    this.end := end
+    this.vol := vol
+    if not na(this.lb)
+        this.lb.set_point(this.end)
+        label.set_text(this.lb, priceRotationAggregate(this.start.price, this.end.price, this.vol, settings))
+    this.ln.set_second_point(this.end)
+
+// @function                            Creates a new `__ZigZag_Pivot` object, then assigns line and label IDs to its 
+//                                      fields if the `draw` field of the specified `__ZigZag_Settings` object is `true`.
+// @param start                         (__CPt) The ID of a `__CPt` instance for the `__ZigZag_Pivot` object's 
+//                                      `start` field. 
+// @param end                           (__CPt) The ID of a `__CPt` instance for the `__ZigZag_Pivot` object's 
+//                                      `end` field. 
+// @param vol                           (series float) The cumulative volume value for the `__ZigZag_Pivot` object's `vol` field 
+//                                      and label text. 
+// @param isHigh                        (series bool) Specifies whether the pivot point represents a pivot high or 
+//                                      pivot low. Determines how the calculations use the pivot, as well as the 
+//                                      color and relative location of the pivot's label. 
+// @param settings                      (__ZigZag_Settings) The ID of a `__ZigZag_Settings` object. The function uses 
+//                                      the object's `lineColor` and `display*` fields to determine the properties of 
+//                                      the pivot's line and label.
+// @returns                             (__ZigZag_Pivot) The ID of the new `__ZigZag_Pivot` object. 
+newPivot(start, end, vol, isHigh, settings) =>
+    __ZigZag_Pivot p = __ZigZag_Pivot.new(na, na, isHigh, vol, start, end)
+    if settings.draw
+        p.ln := line.new(start, end, xloc = xloc.bar_time, color = settings.lineColor, width = 2)
+        p.lb := makePivotLabel(isHigh, end, settings)
+    p.updatePivot(end, vol, settings)
+    p
+
+// @function                            Deletes the `line` and `label` objects referenced by a `__ZigZag_Pivot` object's `ln` 
+//                                      and `lb` fields. 
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_Pivot) The ID of the `__ZigZag_Pivot` object to process. 
+// @returns                             (void) The function does not return a usable value.
+method delete(__ZigZag_Pivot this) =>
+    if not na(this.ln)
+        this.ln.delete()
+    if not na(this.lb)
+        this.lb.delete()
+
+// @function                            Determines whether the `price` field of a `__CPt` instance is above or 
+//                                      below that of the instance referenced by a `__ZigZag_Pivot` object's `end` field, 
+//                                      depending on the value of the object's `isHigh` field. 
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_Pivot) The ID of the `__ZigZag_Pivot` object. 
+// @param point                         (__CPt) The ID of the `__CPt` object.
+// @returns                             (bool) `true` if the `price` field of the chart point is beyond that of the 
+//                                      `end` chart point of the `__ZigZag_Pivot` field in the same direction, and `false` 
+//                                      otherwise.
+method isMorePrice(__ZigZag_Pivot this, point) => 
+    int m = this.isHigh ? 1 : -1
+    bool result = point.price * m > this.end.price * m
+
+// @function                            Retrieves the last `__ZigZag_Pivot` object ID stored by the `pivots` array of a `__ZigZag_ZigZag` 
+//                                      object, or returns `na` if the array is empty. 
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object.
+// @returns                             (__ZigZag_Pivot) The last `__ZigZag_Pivot` reference from the `__ZigZag_ZigZag` object's `pivots` array if 
+//                                      the array contains at least one element, and `na` otherwise.                           
+method lastPivot(__ZigZag_ZigZag this) =>
+    __ZigZag_Pivot result = this.pivots.size() > 0 ? this.pivots.last() : na
+
+// @function                            Updates the last `__ZigZag_Pivot` object referenced by a `__ZigZag_ZigZag` instance's `pivots` 
+//                                      array and sets the `__ZigZag_ZigZag` object's `sumVol` field to 0. 
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object.
+// @param point                         (__CPt) The `__CPt` ID to use for the last `__ZigZag_Pivot` object's 
+//                                      `start` field.
+// @returns                             (float) A value of 0.
+method updateLastPivot(__ZigZag_ZigZag this, point) =>
+    __ZigZag_Pivot lastPivot = this.lastPivot()
+    if this.pivots.size() == 1
+        lastPivot.start := point
+        if this.settings.draw
+            lastPivot.ln.set_first_point(point)
+    lastPivot.updatePivot(point, lastPivot.vol + this.sumVol, this.settings)
+    this.sumVol := 0
+
+// @function                            Pushes a new `__ZigZag_Pivot` object's ID into the end of a `__ZigZag_ZigZag` object's `pivots`
+//                                      array and sets the `__ZigZag_ZigZag` object's `sumVol` field to 0.
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object.
+// @param new                           (__ZigZag_Pivot) The ID of the new `__ZigZag_Pivot` object.
+// @returns                             (float) A value of 0.
+method newPivotFound(__ZigZag_ZigZag this, new) =>
+    this.pivots.push(new)
+    this.sumVol := 0
+
+// @function                            Compares the `price` field of a chart point to that of the `end` chart point 
+//                                      from the last `__ZigZag_Pivot` instance referenced by a `__ZigZag_ZigZag` object's `pivots` array,
+//                                      then determines whether to create a new `__ZigZag_Pivot` object for the array or update
+//                                      the properties of the latest one. 
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object. 
+// @param isHigh                        (simple bool) If `true`, the function checks for a high pivot point. Otherwise, 
+//                                      it checks for a low pivot point.
+// @param point                         (__CPt) The ID of the `__CPt` object to use for comparison. The 
+//                                      function compares the object's `price` field to that of the object referenced by
+//                                      the last `__ZigZag_Pivot` instance's `end` field.
+// @returns                             (bool) `true` if the function updates the last `__ZigZag_Pivot` instance or adds a new 
+//                                      `__ZigZag_Pivot` ID to the `__ZigZag_ZigZag` instance's `pivots` array, and `false` otherwise.
+method newPivotPointFound(__ZigZag_ZigZag this, isHigh, point) =>
+    bool result = false
+    __ZigZag_Pivot lastPivot = this.lastPivot()
+    if not na(lastPivot)
+        if lastPivot.isHigh == isHigh 
+            if lastPivot.isMorePrice(point)
+                this.updateLastPivot(point)
+                result := true
+        else
+            float dev = calcDev(lastPivot.end.price, point.price)
+            if not lastPivot.isHigh and dev >= this.settings.devThreshold or 
+                 lastPivot.isHigh and dev <= -1 * this.settings.devThreshold
+                newPivotFound(this, newPivot(lastPivot.end, point, this.sumVol, isHigh, this.settings))
+                result := true
+    else
+        this.newPivotFound(newPivot(point, point, this.sumVol, isHigh, this.settings))
+        result := true
+    result
+
+// @function                            Tries to find a new pivot point for a specified `__ZigZag_ZigZag` instance. Updates the
+//                                      `__ZigZag_ZigZag` object's data and returns `true` if it registers a detected pivot 
+//                                      point.
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object.
+// @param source                        (series float) The series of values to process.  
+// @param isHigh                        (simple bool) If `true`, the function checks for a high pivot point. If `false`, 
+//                                      it checks for a low pivot point.  
+// @param depth                         (series int) The number of bars that the function checks to the left and right 
+//                                      of a bar to confirm a pivot point. 
+// @param registerPivot                 (series bool) Optional. If `true`, the function compares a detected pivot 
+//                                      point's coordinates to those of the latest `__ZigZag_Pivot` object's `end` chart point, 
+//                                      then updates the latest `__ZigZag_Pivot` instance or adds a new instance to the `__ZigZag_ZigZag` 
+//                                      object's `pivots` array. If `false`, it does not modify the data associated 
+//                                      with the `__ZigZag_ZigZag` object. The default is `true`. 
+// @returns                             (bool) `true` if the function updates the last `__ZigZag_Pivot` instance or adds a new 
+//                                      `__ZigZag_Pivot` object to the `__ZigZag_ZigZag` instance's `pivots` array, and `false` otherwise.
+method tryFindPivot(__ZigZag_ZigZag this, source, isHigh, depth, registerPivot = true) =>
+    __CPt point = findPivotPoint(source, depth, isHigh)
+    bool result = not na(point) and registerPivot ? this.newPivotPointFound(isHigh, point) : false
+
+// @function                            Removes the latest ID of a `__ZigZag_Pivot` object from the `pivots` array of a `__ZigZag_ZigZag` 
+//                                      instance and deletes that object's associated drawings. 
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object.
+// @returns                             (void) The function does not return a usable value.
+method popLastPivot(__ZigZag_ZigZag this) =>
+    if this.pivots.size() > 0
+        __ZigZag_Pivot p = this.pivots.pop()
+        p.delete()
+
+// @function                            Searches through the bars since the end of the last pivot point in a Zig Zag 
+//                                      to find the coordinates of the next projected pivot point. The projected 
+//                                      coordinates meet the Zig Zag's criteria for a valid pivot, but are not yet 
+//                                      confirmed by a sufficient number of bars to the right.
+// @param isHigh                        (series bool) If `true`, the function searches for a projected pivot high. 
+//                                      If `false`, it searches for a projected pivot low.
+// @param depth                         (series int) The maximum number of bars that the function searches to the left 
+//                                      and right of each bar to determine whether the bar is a valid projected pivot.
+// @param lastPivotEnd                  (__CPt) The ID of a chart point that contains the end coordinates of 
+//                                      the Zig Zag's latest pivot. 
+// @param devThreshold                  (series float) The percentage difference, relative to the end price of the 
+//                                      latest pivot, that the function requires to validate a projected pivot. 
+// @param prices                        (array<float>) The ID of an array containing all high or low prices to search.
+//                                      The first element is the latest value, and the last element is the earliest.
+// @param times                         (array<int>) The ID of an array containing all timestamps to use in the search.
+//                                      The first element is the latest time, and the last element is the earliest. 
+// @returns                             (__CPt) The ID of a `__CPt` object containing the coordinates 
+//                                      of the projected pivot's end if the function detects valid coordinates, or `na`
+//                                      if no valid projection is available from the data. 
+findProjectionPivot(isHigh, depth, lastPivotEnd, devThreshold, prices, times) =>
+    __CPt result = na
+    int n = prices.size()
+    if n > 0
+        array<float> slice = prices.slice(0, bar_index - lastPivotEnd.index)
+        float extreme = isHigh ? slice.max() : slice.min()
+        int ind = slice.indexof(extreme)
+        int dir = isHigh ? 1 : -1
+        bool valid = ind + depth < n and dir * calcDev(lastPivotEnd.price, extreme) >= devThreshold
+        if valid
+            for i = 1 to depth
+                int lIndex = ind + i
+                float v = prices.get(lIndex)
+                if (isHigh and v >= extreme) or (not isHigh and v <= extreme)
+                    valid := false
+                    break
+        if valid
+            result := __CPt.new(times.get(ind), bar_index - ind, extreme)
+        else
+            for i = bar_index to lastPivotEnd.index + 1
+                if i == ind
+                    continue
+                int pIndex = bar_index - i
+                if pIndex < 0 or pIndex >= n or pIndex + depth >= n
+                    continue
+                float candidate = prices.get(pIndex)
+                if dir * calcDev(lastPivotEnd.price, candidate) < devThreshold
+                    continue
+                bool okRight = true
+                if pIndex > 0
+                    for j = 1 to math.min(depth, pIndex)
+                        int rIndex = pIndex - j
+                        float v = prices.get(rIndex)
+                        if (isHigh and v > candidate) or (not isHigh and v < candidate)
+                            okRight := false
+                            break
+                if not okRight
+                    continue
+                bool okLeft = true
+                for j = 1 to depth
+                    int lIndex = pIndex + j
+                    float v = prices.get(lIndex)
+                    if (isHigh and v >= candidate) or (not isHigh and v <= candidate)
+                        okLeft := false
+                        break
+                if not okLeft
+                    continue
+                if na(result) or (isHigh and result.price < candidate) or (not isHigh and result.price > candidate)
+                    result := __CPt.new(times.get(pIndex), i, candidate)
+                    if candidate == extreme
+                        break
+    result
+
+// @function                            Creates a new `__ZigZag_Pivot` instance representing the latest *projected* pivot 
+//                                      for a Zig Zag, then assigns the ID to the `projection` field of the `__ZigZag_ZigZag` 
+//                                      object and temporarily adds the ID to the end of the object's `pivots` array. 
+//                                      A projected pivot is one that meets the criteria defined by a Zig Zag's 
+//                                      settings, but is not yet confirmed with a sufficient number of bars to the right 
+//                                      of the pivot bar.
+//                                      Applies only if the `projectionPivots` field value of the associated `__ZigZag_Settings`
+//                                      object is `true`.  
+//                                      Callable as a method or a function.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` object.
+// @param projectionPoint               (__CPt) The ID of the projected chart point for the new `__ZigZag_Pivot` object's 
+//                                      `end` field.
+// @param isHigh                        (series bool) If `true`, the new `__ZigZag_Pivot` object represents a pivot high. 
+//                                      If `false`, it represents a pivot low.
+// @param projVol                       (series float) The cumulative volume from the end of the last confirmed pivot 
+//                                      to the end of the projected pivot.
+// @returns                             (void) The function does not return a usable value.
+method updateProjectionPivot(__ZigZag_ZigZag this, projectionPoint, isHigh, projVol) =>
+    if this.settings.projectionPivots
+        __ZigZag_Pivot last = this.lastPivot()
+        this.projection := newPivot(last.end, projectionPoint, projVol, isHigh, this.settings)
+        this.projection.ln.set_style(line.style_dashed)
+        this.pivots.push(this.projection)
+
+// @function                            Searches for new pivots on each bar and updates all data associated with a 
+//                                      `__ZigZag_ZigZag` object on each bar where a new pivot point is confirmed, including the 
+//                                      pivot information, volume data, line, and labels. If the associated `__ZigZag_Settings` 
+//                                      object's `projectionPivots` value is `true`, it also checks for *projected* 
+//                                      pivot points on the latest available bar and updates the Zig Zag's properties 
+//                                      accordingly.
+//                                      Callable as a method or a function. 
+//
+//                                      NOTE: For correct calculations, this function requires one execution on every 
+//                                      available bar.
+// @param this                          (__ZigZag_ZigZag) The ID of the `__ZigZag_ZigZag` instance to update.
+// @returns                             (bool) `true` if the function adds, modifies, or removes the pivots associated 
+//                                      with the Zig Zag, and `false` otherwise.
+method update(__ZigZag_ZigZag this) =>
+    var array<float> highs = array.new<float>(), highs.unshift(high)
+    var array<float> lows  = array.new<float>(), lows.unshift(low)
+    var array<int>   times = array.new<int>(),   times.unshift(time)
+    var array<float> cVols = array.new<float>(), cVols.unshift(ta.cum(volume))
+    var int maxSize = 0
+    int depth = math.max(2, math.floor(this.settings.depth / 2))
+    if not na(this.projection)
+        this.popLastPivot()
+        this.projection := na
+    this.sumVol += nz(volume[depth])
+    int size = this.pivots.size()
+    maxSize := math.max(maxSize, size)
+    bool newHigh = this.tryFindPivot(high, true, depth)
+    bool newLow  = this.tryFindPivot(low, false, depth, this.settings.allowZigZagOnOneBar or not newHigh)
+    bool invalidated = false
+    float threshold = this.settings.devThreshold
+    var __ZigZag_Pivot removed = na
+    var __CPt prevProjection = na
+    if this.settings.projectionPivots and barstate.islast
+        if not (newHigh or newLow)
+            __ZigZag_Pivot last = this.lastPivot()
+            if not na(last) and na(prevProjection)
+                float extreme = switch
+                    last.isHigh => barstate.ishistory[1] ? highs.slice(0, bar_index - last.end.index).max() : high
+                    => barstate.ishistory[1] ? lows.slice(0, bar_index - last.end.index).min() : low
+                if size == maxSize and isMorePrice(last, __CPt.new(na, na, extreme))
+                    this.sumVol += last.vol
+                    removed := last
+                    this.popLastPivot()
+                    invalidated := true
+                    last := this.lastPivot()
+            if not na(last)
+                bool nextIsHigh = not last.isHigh
+                __CPt projectionPoint = findProjectionPivot( nextIsHigh, depth, last.end, threshold, nextIsHigh ? highs : lows, times )
+                if not na(projectionPoint)
+                    int startOff  = bar_index - last.end.index
+                    int endOff    = bar_index - projectionPoint.index
+                    float projVol = cVols.get(endOff) - cVols.get(startOff) 
+                    this.updateProjectionPivot(projectionPoint, nextIsHigh, projVol)            
+                if not na(removed)
+                    bool checkHigh = not removed.isHigh
+                    __CPt revProjection = findProjectionPivot( checkHigh, depth, removed.end, threshold, checkHigh ? highs : lows, times )
+                    if not na(revProjection) and not na(projectionPoint) and projectionPoint.index < revProjection.index
+                        revProjection := na
+                    if not na(revProjection)
+                        if not na(this.projection)
+                            this.popLastPivot()
+                            this.projection := na
+                        __ZigZag_Pivot rev = newPivot(removed.start, removed.end, removed.vol, removed.isHigh, this.settings)
+                        this.sumVol -= rev.vol
+                        switch
+                            rev.isHigh => newHigh := true
+                            => newLow := true
+                        this.pivots.push(rev)
+                        removed := na
+                        int startOff  = bar_index - rev.end.index
+                        int endOff    = bar_index - revProjection.index
+                        float projVol = cVols.get(endOff) - cVols.get(startOff) 
+                        this.updateProjectionPivot(revProjection, checkHigh, projVol)
+                prevProjection := projectionPoint
+        else
+            prevProjection := na
+            removed := na       
+    bool result = invalidated or newHigh or newLow
+
+// @function                            Creates a new `__ZigZag_ZigZag` instance with optional settings.
+// @param settings                      (__ZigZag_Settings) Optional. The ID of a `__ZigZag_Settings` object for the `settings` field 
+//                                      of the new `__ZigZag_ZigZag` instance. The object's fields specify the Zig Zag's 
+//                                      calculation and display behaviors. If `na`, the function assigns the ID 
+//                                      of a `__ZigZag_Settings` object with default properties to the `settings` field. The 
+//                                      default is `na`.
+// @returns                             (__ZigZag_ZigZag) The ID of a new `__ZigZag_ZigZag` object.
+__ZigZag_newInstance(settings = na) =>
+    __ZigZag_ZigZag result = __ZigZag_ZigZag.new(na(settings) ? __ZigZag_Settings.new() : settings, array.new<__ZigZag_Pivot>())
+//#endregion
+
+//#region ———————————————————— Example Code
+
+// @variable The deviation percentage from the last local high or low required to validate a new pivot point.
+float deviationInput = input.float(5.0, "Deviation (%)", minval = 0.00001, maxval = 100.0)
+// @variable The number of bars required to the left and right of a bar for pivot detection.
+int depthInput = input.int(10, "Depth", minval = 1)
+// @variable The color of the Zig Zag's lines.
+color lineColorInput = input.color(#2962FF, "Line color")
+// @variable If `true`, the Zig Zag calculates a projected pivot when no new confirmed pivot is available.
+bool projectionInput = input.bool(true, "Calculate projected pivots")
+// @variable If `true`, the pivot labels display price values.
+bool showPriceInput = input.bool(true, "Display reversal price")
+// @variable If `true`, each pivot label displays the volume accumulated since the end of the previous pivot.
+bool showVolInput = input.bool(true, "Display cumulative volume")
+// @variable If `true`, each pivot label displays the change in price from the previous pivot.
+bool showChgInput = input.bool(true, "Display reversal price change", inline = "Price Rev")
+// @variable Controls whether the labels show raw price changes or percentage changes when `showChgInput` is `true`.
+string priceDiffInput = input.string("Absolute", "", options = ["Absolute", "Percent"], inline = "Price Rev")
+
+// @variable References a `__ZigZag_Settings` instance that defines the `__ZigZag_ZigZag` object's calculation and display properties.
+var __ZigZag_Settings settings = __ZigZag_Settings.new( deviationInput, depthInput, lineColorInput, projectionInput, showPriceInput, showVolInput, showChgInput,   priceDiffInput )
+
+// @variable References a `__ZigZag_ZigZag` object created using the `settings`.
+var __ZigZag_ZigZag zigZag = __ZigZag_newInstance(settings)
+
+// Update the object referenced by the `zigZag` variable on every bar. 
+zigZag.update()
+//#endregion
+
+indicator("Auto pitchfork", overlay = true)
+
+depthTooltip = "The minimum number of bars that will be taken into account when calculating the indicator."
+depth = input.int(10, "Depth", minval = 2, tooltip = depthTooltip)
+typeP = input.string("Original", "Type", options = ["Original", "Schiff", "Modified Schiff", "Inside"])
+backgroundTransparency = input.int(85, "Background Transparency", minval = 0, maxval = 100, display = display.none)
+
+isExtended = input.bool(false, "Extend left")
+extendLine = isExtended ? extend.both : extend.right 
+
+medianColor = input(#f44336, "Median line                 ", inline = "ML", display = display.none)
+medianWidth = input.int(1, "", minval = 1, inline = "ML", display = display.none)
+medianStyle = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "ML", display = display.none)
+
+
+
+var __CPt lastP = na
+var __CPt prevP = na
+var __CPt prev2P = na
+
+var __ZigZag_ZigZag zigZag = __ZigZag_newInstance(__ZigZag_Settings.new(0, depth, color(na), false, false, false, false, "Absolute", false))
+if zigZag.update()
+    pivots = zigZag.pivots
+    pivotsCount = array.size(pivots)
+    if pivotsCount > 1
+        p = pivots.get(pivotsCount - 2)
+        lastP := p.end
+        prevP := p.start
+        if pivotsCount > 2
+            p2 = pivots.get(pivotsCount - 3)
+            prev2P := p2.start
+
+ready = not(na(lastP) or na(prevP) or na(prev2P))
+
+_calcOffsetPrice(start, end)=>
+    (start.price - end.price) * 0.5 / math.abs(start.index - end.index - 0.5)
+
+_calcSlope(start, end)=>
+    (end.price - start.price) / (end.index - start.index)
+    
+_calcAvgRoundBarIndex(start, end)=>
+    __CPt.new(na, math.round(math.avg(start.index, end.index)), math.avg(start.price, end.price))
+
+_calcAvgFloorBarIndex(start, end)=>
+    __CPt.new(na, math.floor(math.avg(start.index, end.index)), math.avg(start.price, end.price))
+
+getMedianData(type) =>
+    if ready
+        __CPt startMedian = na
+        __CPt endMedian = _calcAvgFloorBarIndex(prevP, lastP)
+        
+        needOffsetEndMedianPrice = (lastP.index - prevP.index) % 2 != 0
+
+        if type == "Original"
+            startMedian := __CPt.new(prev2P.time, prev2P.index, prev2P.price)
+            endMedian.price += needOffsetEndMedianPrice ? _calcOffsetPrice(startMedian, endMedian) : 0 // add offset if iEndMedian was rounded (floor) to whole bar_index
+
+        else if type == "Schiff"
+            startMedian := __CPt.new(prev2P.time, prev2P.index, prev2P.price)
+            startMedian.price := math.avg(prevP.price, prev2P.price)
+            endMedian.price += needOffsetEndMedianPrice ? _calcOffsetPrice(startMedian, endMedian) : 0
+
+        else if type == "Modified Schiff"
+            startMedian := __CPt.new(na, math.floor(math.avg(prevP.index, prev2P.index)), math.avg(prevP.price, prev2P.price))
+            offsetPrice = _calcOffsetPrice(startMedian, endMedian)
+            startMedian.price += (prev2P.index - prevP.index) % 2 != 0 ? offsetPrice : 0
+            endMedian.price += needOffsetEndMedianPrice ? offsetPrice : 0
+
+        else if type == "Inside"
+            startMedian := __CPt.new(lastP.time, lastP.index, lastP.price)
+            slopeInside = (math.avg(prevP.price, prev2P.price) - lastP.price) / (math.avg(prevP.index, prev2P.index) - lastP.index)
+            startMedian.price := slopeInside *(startMedian.index - math.avg(prevP.index, lastP.index)) + endMedian.price
+            endMedian.price -= needOffsetEndMedianPrice ? _calcOffsetPrice(startMedian, endMedian) : 0
+            
+        [startMedian, endMedian]
+
+
+drawPitchforkLine(start, end, color, width, style, extend) =>
+    _style = style == "Solid" ? line.style_solid : style == "Dotted" ? line.style_dotted : line.style_dashed
+    var id = line.new(start, end, xloc.bar_index, extend, color, _style, width)
+    line.set_first_point(id, start)
+    line.set_second_point(id, end)
+    id
+
+
+[startMedian, endMedian] = getMedianData(typeP)
+
+drawLevel(iDiff, pDiff, level, slopeMedian, color, width, style)=>
+    iEndMedian = (prevP.index + lastP.index) / 2
+    pEndMedian = (prevP.price + lastP.price) / 2
+    isSlopeUp = prevP.price > lastP.price
+    temp = iEndMedian + (isSlopeUp ? iDiff : -iDiff) * level
+    
+    start = __CPt.new(na, math.ceil(temp), pEndMedian - pDiff * level)
+    end = __CPt.new(na, start.index + 1, slopeMedian * (start.index + 1 - temp) + start.price)
+
+    isIntBarIndex = temp - math.ceil(temp)
+    offset = isIntBarIndex == 0 ? 0 : (start.price - end.price) * (isIntBarIndex) / (temp - end.index)
+    start.price -= offset
+    lineId = drawPitchforkLine(start, end, color, width, style, extendLine)
+
+processLevel(show, level, color, width, style, lineIdOther1, lineIdOther2) =>
+    if show and ready and not( na(startMedian) or na(endMedian) )
+        iDiff = math.abs(prevP.index - lastP.index) / 2
+        pDiff = math.abs(prevP.price - lastP.price) / 2
+        slopeMedian = _calcSlope(startMedian, endMedian)        
+        lineId1 = drawLevel(-iDiff, -pDiff, level, slopeMedian, color, width, style)
+        lineId2 = drawLevel(iDiff, pDiff, level, slopeMedian, color, width, style)        
+        if not na(lineIdOther1)
+            linefill.new(lineId1, lineIdOther1, color = color.new(color, backgroundTransparency))
+            linefill.new(lineId2, lineIdOther2, color = color.new(color, backgroundTransparency))
+        else
+            linefill.new(lineId1, lineId2, color = color.new(color, backgroundTransparency))
+        [lineId1, lineId2]
+    else
+        [lineIdOther1, lineIdOther2]
+
+show_0_25  = input(false, "", inline = "level0", display = display.none)
+value_0_25 = input.float(0.25, "", minval = .0, step = .1, inline = "level0", display = display.none, active = show_0_25)
+color_0_25 = input(#ffb74d, "", inline = "level0", display = display.none, active = show_0_25)
+width_0_25 = input.int(1, "", minval = 1, inline = "level0", display = display.none, active = show_0_25)
+style_0_25 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level0", display = display.none, active = show_0_25)
+
+show_0_382  = input(false, "", inline = "level1", display = display.none)
+value_0_382 = input.float(0.382, "", minval = .0, step = .1, inline = "level1", display = display.none, active = show_0_382)
+color_0_382 = input(#81c784, "", inline = "level1", display = display.none, active = show_0_382)
+width_0_382 = input.int(1, "", minval = 1, inline = "level1", display = display.none, active = show_0_382)
+style_0_382 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level1", display = display.none, active = show_0_382)
+
+show_0_5  = input(true, "", inline = "level2", display = display.none)
+value_0_5 = input.float(0.5, "", minval = .0, step = .1, inline = "level2", display = display.none, active = show_0_5)
+color_0_5 = input(#4caf50, "", inline = "level2", display = display.none, active = show_0_5)
+width_0_5 = input.int(1, "", minval = 1, inline = "level2", display = display.none, active = show_0_5)
+style_0_5 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level2", display = display.none, active = show_0_5)
+
+show_0_618  = input(false, "", inline = "level3", display = display.none)
+value_0_618 = input.float(0.618, "", minval = .0, step = .1, inline = "level3", display = display.none, active = show_0_618)
+color_0_618 = input(#009688, "", inline = "level3", display = display.none, active = show_0_618)
+width_0_618 = input.int(1, "", minval = 1, inline = "level3", display = display.none, active = show_0_618)
+style_0_618 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level3", display = display.none, active = show_0_618)
+
+show_0_75  = input(false, "", inline = "level4", display = display.none)
+value_0_75 = input.float(0.75, "", minval = .0, step = .1, inline = "level4", display = display.none, active = show_0_75)
+color_0_75 = input(#64b5f6, "", inline = "level4", display = display.none, active = show_0_75)
+width_0_75 = input.int(1, "", minval = 1, inline = "level4", display = display.none, active = show_0_75)
+style_0_75 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level4", display = display.none, active = show_0_75)
+
+show_1  = input(true, "", inline = "level5", display = display.none)
+value_1 = input.float(1, "", minval = .0, step = .1, inline = "level5", display = display.none, active = show_1)
+color_1 = input(#2962ff, "", inline = "level5", display = display.none, active = show_1)
+width_1 = input.int(1, "", minval = 1, inline = "level5", display = display.none, active = show_1)
+style_1 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level5", display = display.none, active = show_1)
+
+show_1_5  = input(false, "", inline = "level6", display = display.none)
+value_1_5 = input.float(1.5, "", minval = .0, step = .1, inline = "level6", display = display.none, active = show_1_5)
+color_1_5 = input(#9c27b0, "", inline = "level6", display = display.none, active = show_1_5)
+width_1_5 = input.int(1, "", minval = 1, inline = "level6", display = display.none, active = show_1_5)
+style_1_5 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level6", display = display.none, active = show_1_5)
+
+show_1_75  = input(false, "", inline = "level7", display = display.none)
+value_1_75 = input.float(1.75, "", minval = .0, step = .1, inline = "level7", display = display.none, active = show_1_75)
+color_1_75 = input(#e91e63, "", inline = "level7", display = display.none, active = show_1_75)
+width_1_75 = input.int(1, "", minval = 1, inline = "level7", display = display.none, active = show_1_75)
+style_1_75 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level7", display = display.none, active = show_1_75)
+
+show_2  = input(false, "", inline = "level8", display = display.none)
+value_2 = input.float(2, "", minval = .0, step = .1, inline = "level8", display = display.none, active = show_2)
+color_2 = input(#e91e63, "", inline = "level8", display = display.none, active = show_2)
+width_2 = input.int(1, "", minval = 1, inline = "level8", display = display.none, active = show_2)
+style_2 = input.string("Solid", "", options = ["Dashed", "Dotted", "Solid"], inline = "level8", display = display.none, active = show_2)
+    
+if ready
+    if typeP == "Inside"
+        drawPitchforkLine(endMedian, startMedian, medianColor, medianWidth, medianStyle, extendLine)
+    else
+        drawPitchforkLine(startMedian, endMedian, medianColor, medianWidth, medianStyle, extendLine)
+        
+    drawPitchforkLine(prevP, lastP, medianColor, medianWidth, medianStyle, extend.none)
+
+    if typeP != "Original"
+        drawPitchforkLine(prev2P, prevP, medianColor, medianWidth, medianStyle, extend.none)
+
+    if typeP == "Inside"
+        drawPitchforkLine(_calcAvgRoundBarIndex(prevP, prev2P), lastP, medianColor, medianWidth, medianStyle, extend.none)
+
+[lineId0_1, lineId0_2] = processLevel(show_0_25, value_0_25, color_0_25, width_0_25, style_0_25, line(na), line(na))
+[lineId1_1, lineId1_2] = processLevel(show_0_382, value_0_382, color_0_382, width_0_382, style_0_382, lineId0_1, lineId0_2)
+[lineId2_1, lineId2_2] = processLevel(show_0_5, value_0_5, color_0_5, width_0_5, style_0_5, lineId1_1, lineId1_2)
+[lineId3_1, lineId3_2] = processLevel(show_0_618, value_0_618, color_0_618, width_0_618, style_0_618, lineId2_1, lineId2_2)
+[lineId4_1, lineId4_2] = processLevel(show_0_75, value_0_75, color_0_75, width_0_75, style_0_75, lineId3_1, lineId3_2)
+[lineId5_1, lineId5_2] = processLevel(show_1, value_1, color_1, width_1, style_1, lineId4_1, lineId4_2)
+[lineId6_1, lineId6_2] = processLevel(show_1_5, value_1_5, color_1_5, width_1_5, style_1_5, lineId5_1, lineId5_2)
+[lineId7_1, lineId7_2] = processLevel(show_1_75, value_1_75, color_1_75, width_1_75, style_1_75, lineId6_1, lineId6_2)
+[lineId8_1, lineId8_2] = processLevel(show_2, value_2, color_2, width_2, style_2, lineId7_1, lineId7_2)

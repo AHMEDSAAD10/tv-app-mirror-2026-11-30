@@ -1,0 +1,985 @@
+{
+  "usr_154b5skzatwt": {
+    "id": "usr_154b5skzatwt",
+    "owner_id": "local",
+    "name": "MikroTik",
+    "kind": "study",
+    "source": "//@version=5\r\nindicator(\"EMA with Watermark\", overlay=true)\r\n\r\n// EMA Indicator\r\nshortest = ta.ema(close, 10)\r\nshort = ta.ema(close, 20)\r\nlonger = ta.ema(close, 50)\r\nlongest = ta.ema(close, 200)\r\n\r\nplot(shortest, color=color.red, title=\"EMA 10\")\r\nplot(short, color=color.orange, title=\"EMA 20\")\r\nplot(longer, color=color.aqua, title=\"EMA 50\")\r\nplot(longest, color=color.blue, title=\"EMA 200\")\r\n\r\n// Watermark\r\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\r\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\r\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\r\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\r\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\r\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\r\n\r\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\r\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\r\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\r\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\r\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\r\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\r\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\r\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\r\n\r\nboxLocation(location) =>\r\n    switch location\r\n        \"Top-Left\" => position.top_left\r\n        \"Top-Center\" => position.top_center\r\n        \"Top-Right\" => position.top_right\r\n        \"Middle-Left\" => position.middle_left\r\n        \"Middle-Center\" => position.middle_center\r\n        \"Middle-Right\" => position.middle_right\r\n        \"Bottom-Left\" => position.bottom_left\r\n        \"Bottom-Center\" => position.bottom_center\r\n        \"Bottom-Right\" => position.bottom_right\r\n\r\nfontSize(size) =>\r\n    switch size\r\n        \"Tiny\" => size.tiny\r\n        \"Small\" => size.small\r\n        \"Normal\" => size.normal\r\n        \"Large\" => size.large\r\n        \"Huge\" => size.huge\r\n\r\n// Plotting Watermark\r\nif _showQuote\r\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\r\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\r\n\r\nif _showSymbolInfo\r\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\r\n    if _showSymbol\r\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showTimeframe\r\n        timeframeText = timeframe.period\r\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showDate\r\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\r\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n",
+    "version": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "source": "//@version=5\r\nindicator(\"EMA with Watermark\", overlay=true)\r\n\r\n// EMA Indicator\r\nshortest = ta.ema(close, 10)\r\nshort = ta.ema(close, 20)\r\nlonger = ta.ema(close, 50)\r\nlongest = ta.ema(close, 200)\r\n\r\nplot(shortest, color=color.red, title=\"EMA 10\")\r\nplot(short, color=color.orange, title=\"EMA 20\")\r\nplot(longer, color=color.aqua, title=\"EMA 50\")\r\nplot(longest, color=color.blue, title=\"EMA 200\")\r\n\r\n// Watermark\r\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\r\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\r\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\r\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\r\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\r\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\r\n\r\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\r\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\r\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\r\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\r\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\r\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\r\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\r\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\r\n\r\nboxLocation(location) =>\r\n    switch location\r\n        \"Top-Left\" => position.top_left\r\n        \"Top-Center\" => position.top_center\r\n        \"Top-Right\" => position.top_right\r\n        \"Middle-Left\" => position.middle_left\r\n        \"Middle-Center\" => position.middle_center\r\n        \"Middle-Right\" => position.middle_right\r\n        \"Bottom-Left\" => position.bottom_left\r\n        \"Bottom-Center\" => position.bottom_center\r\n        \"Bottom-Right\" => position.bottom_right\r\n\r\nfontSize(size) =>\r\n    switch size\r\n        \"Tiny\" => size.tiny\r\n        \"Small\" => size.small\r\n        \"Normal\" => size.normal\r\n        \"Large\" => size.large\r\n        \"Huge\" => size.huge\r\n\r\n// Plotting Watermark\r\nif _showQuote\r\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\r\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\r\n\r\nif _showSymbolInfo\r\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\r\n    if _showSymbol\r\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showTimeframe\r\n        timeframeText = timeframe.period\r\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showDate\r\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\r\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n",
+        "created": 1794514158681
+      }
+    ],
+    "created": 1794514158681,
+    "modified": 1794514240903,
+    "metainfo": {
+      "id": "User_usr_154b5skzatwt@tv-basicstudies-1",
+      "description": "MikroTik",
+      "shortDescription": "MikroTik",
+      "is_price_study": true,
+      "isCustomIndicator": true,
+      "format": {
+        "type": "inherit"
+      },
+      "plots": [
+        {
+          "id": "plot_0",
+          "type": "line"
+        },
+        {
+          "id": "plot_1",
+          "type": "line"
+        },
+        {
+          "id": "plot_2",
+          "type": "line"
+        },
+        {
+          "id": "plot_3",
+          "type": "line"
+        }
+      ],
+      "defaults": {
+        "styles": {
+          "plot_0": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#F23645",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_1": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#FF9800",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_2": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#00BCD4",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_3": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#2962FF",
+            "transparency": 0,
+            "trackPrice": false
+          }
+        },
+        "inputs": {
+          "in_0": true,
+          "in_1": "HOMO FABER FORTNAE SUAE",
+          "in_2": "#363A45FF",
+          "in_3": "#787B861A",
+          "in_4": "Top-Center",
+          "in_5": "Normal",
+          "in_6": true,
+          "in_7": "#363A45FF",
+          "in_8": "#787B861A",
+          "in_9": "Top-Right",
+          "in_10": "Small",
+          "in_11": true,
+          "in_12": true,
+          "in_13": false
+        },
+        "graphics": {
+          "dwgtables": {
+            "tables": {
+              "visible": true
+            }
+          },
+          "dwgtablecells": {
+            "tableCells": {
+              "visible": true
+            }
+          }
+        }
+      },
+      "styles": {
+        "plot_0": {
+          "title": "EMA 10"
+        },
+        "plot_1": {
+          "title": "EMA 20"
+        },
+        "plot_2": {
+          "title": "EMA 50"
+        },
+        "plot_3": {
+          "title": "EMA 200"
+        }
+      },
+      "inputs": [
+        {
+          "id": "in_0",
+          "name": "Show Quote?",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_1",
+          "name": "Quote Text",
+          "type": "text",
+          "defval": "HOMO FABER FORTNAE SUAE",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_2",
+          "name": "Text Color",
+          "type": "color",
+          "defval": "#363A45FF",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_3",
+          "name": "Background Color",
+          "type": "color",
+          "defval": "#787B861A",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_4",
+          "name": "Location",
+          "type": "text",
+          "defval": "Top-Center",
+          "options": [
+            "Top-Left",
+            "Top-Center",
+            "Top-Right",
+            "Middle-Left",
+            "Middle-Center",
+            "Middle-Right",
+            "Bottom-Left",
+            "Bottom-Center",
+            "Bottom-Right"
+          ],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_5",
+          "name": "Font Size",
+          "type": "text",
+          "defval": "Normal",
+          "options": [
+            "Tiny",
+            "Small",
+            "Normal",
+            "Large",
+            "Huge"
+          ],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_6",
+          "name": "Show Symbol Info?",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_7",
+          "name": "Text Color",
+          "type": "color",
+          "defval": "#363A45FF",
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_8",
+          "name": "Background Color",
+          "type": "color",
+          "defval": "#787B861A",
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_9",
+          "name": "Location",
+          "type": "text",
+          "defval": "Top-Right",
+          "options": [
+            "Top-Left",
+            "Top-Center",
+            "Top-Right",
+            "Middle-Left",
+            "Middle-Center",
+            "Middle-Right",
+            "Bottom-Left",
+            "Bottom-Center",
+            "Bottom-Right"
+          ],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_10",
+          "name": "Font Size",
+          "type": "text",
+          "defval": "Small",
+          "options": [
+            "Tiny",
+            "Small",
+            "Normal",
+            "Large",
+            "Huge"
+          ],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_11",
+          "name": "Show Symbol",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_12",
+          "name": "Show Timeframe",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_13",
+          "name": "Show Date",
+          "type": "bool",
+          "defval": false,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        }
+      ],
+      "graphics": {
+        "dwgtables": {
+          "tables": {
+            "name": "tables",
+            "title": "Tables"
+          }
+        },
+        "dwgtablecells": {
+          "tableCells": {
+            "name": "tableCells",
+            "title": "TablesCells"
+          }
+        }
+      },
+      "isRGB": true,
+      "palettes": {
+        "palette_common": {
+          "colors": {
+            "0": {
+              "name": "Color 0"
+            }
+          },
+          "valToIndex": {
+            "0": 0
+          }
+        }
+      }
+    },
+    "compileOk": true
+  },
+  "usr_j8vukq8dpw3d": {
+    "id": "usr_j8vukq8dpw3d",
+    "owner_id": "local",
+    "name": "MikroTik copy",
+    "kind": "study",
+    "source": "//@version=5\nindicator(\"EMA with Watermark\", overlay=true)\n\n// EMA Indicator\nshortest = ta.ema(close, 10)\nshort = ta.ema(close, 20)\nlonger = ta.ema(close, 50)\nlongest = ta.ema(close, 200)\n\nplot(shortest, color=color.red, title=\"EMA 10\")\nplot(short, color=color.orange, title=\"EMA 20\")\nplot(longer, color=color.aqua, title=\"EMA 50\")\nplot(longest, color=color.blue, title=\"EMA 200\")\n\n// Watermark\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\n\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\n\nboxLocation(location) =>\n    switch location\n        \"Top-Left\" => position.top_left\n        \"Top-Center\" => position.top_center\n        \"Top-Right\" => position.top_right\n        \"Middle-Left\" => position.middle_left\n        \"Middle-Center\" => position.middle_center\n        \"Middle-Right\" => position.middle_right\n        \"Bottom-Left\" => position.bottom_left\n        \"Bottom-Center\" => position.bottom_center\n        \"Bottom-Right\" => position.bottom_right\n\nfontSize(size) =>\n    switch size\n        \"Tiny\" => size.tiny\n        \"Small\" => size.small\n        \"Normal\" => size.normal\n        \"Large\" => size.large\n        \"Huge\" => size.huge\n\n// Plotting Watermark\nif _showQuote\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\n\nif _showSymbolInfo\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\n    if _showSymbol\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\n    if _showTimeframe\n        timeframeText = timeframe.period\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\n    if _showDate\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\n",
+    "version": "2.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "source": "//@version=5\r\nindicator(\"EMA with Watermark\", overlay=true)\r\n\r\n// EMA Indicator\r\nshortest = ta.ema(close, 10)\r\nshort = ta.ema(close, 20)\r\nlonger = ta.ema(close, 50)\r\nlongest = ta.ema(close, 200)\r\n\r\nplot(shortest, color=color.red, title=\"EMA 10\")\r\nplot(short, color=color.orange, title=\"EMA 20\")\r\nplot(longer, color=color.aqua, title=\"EMA 50\")\r\nplot(longest, color=color.blue, title=\"EMA 200\")\r\n\r\n// Watermark\r\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\r\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\r\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\r\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\r\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\r\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\r\n\r\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\r\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\r\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\r\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\r\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\r\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\r\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\r\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\r\n\r\nboxLocation(location) =>\r\n    switch location\r\n        \"Top-Left\" => position.top_left\r\n        \"Top-Center\" => position.top_center\r\n        \"Top-Right\" => position.top_right\r\n        \"Middle-Left\" => position.middle_left\r\n        \"Middle-Center\" => position.middle_center\r\n        \"Middle-Right\" => position.middle_right\r\n        \"Bottom-Left\" => position.bottom_left\r\n        \"Bottom-Center\" => position.bottom_center\r\n        \"Bottom-Right\" => position.bottom_right\r\n\r\nfontSize(size) =>\r\n    switch size\r\n        \"Tiny\" => size.tiny\r\n        \"Small\" => size.small\r\n        \"Normal\" => size.normal\r\n        \"Large\" => size.large\r\n        \"Huge\" => size.huge\r\n\r\n// Plotting Watermark\r\nif _showQuote\r\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\r\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\r\n\r\nif _showSymbolInfo\r\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\r\n    if _showSymbol\r\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showTimeframe\r\n        timeframeText = timeframe.period\r\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showDate\r\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\r\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n",
+        "created": 1794514699705
+      },
+      {
+        "version": "2.0",
+        "source": "//@version=5\nindicator(\"EMA with Watermark\", overlay=true)\n\n// EMA Indicator\nshortest = ta.ema(close, 10)\nshort = ta.ema(close, 20)\nlonger = ta.ema(close, 50)\nlongest = ta.ema(close, 200)\n\nplot(shortest, color=color.red, title=\"EMA 10\")\nplot(short, color=color.orange, title=\"EMA 20\")\nplot(longer, color=color.aqua, title=\"EMA 50\")\nplot(longest, color=color.blue, title=\"EMA 200\")\n\n// Watermark\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\n\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\n\nboxLocation(location) =>\n    switch location\n        \"Top-Left\" => position.top_left\n        \"Top-Center\" => position.top_center\n        \"Top-Right\" => position.top_right\n        \"Middle-Left\" => position.middle_left\n        \"Middle-Center\" => position.middle_center\n        \"Middle-Right\" => position.middle_right\n        \"Bottom-Left\" => position.bottom_left\n        \"Bottom-Center\" => position.bottom_center\n        \"Bottom-Right\" => position.bottom_right\n\nfontSize(size) =>\n    switch size\n        \"Tiny\" => size.tiny\n        \"Small\" => size.small\n        \"Normal\" => size.normal\n        \"Large\" => size.large\n        \"Huge\" => size.huge\n\n// Plotting Watermark\nif _showQuote\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\n\nif _showSymbolInfo\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\n    if _showSymbol\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\n    if _showTimeframe\n        timeframeText = timeframe.period\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\n    if _showDate\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\n",
+        "created": 1794514871421
+      }
+    ],
+    "created": 1794514699705,
+    "modified": 1794514871421,
+    "metainfo": {
+      "id": "User_usr_j8vukq8dpw3d@tv-basicstudies-1",
+      "description": "MikroTik copy",
+      "shortDescription": "MikroTik copy",
+      "is_price_study": true,
+      "isCustomIndicator": true,
+      "format": {
+        "type": "inherit"
+      },
+      "plots": [
+        {
+          "id": "plot_0",
+          "type": "line"
+        },
+        {
+          "id": "plot_1",
+          "type": "line"
+        },
+        {
+          "id": "plot_2",
+          "type": "line"
+        },
+        {
+          "id": "plot_3",
+          "type": "line"
+        }
+      ],
+      "defaults": {
+        "styles": {
+          "plot_0": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#F23645",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_1": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#FF9800",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_2": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#00BCD4",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_3": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#2962FF",
+            "transparency": 0,
+            "trackPrice": false
+          }
+        },
+        "inputs": {
+          "in_0": true,
+          "in_1": "HOMO FABER FORTNAE SUAE",
+          "in_2": "#363A45FF",
+          "in_3": "#787B861A",
+          "in_4": "Top-Center",
+          "in_5": "Normal",
+          "in_6": true,
+          "in_7": "#363A45FF",
+          "in_8": "#787B861A",
+          "in_9": "Top-Right",
+          "in_10": "Small",
+          "in_11": true,
+          "in_12": true,
+          "in_13": false
+        },
+        "graphics": {
+          "dwgtables": {
+            "tables": {
+              "visible": true
+            }
+          },
+          "dwgtablecells": {
+            "tableCells": {
+              "visible": true
+            }
+          }
+        }
+      },
+      "styles": {
+        "plot_0": {
+          "title": "EMA 10"
+        },
+        "plot_1": {
+          "title": "EMA 20"
+        },
+        "plot_2": {
+          "title": "EMA 50"
+        },
+        "plot_3": {
+          "title": "EMA 200"
+        }
+      },
+      "inputs": [
+        {
+          "id": "in_0",
+          "name": "Show Quote?",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_1",
+          "name": "Quote Text",
+          "type": "text",
+          "defval": "HOMO FABER FORTNAE SUAE",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_2",
+          "name": "Text Color",
+          "type": "color",
+          "defval": "#363A45FF",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_3",
+          "name": "Background Color",
+          "type": "color",
+          "defval": "#787B861A",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_4",
+          "name": "Location",
+          "type": "text",
+          "defval": "Top-Center",
+          "options": [
+            "Top-Left",
+            "Top-Center",
+            "Top-Right",
+            "Middle-Left",
+            "Middle-Center",
+            "Middle-Right",
+            "Bottom-Left",
+            "Bottom-Center",
+            "Bottom-Right"
+          ],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_5",
+          "name": "Font Size",
+          "type": "text",
+          "defval": "Normal",
+          "options": [
+            "Tiny",
+            "Small",
+            "Normal",
+            "Large",
+            "Huge"
+          ],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_6",
+          "name": "Show Symbol Info?",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_7",
+          "name": "Text Color",
+          "type": "color",
+          "defval": "#363A45FF",
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_8",
+          "name": "Background Color",
+          "type": "color",
+          "defval": "#787B861A",
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_9",
+          "name": "Location",
+          "type": "text",
+          "defval": "Top-Right",
+          "options": [
+            "Top-Left",
+            "Top-Center",
+            "Top-Right",
+            "Middle-Left",
+            "Middle-Center",
+            "Middle-Right",
+            "Bottom-Left",
+            "Bottom-Center",
+            "Bottom-Right"
+          ],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_10",
+          "name": "Font Size",
+          "type": "text",
+          "defval": "Small",
+          "options": [
+            "Tiny",
+            "Small",
+            "Normal",
+            "Large",
+            "Huge"
+          ],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_11",
+          "name": "Show Symbol",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_12",
+          "name": "Show Timeframe",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_13",
+          "name": "Show Date",
+          "type": "bool",
+          "defval": false,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        }
+      ],
+      "graphics": {
+        "dwgtables": {
+          "tables": {
+            "name": "tables",
+            "title": "Tables"
+          }
+        },
+        "dwgtablecells": {
+          "tableCells": {
+            "name": "tableCells",
+            "title": "TablesCells"
+          }
+        }
+      },
+      "isRGB": true,
+      "palettes": {
+        "palette_common": {
+          "colors": {
+            "0": {
+              "name": "Color 0"
+            }
+          },
+          "valToIndex": {
+            "0": 0
+          }
+        }
+      }
+    },
+    "compileOk": true
+  },
+  "usr_4zhzzjd1nydi": {
+    "id": "usr_4zhzzjd1nydi",
+    "owner_id": "local",
+    "name": "The Ultimate Lot Size Calculator  by a_guy_from_wall_street copy",
+    "kind": "study",
+    "source": "//@version=4\r\nstudy(\"Supertrend\", overlay = true, format=format.price, precision=2, resolution=\"\")\r\n\r\nPeriods = input(title=\"ATR Period\", type=input.integer, defval=10)\r\nsrc = input(hl2, title=\"Source\")\r\nMultiplier = input(title=\"ATR Multiplier\", type=input.float, step=0.1, defval=3.0)\r\nchangeATR= input(title=\"Change ATR Calculation Method ?\", type=input.bool, defval=true)\r\nshowsignals = input(title=\"Show Buy/Sell Signals ?\", type=input.bool, defval=true)\r\nhighlighting = input(title=\"Highlighter On/Off ?\", type=input.bool, defval=true)\r\natr2 = sma(tr, Periods)\r\natr= changeATR ? atr(Periods) : atr2\r\nup=src-(Multiplier*atr)\r\nup1 = nz(up[1],up)\r\nup := close[1] > up1 ? max(up,up1) : up\r\ndn=src+(Multiplier*atr)\r\ndn1 = nz(dn[1], dn)\r\ndn := close[1] < dn1 ? min(dn, dn1) : dn\r\ntrend = 1\r\ntrend := nz(trend[1], trend)\r\ntrend := trend == -1 and close > dn1 ? 1 : trend == 1 and close < up1 ? -1 : trend\r\nupPlot = plot(trend == 1 ? up : na, title=\"Up Trend\", style=plot.style_linebr, linewidth=2, color=color.green)\r\nbuySignal = trend == 1 and trend[1] == -1\r\nplotshape(buySignal ? up : na, title=\"UpTrend Begins\", location=location.absolute, style=shape.circle, size=size.tiny, color=color.green, transp=0)\r\nplotshape(buySignal and showsignals ? up : na, title=\"Buy\", text=\"Buy\", location=location.absolute, style=shape.labelup, size=size.tiny, color=color.green, textcolor=color.white, transp=0)\r\ndnPlot = plot(trend == 1 ? na : dn, title=\"Down Trend\", style=plot.style_linebr, linewidth=2, color=color.red)\r\nsellSignal = trend == -1 and trend[1] == 1\r\nplotshape(sellSignal ? dn : na, title=\"DownTrend Begins\", location=location.absolute, style=shape.circle, size=size.tiny, color=color.red, transp=0)\r\nplotshape(sellSignal and showsignals ? dn : na, title=\"Sell\", text=\"Sell\", location=location.absolute, style=shape.labeldown, size=size.tiny, color=color.red, textcolor=color.white, transp=0)\r\nmPlot = plot(ohlc4, title=\"\", style=plot.style_circles, linewidth=0)\r\nlongFillColor = highlighting ? (trend == 1 ? color.green : color.white) : color.white\r\nshortFillColor = highlighting ? (trend == -1 ? color.red : color.white) : color.white\r\nfill(mPlot, upPlot, title=\"UpTrend Highligter\", color=longFillColor)\r\nfill(mPlot, dnPlot, title=\"DownTrend Highligter\", color=shortFillColor)\r\nalertcondition(buySignal, title=\"SuperTrend Buy\", message=\"SuperTrend Buy!\")\r\nalertcondition(sellSignal, title=\"SuperTrend Sell\", message=\"SuperTrend Sell!\")\r\nchangeCond = trend != trend[1]\r\nalertcondition(changeCond, title=\"SuperTrend Direction Change\", message=\"SuperTrend has changed direction!\")\r\n",
+    "version": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "source": "//@version=4\r\nstudy(\"Supertrend\", overlay = true, format=format.price, precision=2, resolution=\"\")\r\n\r\nPeriods = input(title=\"ATR Period\", type=input.integer, defval=10)\r\nsrc = input(hl2, title=\"Source\")\r\nMultiplier = input(title=\"ATR Multiplier\", type=input.float, step=0.1, defval=3.0)\r\nchangeATR= input(title=\"Change ATR Calculation Method ?\", type=input.bool, defval=true)\r\nshowsignals = input(title=\"Show Buy/Sell Signals ?\", type=input.bool, defval=true)\r\nhighlighting = input(title=\"Highlighter On/Off ?\", type=input.bool, defval=true)\r\natr2 = sma(tr, Periods)\r\natr= changeATR ? atr(Periods) : atr2\r\nup=src-(Multiplier*atr)\r\nup1 = nz(up[1],up)\r\nup := close[1] > up1 ? max(up,up1) : up\r\ndn=src+(Multiplier*atr)\r\ndn1 = nz(dn[1], dn)\r\ndn := close[1] < dn1 ? min(dn, dn1) : dn\r\ntrend = 1\r\ntrend := nz(trend[1], trend)\r\ntrend := trend == -1 and close > dn1 ? 1 : trend == 1 and close < up1 ? -1 : trend\r\nupPlot = plot(trend == 1 ? up : na, title=\"Up Trend\", style=plot.style_linebr, linewidth=2, color=color.green)\r\nbuySignal = trend == 1 and trend[1] == -1\r\nplotshape(buySignal ? up : na, title=\"UpTrend Begins\", location=location.absolute, style=shape.circle, size=size.tiny, color=color.green, transp=0)\r\nplotshape(buySignal and showsignals ? up : na, title=\"Buy\", text=\"Buy\", location=location.absolute, style=shape.labelup, size=size.tiny, color=color.green, textcolor=color.white, transp=0)\r\ndnPlot = plot(trend == 1 ? na : dn, title=\"Down Trend\", style=plot.style_linebr, linewidth=2, color=color.red)\r\nsellSignal = trend == -1 and trend[1] == 1\r\nplotshape(sellSignal ? dn : na, title=\"DownTrend Begins\", location=location.absolute, style=shape.circle, size=size.tiny, color=color.red, transp=0)\r\nplotshape(sellSignal and showsignals ? dn : na, title=\"Sell\", text=\"Sell\", location=location.absolute, style=shape.labeldown, size=size.tiny, color=color.red, textcolor=color.white, transp=0)\r\nmPlot = plot(ohlc4, title=\"\", style=plot.style_circles, linewidth=0)\r\nlongFillColor = highlighting ? (trend == 1 ? color.green : color.white) : color.white\r\nshortFillColor = highlighting ? (trend == -1 ? color.red : color.white) : color.white\r\nfill(mPlot, upPlot, title=\"UpTrend Highligter\", color=longFillColor)\r\nfill(mPlot, dnPlot, title=\"DownTrend Highligter\", color=shortFillColor)\r\nalertcondition(buySignal, title=\"SuperTrend Buy\", message=\"SuperTrend Buy!\")\r\nalertcondition(sellSignal, title=\"SuperTrend Sell\", message=\"SuperTrend Sell!\")\r\nchangeCond = trend != trend[1]\r\nalertcondition(changeCond, title=\"SuperTrend Direction Change\", message=\"SuperTrend has changed direction!\")\r\n",
+        "created": 1794516288966
+      }
+    ],
+    "created": 1794516288966,
+    "modified": 1794516288966,
+    "metainfo": {
+      "id": "User_usr_4zhzzjd1nydi@tv-basicstudies-1",
+      "description": "The Ultimate Lot Size Calculator  by a_guy_from_wall_street copy",
+      "shortDescription": "The Ultimate Lot Size Calculator  by a_guy_from_wall_street copy",
+      "is_price_study": false,
+      "isCustomIndicator": true,
+      "format": {
+        "type": "inherit"
+      },
+      "plots": [],
+      "defaults": {
+        "styles": {},
+        "inputs": {}
+      },
+      "styles": {},
+      "inputs": []
+    },
+    "compileOk": false
+  },
+  "usr_wxtjj8pspmee": {
+    "id": "usr_wxtjj8pspmee",
+    "owner_id": "local",
+    "name": "super trend",
+    "kind": "study",
+    "source": "//@version=4\r\n\r\nstudy(title=\"UT Bot Alerts\", overlay = true)\r\n\r\n// Inputs\r\na = input(1,     title = \"Key Vaule. 'This changes the sensitivity'\")\r\nc = input(10,    title = \"ATR Period\")\r\nh = input(false, title = \"Signals from Heikin Ashi Candles\")\r\n\r\nxATR  = atr(c)\r\nnLoss = a * xATR\r\n\r\nsrc = h ? security(heikinashi(syminfo.tickerid), timeframe.period, close, lookahead = false) : close\r\n\r\nxATRTrailingStop = 0.0\r\nxATRTrailingStop := iff(src > nz(xATRTrailingStop[1], 0) and src[1] > nz(xATRTrailingStop[1], 0), max(nz(xATRTrailingStop[1]), src - nLoss),\r\n   iff(src < nz(xATRTrailingStop[1], 0) and src[1] < nz(xATRTrailingStop[1], 0), min(nz(xATRTrailingStop[1]), src + nLoss), \r\n   iff(src > nz(xATRTrailingStop[1], 0), src - nLoss, src + nLoss)))\r\n \r\npos = 0   \r\npos :=\tiff(src[1] < nz(xATRTrailingStop[1], 0) and src > nz(xATRTrailingStop[1], 0), 1,\r\n   iff(src[1] > nz(xATRTrailingStop[1], 0) and src < nz(xATRTrailingStop[1], 0), -1, nz(pos[1], 0))) \r\n   \r\nxcolor = pos == -1 ? color.red: pos == 1 ? color.green : color.blue \r\n\r\nema   = ema(src,1)\r\nabove = crossover(ema, xATRTrailingStop)\r\nbelow = crossover(xATRTrailingStop, ema)\r\n\r\nbuy  = src > xATRTrailingStop and above \r\nsell = src < xATRTrailingStop and below\r\n\r\nbarbuy  = src > xATRTrailingStop \r\nbarsell = src < xATRTrailingStop \r\n\r\nplotshape(buy,  title = \"Buy\",  text = 'Buy',  style = shape.labelup,   location = location.belowbar, color= color.green, textcolor = color.white, transp = 0, size = size.tiny)\r\nplotshape(sell, title = \"Sell\", text = 'Sell', style = shape.labeldown, location = location.abovebar, color= color.red,   textcolor = color.white, transp = 0, size = size.tiny)\r\n\r\nbarcolor(barbuy  ? color.green : na)\r\nbarcolor(barsell ? color.red   : na)\r\n\r\nalertcondition(buy,  \"UT Long\",  \"UT Long\")\r\nalertcondition(sell, \"UT Short\", \"UT Short\")",
+    "version": "2.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "source": "//@version=4\r\nstudy(title=\"UT Bot Alerts\", overlay = true)\r\n\r\n// Inputs\r\na = input(1,     title = \"Key Vaule. 'This changes the sensitivity'\")\r\nc = input(10,    title = \"ATR Period\")\r\nh = input(false, title = \"Signals from Heikin Ashi Candles\")\r\n\r\nxATR  = atr(c)\r\nnLoss = a * xATR\r\n\r\nsrc = h ? security(heikinashi(syminfo.tickerid), timeframe.period, close, lookahead = false) : close\r\n\r\nxATRTrailingStop = 0.0\r\nxATRTrailingStop := iff(src > nz(xATRTrailingStop[1], 0) and src[1] > nz(xATRTrailingStop[1], 0), max(nz(xATRTrailingStop[1]), src - nLoss),\r\n   iff(src < nz(xATRTrailingStop[1], 0) and src[1] < nz(xATRTrailingStop[1], 0), min(nz(xATRTrailingStop[1]), src + nLoss), \r\n   iff(src > nz(xATRTrailingStop[1], 0), src - nLoss, src + nLoss)))\r\n \r\npos = 0   \r\npos :=\tiff(src[1] < nz(xATRTrailingStop[1], 0) and src > nz(xATRTrailingStop[1], 0), 1,\r\n   iff(src[1] > nz(xATRTrailingStop[1], 0) and src < nz(xATRTrailingStop[1], 0), -1, nz(pos[1], 0))) \r\n   \r\nxcolor = pos == -1 ? color.red: pos == 1 ? color.green : color.blue \r\n\r\nema   = ema(src,1)\r\nabove = crossover(ema, xATRTrailingStop)\r\nbelow = crossover(xATRTrailingStop, ema)\r\n\r\nbuy  = src > xATRTrailingStop and above \r\nsell = src < xATRTrailingStop and below\r\n\r\nbarbuy  = src > xATRTrailingStop \r\nbarsell = src < xATRTrailingStop \r\n\r\nplotshape(buy,  title = \"Buy\",  text = 'Buy',  style = shape.labelup,   location = location.belowbar, color= color.green, textcolor = color.white, transp = 0, size = size.tiny)\r\nplotshape(sell, title = \"Sell\", text = 'Sell', style = shape.labeldown, location = location.abovebar, color= color.red,   textcolor = color.white, transp = 0, size = size.tiny)\r\n\r\nbarcolor(barbuy  ? color.green : na)\r\nbarcolor(barsell ? color.red   : na)\r\n\r\nalertcondition(buy,  \"UT Long\",  \"UT Long\")\r\nalertcondition(sell, \"UT Short\", \"UT Short\")",
+        "created": 1794516366758
+      },
+      {
+        "version": "2.0",
+        "source": "//@version=4\r\n\r\nstudy(title=\"UT Bot Alerts\", overlay = true)\r\n\r\n// Inputs\r\na = input(1,     title = \"Key Vaule. 'This changes the sensitivity'\")\r\nc = input(10,    title = \"ATR Period\")\r\nh = input(false, title = \"Signals from Heikin Ashi Candles\")\r\n\r\nxATR  = atr(c)\r\nnLoss = a * xATR\r\n\r\nsrc = h ? security(heikinashi(syminfo.tickerid), timeframe.period, close, lookahead = false) : close\r\n\r\nxATRTrailingStop = 0.0\r\nxATRTrailingStop := iff(src > nz(xATRTrailingStop[1], 0) and src[1] > nz(xATRTrailingStop[1], 0), max(nz(xATRTrailingStop[1]), src - nLoss),\r\n   iff(src < nz(xATRTrailingStop[1], 0) and src[1] < nz(xATRTrailingStop[1], 0), min(nz(xATRTrailingStop[1]), src + nLoss), \r\n   iff(src > nz(xATRTrailingStop[1], 0), src - nLoss, src + nLoss)))\r\n \r\npos = 0   \r\npos :=\tiff(src[1] < nz(xATRTrailingStop[1], 0) and src > nz(xATRTrailingStop[1], 0), 1,\r\n   iff(src[1] > nz(xATRTrailingStop[1], 0) and src < nz(xATRTrailingStop[1], 0), -1, nz(pos[1], 0))) \r\n   \r\nxcolor = pos == -1 ? color.red: pos == 1 ? color.green : color.blue \r\n\r\nema   = ema(src,1)\r\nabove = crossover(ema, xATRTrailingStop)\r\nbelow = crossover(xATRTrailingStop, ema)\r\n\r\nbuy  = src > xATRTrailingStop and above \r\nsell = src < xATRTrailingStop and below\r\n\r\nbarbuy  = src > xATRTrailingStop \r\nbarsell = src < xATRTrailingStop \r\n\r\nplotshape(buy,  title = \"Buy\",  text = 'Buy',  style = shape.labelup,   location = location.belowbar, color= color.green, textcolor = color.white, transp = 0, size = size.tiny)\r\nplotshape(sell, title = \"Sell\", text = 'Sell', style = shape.labeldown, location = location.abovebar, color= color.red,   textcolor = color.white, transp = 0, size = size.tiny)\r\n\r\nbarcolor(barbuy  ? color.green : na)\r\nbarcolor(barsell ? color.red   : na)\r\n\r\nalertcondition(buy,  \"UT Long\",  \"UT Long\")\r\nalertcondition(sell, \"UT Short\", \"UT Short\")",
+        "created": 1794516425334
+      }
+    ],
+    "created": 1794516366758,
+    "modified": 1794516425334,
+    "metainfo": {
+      "id": "User_usr_wxtjj8pspmee@tv-basicstudies-1",
+      "description": "super trend",
+      "shortDescription": "super trend",
+      "is_price_study": false,
+      "isCustomIndicator": true,
+      "format": {
+        "type": "inherit"
+      },
+      "plots": [],
+      "defaults": {
+        "styles": {},
+        "inputs": {}
+      },
+      "styles": {},
+      "inputs": []
+    },
+    "compileOk": false
+  },
+  "usr_l6yrly2gibpf": {
+    "id": "usr_l6yrly2gibpf",
+    "owner_id": "local",
+    "name": "EMA with Watermark1",
+    "kind": "study",
+    "source": "//@version=5\r\nindicator(\"EMA with Watermark\", overlay=true)\r\n\r\n// EMA Indicator\r\nshortest = ta.ema(close, 10)\r\nshort = ta.ema(close, 20)\r\nlonger = ta.ema(close, 50)\r\nlongest = ta.ema(close, 200)\r\n\r\nplot(shortest, color=color.red, title=\"EMA 10\")\r\nplot(short, color=color.orange, title=\"EMA 20\")\r\nplot(longer, color=color.aqua, title=\"EMA 50\")\r\nplot(longest, color=color.blue, title=\"EMA 200\")\r\n\r\n// Watermark\r\n// Inputs for Watermark\r\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\r\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\r\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\r\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\r\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\r\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\r\n\r\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\r\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\r\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\r\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\r\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\r\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\r\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\r\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\r\n\r\n// Functions for Location and Size\r\nboxLocation(location) =>\r\n    switch location\r\n        \"Top-Left\" => position.top_left\r\n        \"Top-Center\" => position.top_center\r\n        \"Top-Right\" => position.top_right\r\n        \"Middle-Left\" => position.middle_left\r\n        \"Middle-Center\" => position.middle_center\r\n        \"Middle-Right\" => position.middle_right\r\n        \"Bottom-Left\" => position.bottom_left\r\n        \"Bottom-Center\" => position.bottom_center\r\n        \"Bottom-Right\" => position.bottom_right\r\n\r\nfontSize(size) =>\r\n    switch size\r\n        \"Tiny\" => size.tiny\r\n        \"Small\" => size.small\r\n        \"Normal\" => size.normal\r\n        \"Large\" => size.large\r\n        \"Huge\" => size.huge\r\n\r\n// Plotting Watermark\r\nif _showQuote\r\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\r\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\r\n\r\nif _showSymbolInfo\r\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\r\n    if _showSymbol\r\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showTimeframe\r\n        timeframeText = timeframe.period\r\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showDate\r\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\r\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n",
+    "version": "1.0",
+    "versions": [
+      {
+        "version": "1.0",
+        "source": "//@version=5\r\nindicator(\"EMA with Watermark\", overlay=true)\r\n\r\n// EMA Indicator\r\nshortest = ta.ema(close, 10)\r\nshort = ta.ema(close, 20)\r\nlonger = ta.ema(close, 50)\r\nlongest = ta.ema(close, 200)\r\n\r\nplot(shortest, color=color.red, title=\"EMA 10\")\r\nplot(short, color=color.orange, title=\"EMA 20\")\r\nplot(longer, color=color.aqua, title=\"EMA 50\")\r\nplot(longest, color=color.blue, title=\"EMA 200\")\r\n\r\n// Watermark\r\n// Inputs for Watermark\r\n_showQuote = input.bool(true, title=\"Show Quote?\", group=\"Watermark - Quote\")\r\n_quoteText = input.text_area(\"HOMO FABER FORTNAE SUAE\", title=\"Quote Text\", group=\"Watermark - Quote\")\r\n_quoteColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Quote\")\r\n_quoteBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Quote\")\r\n_quoteLocation = input.string(\"Top-Center\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Quote\")\r\n_quoteSize = input.string(\"Normal\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Quote\")\r\n\r\n_showSymbolInfo = input.bool(true, title=\"Show Symbol Info?\", group=\"Watermark - Symbol Info\")\r\n_symbolColor = input.color(color.new(color.black, 0), title=\"Text Color\", group=\"Watermark - Symbol Info\")\r\n_symbolBgColor = input.color(color.new(color.gray, 90), title=\"Background Color\", group=\"Watermark - Symbol Info\")\r\n_symbolLocation = input.string(\"Top-Right\", title=\"Location\", options=[\"Top-Left\", \"Top-Center\", \"Top-Right\", \"Middle-Left\", \"Middle-Center\", \"Middle-Right\", \"Bottom-Left\", \"Bottom-Center\", \"Bottom-Right\"], group=\"Watermark - Symbol Info\")\r\n_symbolSize = input.string(\"Small\", title=\"Font Size\", options=[\"Tiny\", \"Small\", \"Normal\", \"Large\", \"Huge\"], group=\"Watermark - Symbol Info\")\r\n_showSymbol = input.bool(true, title=\"Show Symbol\", group=\"Watermark - Symbol Info\")\r\n_showTimeframe = input.bool(true, title=\"Show Timeframe\", group=\"Watermark - Symbol Info\")\r\n_showDate = input.bool(false, title=\"Show Date\", group=\"Watermark - Symbol Info\")\r\n\r\n// Functions for Location and Size\r\nboxLocation(location) =>\r\n    switch location\r\n        \"Top-Left\" => position.top_left\r\n        \"Top-Center\" => position.top_center\r\n        \"Top-Right\" => position.top_right\r\n        \"Middle-Left\" => position.middle_left\r\n        \"Middle-Center\" => position.middle_center\r\n        \"Middle-Right\" => position.middle_right\r\n        \"Bottom-Left\" => position.bottom_left\r\n        \"Bottom-Center\" => position.bottom_center\r\n        \"Bottom-Right\" => position.bottom_right\r\n\r\nfontSize(size) =>\r\n    switch size\r\n        \"Tiny\" => size.tiny\r\n        \"Small\" => size.small\r\n        \"Normal\" => size.normal\r\n        \"Large\" => size.large\r\n        \"Huge\" => size.huge\r\n\r\n// Plotting Watermark\r\nif _showQuote\r\n    quoteBox = table.new(boxLocation(_quoteLocation), 1, 1, bgcolor=_quoteBgColor)\r\n    table.cell(quoteBox, 0, 0, _quoteText, text_color=_quoteColor, text_size=fontSize(_quoteSize))\r\n\r\nif _showSymbolInfo\r\n    symbolBox = table.new(boxLocation(_symbolLocation), 1, 3, bgcolor=_symbolBgColor)\r\n    if _showSymbol\r\n        table.cell(symbolBox, 0, 0, syminfo.ticker, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showTimeframe\r\n        timeframeText = timeframe.period\r\n        table.cell(symbolBox, 0, 1, timeframeText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n    if _showDate\r\n        dateText = str.format(\"{0}/{1}/{2}\", dayofmonth(time_close), month(time_close), year(time_close))\r\n        table.cell(symbolBox, 0, 2, dateText, text_color=_symbolColor, text_size=fontSize(_symbolSize))\r\n",
+        "created": 1794650395587
+      }
+    ],
+    "created": 1794650395587,
+    "modified": 1794650395587,
+    "metainfo": {
+      "id": "User_usr_l6yrly2gibpf@tv-basicstudies-1",
+      "description": "EMA with Watermark1",
+      "shortDescription": "EMA with Watermark1",
+      "is_price_study": true,
+      "isCustomIndicator": true,
+      "format": {
+        "type": "inherit"
+      },
+      "plots": [
+        {
+          "id": "plot_0",
+          "type": "line"
+        },
+        {
+          "id": "plot_1",
+          "type": "line"
+        },
+        {
+          "id": "plot_2",
+          "type": "line"
+        },
+        {
+          "id": "plot_3",
+          "type": "line"
+        }
+      ],
+      "defaults": {
+        "styles": {
+          "plot_0": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#F23645",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_1": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#FF9800",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_2": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#00BCD4",
+            "transparency": 0,
+            "trackPrice": false
+          },
+          "plot_3": {
+            "linestyle": 0,
+            "visible": true,
+            "linewidth": 1,
+            "plottype": 0,
+            "color": "#2962FF",
+            "transparency": 0,
+            "trackPrice": false
+          }
+        },
+        "inputs": {
+          "in_0": true,
+          "in_1": "HOMO FABER FORTNAE SUAE",
+          "in_2": "rgba(54, 58, 69, 1)",
+          "in_3": "rgba(120, 123, 134, 0.102)",
+          "in_4": "Top-Center",
+          "in_5": "Normal",
+          "in_6": true,
+          "in_7": "rgba(54, 58, 69, 1)",
+          "in_8": "rgba(120, 123, 134, 0.102)",
+          "in_9": "Top-Right",
+          "in_10": "Small",
+          "in_11": true,
+          "in_12": true,
+          "in_13": false
+        },
+        "graphics": {
+          "dwgtables": {
+            "tables": {
+              "visible": true
+            }
+          },
+          "dwgtablecells": {
+            "tableCells": {
+              "visible": true
+            }
+          }
+        }
+      },
+      "styles": {
+        "plot_0": {
+          "title": "EMA 10"
+        },
+        "plot_1": {
+          "title": "EMA 20"
+        },
+        "plot_2": {
+          "title": "EMA 50"
+        },
+        "plot_3": {
+          "title": "EMA 200"
+        }
+      },
+      "inputs": [
+        {
+          "id": "in_0",
+          "name": "Show Quote?",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_1",
+          "name": "Quote Text",
+          "type": "text",
+          "defval": "HOMO FABER FORTNAE SUAE",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_2",
+          "name": "Text Color",
+          "type": "color",
+          "defval": "rgba(54, 58, 69, 1)",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_3",
+          "name": "Background Color",
+          "type": "color",
+          "defval": "rgba(120, 123, 134, 0.102)",
+          "options": [],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_4",
+          "name": "Location",
+          "type": "text",
+          "defval": "Top-Center",
+          "options": [
+            "Top-Left",
+            "Top-Center",
+            "Top-Right",
+            "Middle-Left",
+            "Middle-Center",
+            "Middle-Right",
+            "Bottom-Left",
+            "Bottom-Center",
+            "Bottom-Right"
+          ],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_5",
+          "name": "Font Size",
+          "type": "text",
+          "defval": "Normal",
+          "options": [
+            "Tiny",
+            "Small",
+            "Normal",
+            "Large",
+            "Huge"
+          ],
+          "group": "Watermark - Quote"
+        },
+        {
+          "id": "in_6",
+          "name": "Show Symbol Info?",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_7",
+          "name": "Text Color",
+          "type": "color",
+          "defval": "rgba(54, 58, 69, 1)",
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_8",
+          "name": "Background Color",
+          "type": "color",
+          "defval": "rgba(120, 123, 134, 0.102)",
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_9",
+          "name": "Location",
+          "type": "text",
+          "defval": "Top-Right",
+          "options": [
+            "Top-Left",
+            "Top-Center",
+            "Top-Right",
+            "Middle-Left",
+            "Middle-Center",
+            "Middle-Right",
+            "Bottom-Left",
+            "Bottom-Center",
+            "Bottom-Right"
+          ],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_10",
+          "name": "Font Size",
+          "type": "text",
+          "defval": "Small",
+          "options": [
+            "Tiny",
+            "Small",
+            "Normal",
+            "Large",
+            "Huge"
+          ],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_11",
+          "name": "Show Symbol",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_12",
+          "name": "Show Timeframe",
+          "type": "bool",
+          "defval": true,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        },
+        {
+          "id": "in_13",
+          "name": "Show Date",
+          "type": "bool",
+          "defval": false,
+          "options": [],
+          "group": "Watermark - Symbol Info"
+        }
+      ],
+      "graphics": {
+        "dwgtables": {
+          "tables": {
+            "name": "tables",
+            "title": "Tables"
+          }
+        },
+        "dwgtablecells": {
+          "tableCells": {
+            "name": "tableCells",
+            "title": "TablesCells"
+          }
+        }
+      },
+      "isRGB": true,
+      "palettes": {
+        "palette_common": {
+          "colors": {
+            "0": {
+              "name": "Color 0"
+            }
+          },
+          "valToIndex": {
+            "0": 0
+          }
+        }
+      }
+    },
+    "compileOk": true
+  }
+}

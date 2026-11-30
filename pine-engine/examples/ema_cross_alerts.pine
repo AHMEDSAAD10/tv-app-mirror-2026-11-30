@@ -1,0 +1,19 @@
+//@version=5
+// EMA crossover with alert conditions and bar coloring.
+indicator("EMA Cross", overlay=true)
+
+fastLen = input.int(9, "Fast")
+slowLen = input.int(21, "Slow")
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+crossUp = ta.crossover(fast, slow)
+crossDown = ta.crossunder(fast, slow)
+
+plot(fast, "Fast", color=#26A69A)
+plot(slow, "Slow", color=#EF5350)
+plotshape(crossUp, "Cross up", style=shape.arrowup, location=location.belowbar, color=#26A69A, size=size.small, text="Long")
+plotshape(crossDown, "Cross down", style=shape.arrowdown, location=location.abovebar, color=#EF5350, size=size.small, text="Short")
+barcolor(crossUp ? #26A69A : crossDown ? #EF5350 : color.gray)
+alertcondition(crossUp, "EMA cross up", "Fast EMA crossed above slow EMA")
+alertcondition(crossDown, "EMA cross down", "Fast EMA crossed below slow EMA")

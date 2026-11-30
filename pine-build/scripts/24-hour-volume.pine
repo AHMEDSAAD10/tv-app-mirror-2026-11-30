@@ -1,0 +1,75 @@
+// 24-hour volume — TradingView built-in (STD;24h%Volume v9.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+__getSeries_whenSince(source, whenCond = true, sinceCond = false, length = na) =>
+    var array<float> values = array.new<float>(0)
+    int cappedLen = math.max(1, length)
+    if sinceCond
+        values.clear()
+    if whenCond
+        values.push(source)
+    if not na(cappedLen) and values.size() > cappedLen
+        values.shift()
+    array<float> result = values
+
+// @function            Creates an array containing the `source` values from all bars where the `condition` is `true` 
+//                      within a moving time window. The number of elements in the array is the maximum of `minBars` 
+//                      and the total number of sampled bars covered by the `ms` range.
+// @param source        (series float) The source series from which to collect values.
+// @param timeWindow    (simple int) The span of the moving window, in milliseconds. The array collects `source` data 
+//                      for all conditional bars whose opening times differ from the current bar's opening time by 
+//                      less than this amount. 
+// @param condition     (series bool) Optional. If `true`, the function includes the bar's `source` value in the array. 
+//                      Otherwise, it ignores the value. The default is `true`.
+// @param minBars       (simple int) Optional. The absolute minimum number of bars whose data remains in the array, 
+//                      regardless of their opening times. The default is 1.
+// @returns             (array<float>) The reference of an array containing the collected `source` values. 
+__getSeries_rollOnTimeWhen(source, timeWindow, cond = true, minBars = 1) =>
+    var array<float> sources = array.new<float>(0)
+    var array<int>   times   = array.new<int>(0)
+    if cond
+        sources.push(source)
+        times.push(time)
+    while sources.size() > math.max(minBars, 0) and time - times.first() >= timeWindow
+        sources.shift()
+        times.shift()
+    array<float> result = sources
+//#endregion
+
+//#region ———————————————————— Example code
+
+// @variable The approximate number of milliseconds per month.
+int MS_IN_1M = 1000 * 60 * 60 * 24 * 30
+
+// ————— 1. Get the sum of pre-market volume for the day.
+
+float volPreMarket = nz(array.sum(__getSeries_whenSince(volume, session.ispremarket, timeframe.change("D"))))
+
+indicator("24-hour volume", "24H vol", format=format.volume)
+
+
+
+priceTooltip = "If the symbol's volume is expressed in base units, it is multiplied by this value to convert it into a price."
+price = input.source(close, "Price Source", tooltip = priceTooltip)
+currencyInput = input.string(title = "Target Currency", defval="Default", options=["Default", "USD", "EUR", "CAD", "JPY", "GBP", "HKD", "CNY", "NZD", "RUB"], display = display.none)
+currency = currencyInput == "Default" ? "" : currencyInput
+    
+sumVolTF = timeframe.isminutes or timeframe.isseconds ? "1" : timeframe.isdaily ? "5" : "60"
+sum24hVol(src) =>
+    msIn24h = 24 * 60 * 60 * 1000
+    sourceValues = __getSeries_rollOnTimeWhen(src, msIn24h)
+    sourceValues.sum()
+        
+noVolumeError = "The data vendor doesn't provide volume data for this symbol."
+if syminfo.volumetype == "tick" and syminfo.type == "crypto"
+    runtime.error(noVolumeError)
+
+var cumVol = 0.
+cumVol += nz(volume)
+if barstate.islast and cumVol == 0
+    runtime.error(noVolumeError)
+    
+expr = syminfo.volumetype == "quote" ? volume : price * volume
+vol24h = request.security(syminfo.tickerid, sumVolTF, sum24hVol(expr * request.currency_rate(syminfo.currency, currency)))
+plot(vol24h, title = "24H Volume", style = plot.style_columns)

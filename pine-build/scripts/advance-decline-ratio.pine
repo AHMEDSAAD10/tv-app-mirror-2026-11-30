@@ -1,0 +1,7 @@
+// Advance-decline ratio — TradingView built-in (STD;Advance%1Decline%1Ratio v30.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+indicator(title = "Advance-decline ratio", shorttitle="ADR", format=format.price, precision=2)
+ratio(t1, t2, source) => request.security(t1, timeframe.period, source) / request.security(t2, timeframe.period, source)
+plot(ratio("USI:ADVN.NY", "USI:DECL.NY", close))

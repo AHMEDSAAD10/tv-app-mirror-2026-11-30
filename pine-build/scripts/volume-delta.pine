@@ -1,0 +1,257 @@
+// Volume delta — TradingView built-in (STD;Volume%1Delta v9.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+float bid = na
+float ask = na
+
+priceCalc(currentValue)=>
+    bool result = switch
+        close > open     => true
+        close < open     => false
+        close > close[1] => true
+        close < close[1] => false
+        => currentValue
+
+// @function                A helper function for use in `__ta_requestUpAndDownVolume()` and `__ta_requestVolumeDelta()`. It
+//                          calculates sums of polarized (positive and negative) `volume` values within a bar on
+//                          script's main timeframe, and uses the sums to compute the bar's volume delta. The function
+//                          also tracks the highest and lowest volume delta values observed within the bar.
+//
+//                          If the timeframe is "1T", and the values of `bid` and `ask` are *not* equal, the function
+//                          uses the following logic to categorize each `volume` value as positive or negative:
+//                              - If the `close` value is greater than or equal to the `ask` value, the volume is
+//                                positive.
+//                              - If the `close` value is less than or equal to the `bid` value, the volume is negative.
+//                              - If the `close` value is *between* the `bid` and `ask` values, the volume is positive
+//                                if the `close` value is greater than the median of those values, or negative if the
+//                                value is less than the median.
+//
+//                          If the timeframe is higher than "1T", the `bid` and `ask` values are equal, or the `close`
+//                          value equals the median of the `bid` and `ask` values, the function calls `priceCalc()` to
+//                          use the following logic instead:
+//                              - If the `close` value is greater than the `open` value, the volume is positive.
+//                              - If the `close` value is less than the `open` value, the volume is negative.
+//                              - If the `close` and `open` values are equal, the volume is positive if the current
+//                                `close` value is greater than the previous value, or negative if the current value is
+//                                less than the previous value.
+//                              - If none of the above conditions apply, the current volume has the same positive or
+//                                negative status as that of the previous bar's volume.
+//
+//                          NOTE: This function is intended for use in *lower-timeframe (LTF)* requests, as demonstrated
+//                          by this library's `__ta_requestUpAndDownVolume()` and `__ta_requestVolumeDelta()` functions.
+//                          When used in an LTF request, the function's results represent data calculated from
+//                          the available intrabars within the *current bar* on the script's *main timeframe*. The
+//                          calculations reset at the open of each bar on that timeframe.
+// @returns                 ([float, float, float, float, float]) A tuple containing the following values:
+//                              - The total positive (up) volume within the bar on the script's main timeframe.
+//                              - The total negative (down) volume within the bar, expressed as a negative quantity.
+//                              - The bar's volume delta (i.e., the net difference between up and down volume).
+//                              - The highest volume delta observed within the bar.
+//                              - The lowest volume delta observed within the bar.
+upAndDownVolumeCalc() =>
+    var float posVol      = 0.0
+    var float negVol      = 0.0
+    var float hiVol       = 0.0
+    var float loVol       = 0.0
+    var bool  isBuyVolume = close >= open
+    bool newBar = switch
+        timeframe.isticks => ta.change(request.security("", timeframe.main_period, time)) > 0
+        => timeframe.change(timeframe.main_period)
+    if newBar
+        posVol := 0.0
+        negVol := 0.0
+        hiVol  := 0.0
+        loVol  := 0.0
+    if timeframe.isticks
+        float avg = math.avg(ask, bid)
+        isBuyVolume := switch
+            close == ask and close == bid => priceCalc(isBuyVolume)
+            close >= ask => true
+            close <= bid => false
+            close >  avg => true
+            close <  avg => false
+            => priceCalc(isBuyVolume)
+    else
+        isBuyVolume := priceCalc(isBuyVolume)
+    if isBuyVolume
+        posVol += volume
+    else
+        negVol -= volume
+    float delta = posVol + negVol
+    hiVol := math.max(delta, hiVol)
+    loVol := math.min(delta, loVol)
+    [posVol, negVol, delta, hiVol, loVol]
+
+// @function                A helper function for use in `__ta_requestUpAndDownVolume()` and `__ta_requestVolumeDelta()`. It
+//                          categorizes the volume of a tick-timeframe bar as positive (up) or negative (down).
+//                          The function uses `bid` and `ask` values when available and falls back to `priceCalc()`
+//                          when it cannot directly determine the volume category.
+// @returns                 ([float, float, float]) A tuple containing the following values:
+//                              - The positive (up) volume, or 0 if the volume is negative.
+//                              - The negative (down) volume, expressed as a negative quantity, or 0 if the volume is
+//                                positive.
+//                              - The polarized volume value.
+upAndDownVolumeTickCalc() =>
+    float posVol = 0.0
+    float negVol = 0.0
+    var bool isBuyVolume = close >= open
+    float avg = math.avg(ask, bid)
+    isBuyVolume := switch
+        close == ask and close == bid => priceCalc(isBuyVolume)
+        close >= ask => true
+        close <= bid => false
+        close >  avg => true
+        close <  avg => false
+        => priceCalc(isBuyVolume)
+    if isBuyVolume
+        posVol += volume
+    else
+        negVol -= volume
+    [posVol, negVol, posVol + negVol]
+
+// @function                Checks whether a specified timeframe string represents a smaller timeframe than the
+//                          script's main timeframe. If the specified string represents a higher timeframe, the
+//                          function raises a runtime error.
+// @param lowerTimeframe    (series string) The timeframe string to inspect.
+// @returns                 (void) The function does not return a usable value.
+checkLTF(lowerTimeframe) =>
+    if timeframe.in_seconds(lowerTimeframe) > timeframe.in_seconds(timeframe.main_period)
+        runtime.error( str.format( "Invalid lower timeframe: {2}{0}{2}. The timeframe must be lower than or equal to {2}{1}{2}", lowerTimeframe, timeframe.main_period, "'" ) )
+
+// @function                Calculates the cumulative sum of values in an array, starting from the first element, and
+//                          tracks the highest and lowest sums achieved throughout the accumulation. The function
+//                          returns `na` values until it encounters the first nonempty array. Afterward, an empty array
+//                          returns 0 for all values.
+// @param arr               (array<float>) The array of numeric values to analyze.
+// @returns                 ([float, float, float]) A tuple containing the following:
+//                              - The highest cumulative sum achieved during the calculation.
+//                              - The lowest cumulative sum achieved during the calculation.
+//                              - The final cumulative sum after adding all element values.
+arrayHighLowCalc(arr) =>
+    var bool useNa = true
+    if useNa and arr.size() > 0
+        useNa := false
+    float last = useNa ? na : 0.0
+    float max  = useNa ? na : 0.0
+    float min  = useNa ? na : 0.0
+    for item in arr
+        last := nz(last) + item
+        max  := math.max(nz(max), last)
+        min  := math.min(nz(min), last)
+    [max, min, last]
+
+// @function                Requests data from a specified lower timeframe and categorizes the volume of each intrabar
+//                          within the chart bar as positive (up) or negative (down). The function uses this polarized
+//                          volume data to calculate the total positive volume, total negative volume, and volume delta
+//                          for a bar on the script's main timeframe.
+//
+//                          Calls to this function count toward a script's `request.*()` call limit.
+// @param lowerTimeframe    (series string) The timeframe of the requested intrabar data. Accepts a valid time-based or
+//                          tick-based timeframe string (e.g., "1T", "10T", "5", "15", "1D"), an empty string,
+//                          `timeframe.period`, or `timeframe.main_period`. Smaller timeframes provide higher precision
+//                          but cover fewer bars on the script's main timeframe. Larger timeframes cover more bars on
+//                          the script's main timeframe but offer less granularity. If the specified timeframe is higher
+//                          than the script's main timeframe, it causes a runtime error.
+// @returns                 ([float, float, float]) A tuple containing the following values:
+//                              - The total positive (up) intrabar volume within the bar on the script's main timeframe.
+//                              - The total negative (down) intrabar volume within the bar on the script's main
+//                                timeframe, expressed as a negative quantity.
+//                              - The bar's volume delta (i.e., the net difference between up and down intrabar volume).
+__ta_requestUpAndDownVolume(lowerTimeframe) =>
+    checkLTF(lowerTimeframe)
+    bool isTickTimeframe = str.endswith(lowerTimeframe, "T") or
+         (str.length(str.trim(lowerTimeframe)) == 0 and timeframe.isticks)
+    [tickPosVol, tickNegVol, tickVolume] = upAndDownVolumeTickCalc()
+    [posVol, negVol, volumeDelta, hiVol, loVol] = upAndDownVolumeCalc()
+    switch
+        isTickTimeframe =>
+            [posVolArray, negVolArray, _] = request.security_lower_tf( syminfo.tickerid, lowerTimeframe, [tickPosVol, tickNegVol, tickVolume], calc_bars_count = 200000 )
+            float requestedPosVol = posVolArray.sum()
+            float requestedNegVol = negVolArray.sum()
+            [requestedPosVol, requestedNegVol, requestedPosVol + requestedNegVol]
+        =>
+            [requestedPosVol, requestedNegVol, requestedDelta, _, _] = request.security( syminfo.tickerid, lowerTimeframe, [posVol, negVol, volumeDelta, hiVol, loVol], calc_bars_count = 200000 )
+            [requestedPosVol, requestedNegVol, requestedDelta]
+
+// @function                Requests data from a specified lower timeframe and categorizes the volume of each
+//                          intrabar within a bar on the script's main timeframe as positive (up) or negative (down).
+//                          The function uses this information to calculate the bar's volume delta, i.e., the difference
+//                          between the total up and down intrabar volume.
+//
+//                          If the call specifies a `cumulativePeriod` argument representing a period larger than the
+//                          main timeframe, it calculates the cumulative volume delta (CVD), which is a running sum
+//                          of volume delta across all bars within the period. In addition, the function tracks the
+//                          highest and lowest CVD values calculated within each bar over the period. The sum and
+//                          highest/lowest calculations reset when a new period starts.
+//
+//                          Calls to this function count toward a script's `request.*()` call limit.
+// @param lowerTimeframe    (series string) The timeframe of the requested intrabar data. Accepts a valid time-based or
+//                          tick-based timeframe string (e.g., "1T", "10T", "5", "15", "1D"), an empty string,
+//                          `timeframe.period`, or `timeframe.main_period`. Smaller timeframes provide higher precision
+//                          but cover fewer bars on the script's main timeframe. Larger timeframes cover more bars on
+//                          the script's main timeframe but offer less granularity. If the specified timeframe is higher
+//                          than the script's main timeframe, it causes a runtime error.
+// @param cumulativePeriod  (series string) Determines the span of the CVD period. Accepts a valid timeframe string
+//                          (e.g., "5", "15", "1D"), an empty string, `timeframe.period`, or `timeframe.main_period`.
+//                          The calculations reset after a new period starts. For example, a value of "1D" means that
+//                          the function accumulates and tracks the values from each bar within a "1D" period and resets
+//                          at the open of a new "1D" bar.
+// @returns                 ([float, float, float, float]) A tuple containing the following values:
+//                              - The opening volume delta/CVD at the start the bar on the script's main timeframe.
+//                                This value is always 0 when a new cumulative period starts.
+//                              - The maximum volume delta/CVD within the current cumulative period.
+//                              - The minimum volume delta/CVD within the current cumulative period.
+//                              - The current volume delta/CVD value.
+__ta_requestVolumeDelta(lowerTimeframe, cumulativePeriod = "") =>
+    checkLTF(lowerTimeframe)
+    bool isTickTimeframe = str.endswith(lowerTimeframe, "T") or
+         (str.length(str.trim(lowerTimeframe)) == 0 and timeframe.isticks)
+    [_, _, tickVolume] = upAndDownVolumeTickCalc()
+    [posVol, negVol, volumeDelta, hiVol, loVol] = upAndDownVolumeCalc()
+    [delta, maxVolume, minVolume] = switch
+        isTickTimeframe =>
+            diffVolArray = request.security_lower_tf( syminfo.tickerid, lowerTimeframe, tickVolume, calc_bars_count = 200000 )
+            [arrayMaxVolume, arrayMinVolume, arrayLastVolume] = arrayHighLowCalc(diffVolArray)
+            [arrayLastVolume, arrayMaxVolume, arrayMinVolume]
+        =>
+            [_, _, requestedDelta, requestedMaxVolume, requestedMinVolume] = request.security( syminfo.tickerid, lowerTimeframe, [posVol, negVol, volumeDelta, hiVol, loVol], calc_bars_count = 200000 )
+            [requestedDelta, requestedMaxVolume, requestedMinVolume]
+    var float lastVolume = 0.0
+    bool anchorChange = str.length(str.trim(cumulativePeriod)) == 0 or
+         timeframe.change(cumulativePeriod) or (not na(lastVolume) and na(lastVolume[1]))
+    float openVolume = anchorChange ? 0.0 : lastVolume[1]
+    float hiVolume  = openVolume + maxVolume
+    float loVolume  = openVolume + minVolume
+    lastVolume := openVolume + delta
+    [openVolume, hiVolume, loVolume, lastVolume]
+
+// @function                An alternative function to `ta.rma()` that supports a "series float" length value.
+// @param source            (series int/float) Series of values to process.
+// @param length            (series int/float) Length for the smoothing factor calculation.
+// @returns                 (float) The rolling moving average of the `source`.
+
+indicator("Volume delta", format=format.volume)
+
+
+
+dataAggregationTooltip = "Defines how lower timeframe data is aggregated for the delta calculation. \"1 tick\" computes the delta on tick data and is available only on expert plans."
+dataAggregationInput = input.string("Time", "Data aggregation", options = ["Time", "1 tick"], tooltip = dataAggregationTooltip)
+useTicks = dataAggregationInput == "1 tick"
+
+lowerTimeframeTooltip = "The indicator scans lower timeframe data to approximate up and down volume used in the delta calculation. By default, the timeframe is chosen automatically. These inputs override this with a custom timeframe." + " \n\nHigher timeframes provide more historical data, but the data will be less precise."
+useCustomTimeframeInput = input.bool(false, "Use custom timeframe", tooltip = lowerTimeframeTooltip, active = not useTicks)
+lowerTimeframeInput = input.timeframe("1", "Timeframe", active = useCustomTimeframeInput and not useTicks)
+
+var lowerTimeframe = useTicks ? "1T" : useCustomTimeframeInput ? lowerTimeframeInput : timeframe.isseconds ? "1S" : timeframe.isintraday ? "1" : timeframe.isdaily ? "5" : "60"
+[openVolume, maxVolume, minVolume, lastVolume] = __ta_requestVolumeDelta(lowerTimeframe)
+
+col = lastVolume > 0 ? color.teal : color.red
+hline(0)
+plot(lastVolume)
+
+var cumVol = 0.
+cumVol += nz(volume)
+
+if barstate.islast and cumVol == 0
+    runtime.error("The data vendor doesn't provide volume data for this symbol.")

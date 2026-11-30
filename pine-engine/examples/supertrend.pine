@@ -1,0 +1,11 @@
+//@version=5
+// Supertrend — TradingView's public formula (ratcheting bands + ATR).
+indicator("Supertrend", overlay=true)
+
+factor = input.float(3.0, "Factor", minval=0.001)
+atrPeriod = input.int(10, "ATR Period", minval=1)
+
+[st, dir] = ta.supertrend(factor, atrPeriod)
+plot(st, "Supertrend", color=dir == 1 ? #26A69A : #EF5350, linewidth=2)
+plotshape(dir == 1 and dir[1] == -1, "Long", style=shape.arrowup, location=location.belowbar, color=#26A69A, size=size.small)
+plotshape(dir == -1 and dir[1] == 1, "Short", style=shape.arrowdown, location=location.abovebar, color=#EF5350, size=size.small)

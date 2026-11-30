@@ -1,0 +1,10 @@
+//@version=5
+// Fixture: process_orders_on_close=true. Orders fill on the close of the
+// bar that records them: the entry fills at bar 1's close (101.5) and the
+// close order at bar 4's close (100.5). Profit -1.00.
+strategy("Process on close", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, process_orders_on_close=true)
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+if bar_index == 4
+    strategy.close("L")
+plot(close)

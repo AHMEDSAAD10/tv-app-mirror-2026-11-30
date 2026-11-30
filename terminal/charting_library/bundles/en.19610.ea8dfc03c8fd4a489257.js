@@ -1,0 +1,1 @@
+(self.webpackChunktradingview=self.webpackChunktradingview||[]).push([[19610],{31729(e){e.exports={en:["days"]}},800009(e){e.exports={en:["hours"]}},554651(e){e.exports={en:["months"]}},343757(e){e.exports={en:["minutes"]}},319052(e){e.exports={en:["seconds"]}},548374(e){e.exports={en:["weeks"]}},369129(e){e.exports={en:["ticks"]}},540910(e){e.exports={en:["View Only Mode"]}}}]);

@@ -1,0 +1,10 @@
+//@version=5
+// Fixture: OCA cancel. Two entries share oca_name="g": a buy limit at 100.5
+// and a buy stop at 103. Bar 2 reaches 103 (stop fills at 103); the limit
+// order is cancelled by the OCA group and never fills, although bar 4
+// later trades down to 100.
+strategy("OCA cancel", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1)
+if bar_index == 1
+    strategy.entry("Lo", strategy.long, limit=100.5, oca_name="g", oca_type=strategy.oca.cancel)
+    strategy.entry("Hi", strategy.long, stop=103, oca_name="g", oca_type=strategy.oca.cancel)
+plot(close)

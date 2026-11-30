@@ -1,0 +1,13 @@
+//@version=5
+// Fixture: trailing stop. Entry fills at bar 2's open 101.5. The trail
+// activates 100 ticks above the entry (102.5) and follows the best price at
+// 60 ticks (0.6). Bar 2 (path 101.5 -> 101 -> 103 -> 102.5): the high 103
+// activates the trail and lifts the stop to 103 - 0.6 = 102.4; the close
+// 102.5 stays above it. Bar 3 (path 102.5 -> 103 -> 101 -> 101.5): the open
+// misses the stop, the high re-confirms the extreme, and the drop to 101
+// fills it at 102.4. Profit +0.90.
+strategy("Trailing stop", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1)
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+strategy.exit("T", "L", trail_points=100, trail_offset=60)
+plot(close)

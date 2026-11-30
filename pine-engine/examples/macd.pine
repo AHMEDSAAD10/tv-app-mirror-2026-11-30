@@ -1,0 +1,20 @@
+//@version=5
+// MACD. TradingView's built-in defaults the signal smoothing to SMA (its
+// "Simple" checkbox); ta.macd() uses EMA. This script exposes both.
+indicator("Moving Average Convergence Divergence", shorttitle="MACD", overlay=false)
+
+fastLen = input.int(12, "Fast Length")
+slowLen = input.int(26, "Slow Length")
+signalLen = input.int(9, "Signal Smoothing")
+simpleSignal = input.bool(true, "Simple Signal MA (TradingView built-in default)")
+
+fastMa = ta.ema(close, fastLen)
+slowMa = ta.ema(close, slowLen)
+macdLine = fastMa - slowMa
+signalLine = simpleSignal ? ta.sma(macdLine, signalLen) : ta.ema(macdLine, signalLen)
+histLine = macdLine - signalLine
+
+plot(macdLine, "MACD", color=#2962FF)
+plot(signalLine, "Signal", color=#FF6D00)
+plot(histLine, "Histogram", style=plot.style_histogram, color=histLine >= 0 ? #26A69A : #EF5350)
+hline(0, "Zero", color=#787B86)

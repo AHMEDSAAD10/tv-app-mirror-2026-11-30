@@ -1,0 +1,10 @@
+//@version=5
+// Fixture: strategy.exit with a stop loss hit inside a bar. The entry fills
+// at bar 6's open 99.5; the stop sits at 99.5 - 50 ticks = 99.0. Bar 7 never
+// reaches it; bar 8 (path 100 -> 100.5 -> 98.5 -> 99) hits it on the way
+// down at exactly 99.0. Profit -0.50.
+strategy("Stop loss", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1)
+if bar_index == 5
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", loss=50)
+plot(close)

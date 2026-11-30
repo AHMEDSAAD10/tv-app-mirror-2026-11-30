@@ -1,0 +1,168 @@
+{
+ "__labels__": {
+  "n": 0,
+  "sample": []
+ },
+ "__lines__": {
+  "n": 6,
+  "sample": [
+   {
+    "id": 0,
+    "x1": 172,
+    "y1": 144.78490259929507,
+    "x2": 224,
+    "y2": 121.00108427438295,
+    "xloc": "bi",
+    "extend": "r",
+    "color": "#f44336",
+    "style": "style_solid",
+    "width": 1,
+    "force_overlay": false,
+    "_deleted": false
+   },
+   {
+    "id": 1,
+    "x1": 206,
+    "y1": 97.24218828884867,
+    "x2": 242,
+    "y2": 144.75998025991723,
+    "xloc": "bi",
+    "extend": "n",
+    "color": "#f44336",
+    "style": "style_solid",
+    "width": 1,
+    "force_overlay": false,
+    "_deleted": false
+   },
+   {
+    "id": 2,
+    "x1": 233,
+    "y1": 132.8805322671501,
+    "x2": 234,
+    "y2": 132.4231511455501,
+    "xloc": "bi",
+    "extend": "r",
+    "color": "#4caf50",
+    "style": "style_solid",
+    "width": 1,
+    "force_overlay": false,
+    "_deleted": false
+   }
+  ]
+ },
+ "__boxes__": {
+  "n": 0,
+  "sample": []
+ },
+ "__polylines__": {
+  "n": 0,
+  "sample": []
+ },
+ "__tables__": {
+  "n": 0,
+  "sample": []
+ },
+ "__linefills__": {
+  "n": 3,
+  "sample": [
+   {
+    "id": 0,
+    "line1": {
+     "id": 2,
+     "x1": 233,
+     "y1": 132.8805322671501,
+     "x2": 234,
+     "y2": 132.4231511455501,
+     "xloc": "bi",
+     "extend": "r",
+     "color": "#4caf50",
+     "style": "style_solid",
+     "width": 1,
+     "_deleted": false
+    },
+    "line2": {
+     "id": 3,
+     "x1": 215,
+     "y1": 109.1216362816158,
+     "x2": 216,
+     "y2": 108.66425516001581,
+     "xloc": "bi",
+     "extend": "r",
+     "color": "#4caf50",
+     "style": "style_solid",
+     "width": 1,
+     "_deleted": false
+    },
+    "color": "#4caf5026",
+    "force_overlay": false,
+    "_deleted": false
+   },
+   {
+    "id": 1,
+    "line1": {
+     "id": 4,
+     "x1": 242,
+     "y1": 144.75998025991723,
+     "x2": 243,
+     "y2": 144.30259913831722,
+     "xloc": "bi",
+     "extend": "r",
+     "color": "#2962ff",
+     "style": "style_solid",
+     "width": 1,
+     "_deleted": false
+    },
+    "line2": {
+     "id": 2,
+     "x1": 233,
+     "y1": 132.8805322671501,
+     "x2": 234,
+     "y2": 132.4231511455501,
+     "xloc": "bi",
+     "extend": "r",
+     "color": "#4caf50",
+     "style": "style_solid",
+     "width": 1,
+     "_deleted": false
+    },
+    "color": "#2962ff26",
+    "force_overlay": false,
+    "_deleted": false
+   },
+   {
+    "id": 2,
+    "line1": {
+     "id": 5,
+     "x1": 206,
+     "y1": 97.24218828884867,
+     "x2": 207,
+     "y2": 96.78480716724867,
+     "xloc": "bi",
+     "extend": "r",
+     "color": "#2962ff",
+     "style": "style_solid",
+     "width": 1,
+     "_deleted": false
+    },
+    "line2": {
+     "id": 3,
+     "x1": 215,
+     "y1": 109.1216362816158,
+     "x2": 216,
+     "y2": 108.66425516001581,
+     "xloc": "bi",
+     "extend": "r",
+     "color": "#4caf50",
+     "style": "style_solid",
+     "width": 1,
+     "_deleted": false
+    },
+    "color": "#2962ff26",
+    "force_overlay": false,
+    "_deleted": false
+   }
+  ]
+ },
+ "bgcolor": [],
+ "plotTitles": []
+}

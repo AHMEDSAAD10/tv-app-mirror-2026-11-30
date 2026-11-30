@@ -1,0 +1,9 @@
+//@version=5
+// Fixture: pyramiding=2. Entries on bars 0, 1 and 2: the first two fill
+// (bar 1 open 100.5, bar 2 open 101.5); the third finds two open trades in
+// the same direction and is ignored (no order record, no error).
+strategy("Pyramiding", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=2)
+if bar_index <= 2
+    strategy.entry("L", strategy.long)
+plot(close)
+plot(strategy.opentrades, "open")

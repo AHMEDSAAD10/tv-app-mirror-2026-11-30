@@ -1,0 +1,44 @@
+# GitNexus scope: index the mirror's own code, not captured vendor trees.
+# Mirrored TradingView hosts, generated build output, runtime state, scratch.
+
+static.tradingview.com/
+terminal/
+static/
+www.tradingview.com/
+www.googletagmanager.com/
+_DataURI/
+tradingview-user-uploads.b-cdn.net/
+scanner.tradingview.com/
+scanner-backend.tradingview.com/
+screener-facade.tradingview.com/
+screener-storage.tradingview.com/
+economic-calendar.tradingview.com/
+news-mediator.tradingview.com/
+pricealerts.tradingview.com/
+s3.tradingview.com/
+s3-symbol-logo.tradingview.com/
+charts-storage.tradingview.com/
+crud-storage.tradingview.com/
+pine-facade.tradingview.com/
+snowplow-pixel.tradingview.com/
+data.tradingview.com/
+wss---data.tradingview.com/
+wss---pushstream.tradingview.com/
+wasm---wasm/
+data/
+pine-build/
+pinets-build/
+.gitnexus/
+
+# generated / scratch (not hand-written code)
+app-local/pine/
+app-local/pinets/pinets.min.browser.js
+app-local/pinets/registry.json
+tmp-*
+_probe*
+*.log
+*.mp4
+*.jpg
+*.tgz
+layout-store.json
+layout-store.backup.json

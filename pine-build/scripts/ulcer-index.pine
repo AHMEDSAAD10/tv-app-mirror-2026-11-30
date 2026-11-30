@@ -1,0 +1,44 @@
+// Ulcer index — TradingView built-in (STD;Ulcer_Index v4.0)
+// imports inlined + pruned at build time by fetch-source.js
+//@version=6
+
+__ta_changePercent(newValue, oldValue) =>
+    float result = 100 * (newValue - oldValue) / oldValue
+
+// @function                Calculates the value of the Coppock Curve indicator.
+// @param source            (series int/float) Series of values to process.
+// @param longLength        (simple int) Number of bars back for the longer rate of change (ROC).
+// @param shortLength       (simple int) Number of bars back for the shorter ROC.
+// @param smoothLength      (simple int) Number of bars for the weigted moving average smoothing.
+// @returns                 (float) The oscillator value.
+__ta_rms(source, length) =>
+    float result = math.sqrt(math.sum(math.pow(source, 2), length) / length)
+
+// @function                Calculates the values of the Random Walk Index.
+// @param length            (simple int) Lookback and ATR length.
+// @returns                 ([float, float]) A tuple of the `rwiHigh` and `rwiLow` values.
+__ta_ulcerIndex(source, length) =>
+    float highest  = ta.highest(source, length)
+    float drawdown = __ta_changePercent(source, highest)
+    float result   = __ta_rms(drawdown, length)
+
+// @function                Calculates the value of the Sentiment Zone Oscillator.
+// @param source            (series int/float) Series of values to process.
+// @param length            (simple int) Length for the smoothing factor calculation.
+// @returns                 (float) The oscillator value.
+
+indicator("Ulcer index", timeframe = "", timeframe_gaps = true)
+
+
+
+// Inputs
+float sourceInput = input.source(close, "Source")
+int   lengthInput = input.int(14, "Length", 1)
+
+// Calculate and plot the Ulcer Index.
+float ui = __ta_ulcerIndex(sourceInput, lengthInput)
+
+uiPlot   = plot(ui, "Ulcer Index")
+zeroPlot = plot(0, "", display = display.none, editable = false)
+fill(uiPlot, zeroPlot, #2196f31a)
+hline(0, "Zero")

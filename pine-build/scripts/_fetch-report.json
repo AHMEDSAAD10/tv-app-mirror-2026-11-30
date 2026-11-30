@@ -1,0 +1,1481 @@
+{
+  "fetched": [
+    {
+      "name": "24-hour volume",
+      "slug": "24-hour-volume",
+      "id": "STD;24h%Volume",
+      "v": "9.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 1288
+    },
+    {
+      "name": "Accumulation/distribution",
+      "slug": "accumulation-distribution",
+      "id": "STD;Accumulation_Distribution",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 448
+    },
+    {
+      "name": "Advance-decline line",
+      "slug": "advance-decline-line",
+      "id": "STD;Advance%1Decline%1Line",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 344
+    },
+    {
+      "name": "Advance-decline ratio",
+      "slug": "advance-decline-ratio",
+      "id": "STD;Advance%1Decline%1Ratio",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 277
+    },
+    {
+      "name": "Advance-decline ratio (bars)",
+      "slug": "advance-decline-ratio-bars",
+      "id": "STD;Advance_Decline_Ratio_Bars",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 407
+    },
+    {
+      "name": "Arnaud Legoux moving average",
+      "slug": "arnaud-legoux-moving-average",
+      "id": "STD;Arnaud%1Legoux%1Moving%1Average",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 645
+    },
+    {
+      "name": "Aroon",
+      "slug": "aroon",
+      "id": "STD;Aroon",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 384
+    },
+    {
+      "name": "Aroon oscillator",
+      "slug": "aroon-oscillator",
+      "id": "STD;Aroon_Oscillator",
+      "v": "4.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 631
+    },
+    {
+      "name": "Auto fib extension",
+      "slug": "auto-fib-extension",
+      "id": "STD;Auto%1Fib%1Extension%1",
+      "v": "31.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 15434
+    },
+    {
+      "name": "Auto fib retracement",
+      "slug": "auto-fib-retracement",
+      "id": "STD;Auto%1Fib%1Retracement%1",
+      "v": "41.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 12251
+    },
+    {
+      "name": "Auto pitchfork",
+      "slug": "auto-pitchfork",
+      "id": "STD;Auto%1Pitchfork",
+      "v": "13.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 11987
+    },
+    {
+      "name": "Average daily range",
+      "slug": "average-daily-range",
+      "id": "STD;Average%Day%Range",
+      "v": "9.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 203
+    },
+    {
+      "name": "Average directional index",
+      "slug": "average-directional-index",
+      "id": "STD;Average%1Directional%1Index",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1044
+    },
+    {
+      "name": "Average true range",
+      "slug": "average-true-range",
+      "id": "STD;Average_True_Range",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 559
+    },
+    {
+      "name": "Awesome oscillator",
+      "slug": "awesome-oscillator",
+      "id": "STD;Awesome_Oscillator",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 563
+    },
+    {
+      "name": "Balance of power",
+      "slug": "balance-of-power",
+      "id": "STD;Balance%1of%1Power",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 177
+    },
+    {
+      "name": "BBTrend",
+      "slug": "bbtrend",
+      "id": "STD;BBTrend",
+      "v": "5.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1057
+    },
+    {
+      "name": "Bollinger Bands",
+      "slug": "bollinger-bands",
+      "id": "STD;Bollinger_Bands",
+      "v": "35.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1709
+    },
+    {
+      "name": "Bollinger Bands %b",
+      "slug": "bollinger-bands-b",
+      "id": "STD;Bollinger_Bands_B",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1503
+    },
+    {
+      "name": "Bollinger BandWidth",
+      "slug": "bollinger-bandwidth",
+      "id": "STD;Bollinger_Bands_Width",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1667
+    },
+    {
+      "name": "Bollinger Bars",
+      "slug": "bollinger-bars",
+      "id": "STD;Bollinger%1Bars",
+      "v": "4.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 200
+    },
+    {
+      "name": "Bull bear power",
+      "slug": "bull-bear-power",
+      "id": "STD;Bull%Bear%Power",
+      "v": "7.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 338
+    },
+    {
+      "name": "Chaikin money flow",
+      "slug": "chaikin-money-flow",
+      "id": "STD;Chaikin_Money_Flow",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 548
+    },
+    {
+      "name": "Chaikin oscillator",
+      "slug": "chaikin-oscillator",
+      "id": "STD;Chaikin_Oscillator",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 552
+    },
+    {
+      "name": "Chande Kroll stop",
+      "slug": "chande-kroll-stop",
+      "id": "STD;Chande%1Kroll%1Stop",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 552
+    },
+    {
+      "name": "Chandelier exit",
+      "slug": "chandelier-exit",
+      "id": "STD;Chandelier_Exit",
+      "v": "4.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 501
+    },
+    {
+      "name": "Chande momentum oscillator",
+      "slug": "chande-momentum-oscillator",
+      "id": "STD;Chande_Momentum_Oscillator",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 562
+    },
+    {
+      "name": "Choppiness index",
+      "slug": "choppiness-index",
+      "id": "STD;Choppiness_Index",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 686
+    },
+    {
+      "name": "Chop zone",
+      "slug": "chop-zone",
+      "id": "STD;Chop%1Zone",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1358
+    },
+    {
+      "name": "Commodity channel index",
+      "slug": "commodity-channel-index",
+      "id": "STD;CCI",
+      "v": "40.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2496
+    },
+    {
+      "name": "Connors RSI",
+      "slug": "connors-rsi",
+      "id": "STD;Connors_RSI",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 857
+    },
+    {
+      "name": "Coppock curve",
+      "slug": "coppock-curve",
+      "id": "STD;Coppock%1Curve",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 383
+    },
+    {
+      "name": "Correlation coefficient",
+      "slug": "correlation-coefficient",
+      "id": "STD;Correlation_Coeff",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 670
+    },
+    {
+      "name": "Cumulative volume delta",
+      "slug": "cumulative-volume-delta",
+      "id": "STD;Cumulative%1Volume%1Delta",
+      "v": "10.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 2010
+    },
+    {
+      "name": "Cumulative volume index",
+      "slug": "cumulative-volume-index",
+      "id": "STD;Cumulative%1Volume%1Index",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 737
+    },
+    {
+      "name": "Detrended price oscillator",
+      "slug": "detrended-price-oscillator",
+      "id": "STD;DPO",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 666
+    },
+    {
+      "name": "Directional movement index",
+      "slug": "directional-movement-index",
+      "id": "STD;DMI",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 977
+    },
+    {
+      "name": "Donchian channels",
+      "slug": "donchian-channels",
+      "id": "STD;Donchian_Channels",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 516
+    },
+    {
+      "name": "Double exponential moving average",
+      "slug": "double-exponential-moving-average",
+      "id": "STD;DEMA",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 302
+    },
+    {
+      "name": "Ease of movement",
+      "slug": "ease-of-movement",
+      "id": "STD;EOM",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 440
+    },
+    {
+      "name": "Elder&#039;s force index",
+      "slug": "elder-039-s-force-index",
+      "id": "STD;EFI",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 432
+    },
+    {
+      "name": "Envelope",
+      "slug": "envelope",
+      "id": "STD;ENV",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 569
+    },
+    {
+      "name": "Exponential moving average",
+      "slug": "exponential-moving-average",
+      "id": "STD;EMA",
+      "v": "38.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2275
+    },
+    {
+      "name": "Fisher transform",
+      "slug": "fisher-transform",
+      "id": "STD;Fisher_Transform",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 745
+    },
+    {
+      "name": "Gaps",
+      "slug": "gaps",
+      "id": "STD;Gaps",
+      "v": "9.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 5414
+    },
+    {
+      "name": "Historical volatility",
+      "slug": "historical-volatility",
+      "id": "STD;Historical_Volatility",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 383
+    },
+    {
+      "name": "Hull moving average",
+      "slug": "hull-moving-average",
+      "id": "STD;Hull%1MA",
+      "v": "28.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 306
+    },
+    {
+      "name": "Ichimoku cloud",
+      "slug": "ichimoku-cloud",
+      "id": "STD;Ichimoku%1Cloud",
+      "v": "35.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1345
+    },
+    {
+      "name": "Kaufman&#039;s adaptive moving average",
+      "slug": "kaufman-039-s-adaptive-moving-average",
+      "id": "STD;Kaufmans_Adaptive_Moving_Average",
+      "v": "4.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 451
+    },
+    {
+      "name": "Keltner channels",
+      "slug": "keltner-channels",
+      "id": "STD;Keltner_Channels",
+      "v": "35.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1002
+    },
+    {
+      "name": "Klinger oscillator",
+      "slug": "klinger-oscillator",
+      "id": "STD;Klinger%1Oscillator",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 445
+    },
+    {
+      "name": "Know sure thing",
+      "slug": "know-sure-thing",
+      "id": "STD;Know_Sure_Thing",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1001
+    },
+    {
+      "name": "Least squares moving average",
+      "slug": "least-squares-moving-average",
+      "id": "STD;Least%1Squares%1Moving%1Average",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 305
+    },
+    {
+      "name": "Linear regression channel",
+      "slug": "linear-regression-channel",
+      "id": "STD;Linear_Regression",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 5283
+    },
+    {
+      "name": "Mass index",
+      "slug": "mass-index",
+      "id": "STD;Mass%1Index",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 253
+    },
+    {
+      "name": "McGinley dynamic",
+      "slug": "mcginley-dynamic",
+      "id": "STD;McGinley%1Dynamic",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 290
+    },
+    {
+      "name": "Median",
+      "slug": "median",
+      "id": "STD;Median",
+      "v": "10.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 787
+    },
+    {
+      "name": "Momentum",
+      "slug": "momentum",
+      "id": "STD;Momentum",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 233
+    },
+    {
+      "name": "Money flow index",
+      "slug": "money-flow-index",
+      "id": "STD;Money_Flow",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 515
+    },
+    {
+      "name": "Moon phases",
+      "slug": "moon-phases",
+      "id": "STD;Moon%1Phases",
+      "v": "5.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 4062
+    },
+    {
+      "name": "Moving average convergence divergence",
+      "slug": "moving-average-convergence-divergence",
+      "id": "STD;MACD",
+      "v": "43.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1549
+    },
+    {
+      "name": "Moving average crossover",
+      "slug": "moving-average-crossover",
+      "id": "STD;MA%1Cross",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 476
+    },
+    {
+      "name": "Moving average ribbon",
+      "slug": "moving-average-ribbon",
+      "id": "STD;MA%Ribbon",
+      "v": "16.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2638
+    },
+    {
+      "name": "Multi-time period charts",
+      "slug": "multi-time-period-charts",
+      "id": "STD;Multi-Time%Period%Charts",
+      "v": "17.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 7599
+    },
+    {
+      "name": "Negative volume index",
+      "slug": "negative-volume-index",
+      "id": "STD;Negative_Volume_Index",
+      "v": "4.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 490
+    },
+    {
+      "name": "Net volume",
+      "slug": "net-volume",
+      "id": "STD;Net%1Volume",
+      "v": "33.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 993
+    },
+    {
+      "name": "On-balance volume",
+      "slug": "on-balance-volume",
+      "id": "STD;On_Balance_Volume",
+      "v": "39.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2267
+    },
+    {
+      "name": "Open interest",
+      "slug": "open-interest",
+      "id": "STD;Open%Interest",
+      "v": "9.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 991
+    },
+    {
+      "name": "Parabolic SAR",
+      "slug": "parabolic-sar",
+      "id": "STD;PSAR",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 295
+    },
+    {
+      "name": "Percentage volume oscillator",
+      "slug": "percentage-volume-oscillator",
+      "id": "STD;Volume%1Oscillator",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1425
+    },
+    {
+      "name": "Performance",
+      "slug": "performance",
+      "id": "STD;Performance",
+      "v": "8.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 5516
+    },
+    {
+      "name": "Pivot points high low",
+      "slug": "pivot-points-high-low",
+      "id": "STD;Pivot%1Points%1High%1Low",
+      "v": "13.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1433
+    },
+    {
+      "name": "Pivot points standard",
+      "slug": "pivot-points-standard",
+      "id": "STD;Pivot%1Points%1Standard",
+      "v": "24.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 12564
+    },
+    {
+      "name": "Positive volume index",
+      "slug": "positive-volume-index",
+      "id": "STD;Positive_Volume_Index",
+      "v": "4.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 490
+    },
+    {
+      "name": "Price momentum oscillator",
+      "slug": "price-momentum-oscillator",
+      "id": "STD;Price_Momentum_Oscillator",
+      "v": "4.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 546
+    },
+    {
+      "name": "Price oscillator",
+      "slug": "price-oscillator",
+      "id": "STD;Price_Oscillator",
+      "v": "35.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1295
+    },
+    {
+      "name": "Price target",
+      "slug": "price-target",
+      "id": "STD;Price%1Target",
+      "v": "5.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3345
+    },
+    {
+      "name": "Price-volume trend",
+      "slug": "price-volume-trend",
+      "id": "STD;Price_Volume_Trend",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 351
+    },
+    {
+      "name": "Pring&#039;s special K",
+      "slug": "pring-039-s-special-k",
+      "id": "STD;Prings_Special_K",
+      "v": "4.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 721
+    },
+    {
+      "name": "Rank correlation index",
+      "slug": "rank-correlation-index",
+      "id": "STD;Rank_Correlation_Index",
+      "v": "6.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2322
+    },
+    {
+      "name": "Rate of change",
+      "slug": "rate-of-change",
+      "id": "STD;ROC",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 331
+    },
+    {
+      "name": "RCI ribbon",
+      "slug": "rci-ribbon",
+      "id": "STD;RCI_Ribbon",
+      "v": "4.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 724
+    },
+    {
+      "name": "Relative strength index",
+      "slug": "relative-strength-index",
+      "id": "STD;RSI",
+      "v": "47.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 5972
+    },
+    {
+      "name": "Relative vigor index",
+      "slug": "relative-vigor-index",
+      "id": "STD;Relative_Vigor_Index",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 477
+    },
+    {
+      "name": "Relative volatility index",
+      "slug": "relative-volatility-index",
+      "id": "STD;Relative_Volatility_Index",
+      "v": "37.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2612
+    },
+    {
+      "name": "Relative volume at time",
+      "slug": "relative-volume-at-time",
+      "id": "STD;Relative%1Volume%1at%1Time",
+      "v": "7.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 1214
+    },
+    {
+      "name": "Rob Booker — Ziv ghost pivots",
+      "slug": "rob-booker-ziv-ghost-pivots",
+      "id": "STD;Rob%1Booker%1Ghost%1Pivots%1v2",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1556
+    },
+    {
+      "name": "RSI divergence indicator",
+      "slug": "rsi-divergence-indicator",
+      "id": "STD;Divergence%1Indicator",
+      "v": "37.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 5556
+    },
+    {
+      "name": "Seasonality",
+      "slug": "seasonality",
+      "id": "STD;Seasonality",
+      "v": "10.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 13034
+    },
+    {
+      "name": "Simple moving average",
+      "slug": "simple-moving-average",
+      "id": "STD;SMA",
+      "v": "41.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2269
+    },
+    {
+      "name": "SMI ergodic indicator",
+      "slug": "smi-ergodic-indicator",
+      "id": "STD;SMI_Ergodic_Indicator_Oscillator",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 456
+    },
+    {
+      "name": "SMI ergodic oscillator",
+      "slug": "smi-ergodic-oscillator",
+      "id": "STD;SMI_Ergodic_Oscillator",
+      "v": "28.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 479
+    },
+    {
+      "name": "Smoothed moving average",
+      "slug": "smoothed-moving-average",
+      "id": "STD;Smoothed%1Moving%1Average",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 332
+    },
+    {
+      "name": "Stochastic",
+      "slug": "stochastic",
+      "id": "STD;Stochastic",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 655
+    },
+    {
+      "name": "Stochastic momentum index",
+      "slug": "stochastic-momentum-index",
+      "id": "STD;SMI",
+      "v": "6.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1356
+    },
+    {
+      "name": "Stochastic RSI",
+      "slug": "stochastic-rsi",
+      "id": "STD;Stochastic_RSI",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 744
+    },
+    {
+      "name": "Supertrend",
+      "slug": "supertrend",
+      "id": "STD;Supertrend",
+      "v": "12.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1307
+    },
+    {
+      "name": "Technical ratings",
+      "slug": "technical-ratings",
+      "id": "STD;Technical%1Ratings",
+      "v": "18.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 9533
+    },
+    {
+      "name": "Time-weighted average price",
+      "slug": "time-weighted-average-price",
+      "id": "STD;Time%1Weighted%1Average%1Price",
+      "v": "7.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 602
+    },
+    {
+      "name": "Trading sessions",
+      "slug": "trading-sessions",
+      "id": "STD;Trading%1Sessions",
+      "v": "7.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 6604
+    },
+    {
+      "name": "Trend strength index",
+      "slug": "trend-strength-index",
+      "id": "STD;Trend%1Strength%1Index",
+      "v": "4.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1063
+    },
+    {
+      "name": "Triple exponential moving average",
+      "slug": "triple-exponential-moving-average",
+      "id": "STD;TEMA",
+      "v": "33.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 314
+    },
+    {
+      "name": "TRIX",
+      "slug": "trix",
+      "id": "STD;TRIX",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 323
+    },
+    {
+      "name": "True strength index",
+      "slug": "true-strength-index",
+      "id": "STD;True%1Strength%1Indicator",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 754
+    },
+    {
+      "name": "Ulcer index",
+      "slug": "ulcer-index",
+      "id": "STD;Ulcer_Index",
+      "v": "4.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 432
+    },
+    {
+      "name": "Ultimate oscillator",
+      "slug": "ultimate-oscillator",
+      "id": "STD;Ultimate_Oscillator",
+      "v": "30.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 672
+    },
+    {
+      "name": "Up/down volume",
+      "slug": "up-down-volume",
+      "id": "STD;UP_DOWN_Volume",
+      "v": "10.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 1254
+    },
+    {
+      "name": "Visible average price",
+      "slug": "visible-average-price",
+      "id": "STD;Visible%1Average%1Price",
+      "v": "5.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 472
+    },
+    {
+      "name": "Volatility stop",
+      "slug": "volatility-stop",
+      "id": "STD;Volatility_Stop",
+      "v": "21.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1026
+    },
+    {
+      "name": "Volume delta",
+      "slug": "volume-delta",
+      "id": "STD;Volume%1Delta",
+      "v": "9.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 1472
+    },
+    {
+      "name": "Volume-weighted average price",
+      "slug": "volume-weighted-average-price",
+      "id": "STD;VWAP",
+      "v": "48.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 5513
+    },
+    {
+      "name": "Volume-weighted moving average",
+      "slug": "volume-weighted-moving-average",
+      "id": "STD;VWMA",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 338
+    },
+    {
+      "name": "Vortex indicator",
+      "slug": "vortex-indicator",
+      "id": "STD;Vortex%1Indicator",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 437
+    },
+    {
+      "name": "Weighted moving average",
+      "slug": "weighted-moving-average",
+      "id": "STD;WMA",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 375
+    },
+    {
+      "name": "Williams alligator",
+      "slug": "williams-alligator",
+      "id": "STD;Williams_Alligator",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 810
+    },
+    {
+      "name": "Williams fractal",
+      "slug": "williams-fractal",
+      "id": "STD;Whilliams_Fractals",
+      "v": "31.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2651
+    },
+    {
+      "name": "Williams percent range",
+      "slug": "williams-percent-range",
+      "id": "STD;Willams_R",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 651
+    },
+    {
+      "name": "Woodies CCI",
+      "slug": "woodies-cci",
+      "id": "STD;Woodies%1CCI",
+      "v": "32.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 1073
+    },
+    {
+      "name": "Zigzag",
+      "slug": "zigzag",
+      "id": "STD;Zig_Zag",
+      "v": "44.0",
+      "libs": 1,
+      "loose": [],
+      "bytes": 1894
+    },
+    {
+      "name": "Abandoned baby (bearish)",
+      "slug": "abandoned-baby-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Abandoned%1Baby",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3258
+    },
+    {
+      "name": "Abandoned baby (bullish)",
+      "slug": "abandoned-baby-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Abandoned%1Baby",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2902
+    },
+    {
+      "name": "All candlestick patterns",
+      "slug": "all-candlestick-patterns",
+      "id": "STD;Candlestick%1Pattern%1All%1Candlestick%1Patterns",
+      "v": "38.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 50923
+    },
+    {
+      "name": "Dark cloud cover (bearish)",
+      "slug": "dark-cloud-cover-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Dark%1Cloud%1Cover",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3132
+    },
+    {
+      "name": "Doji (neutral)",
+      "slug": "doji-neutral",
+      "id": "STD;Candlestick%1Pattern%1Doji",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2440
+    },
+    {
+      "name": "Doji star (bearish)",
+      "slug": "doji-star-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Doji%1Star",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2896
+    },
+    {
+      "name": "Doji star (bullish)",
+      "slug": "doji-star-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Doji%1Star",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2896
+    },
+    {
+      "name": "Downside Tasuki gap (bearish)",
+      "slug": "downside-tasuki-gap-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Downside%1Tasuki%1Gap",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3256
+    },
+    {
+      "name": "Dragonfly Doji (bullish)",
+      "slug": "dragonfly-doji-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Dragonfly%1Doji",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2198
+    },
+    {
+      "name": "Engulfing (bearish)",
+      "slug": "engulfing-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Engulfing",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3070
+    },
+    {
+      "name": "Engulfing (bullish)",
+      "slug": "engulfing-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Engulfing",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3080
+    },
+    {
+      "name": "Evening Doji star (bearish)",
+      "slug": "evening-doji-star-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Evening%1Doji%1Star",
+      "v": "23.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3171
+    },
+    {
+      "name": "Evening star (bearish)",
+      "slug": "evening-star-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Evening%1Star",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2988
+    },
+    {
+      "name": "Falling three methods (bearish)",
+      "slug": "falling-three-methods-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Falling%1Three%1Methods",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3455
+    },
+    {
+      "name": "Falling window (bearish)",
+      "slug": "falling-window-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Falling%1Window",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3012
+    },
+    {
+      "name": "Gravestone Doji (bearish)",
+      "slug": "gravestone-doji-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Gravestone%1Doji",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2101
+    },
+    {
+      "name": "Hammer (bullish)",
+      "slug": "hammer-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Hammer",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2875
+    },
+    {
+      "name": "Hanging man (bearish)",
+      "slug": "hanging-man-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Hanging%1Man",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2943
+    },
+    {
+      "name": "Harami (bearish)",
+      "slug": "harami-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Harami",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2690
+    },
+    {
+      "name": "Harami (bullish)",
+      "slug": "harami-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Harami",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2695
+    },
+    {
+      "name": "Harami cross (bearish)",
+      "slug": "harami-cross-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Harami%1Cross",
+      "v": "23.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2955
+    },
+    {
+      "name": "Harami cross (bullish)",
+      "slug": "harami-cross-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Harami%1Cross",
+      "v": "23.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2837
+    },
+    {
+      "name": "Inverted hammer (bullish)",
+      "slug": "inverted-hammer-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Inverted%1Hammer",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2900
+    },
+    {
+      "name": "Kicking (bearish)",
+      "slug": "kicking-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Kicking",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2594
+    },
+    {
+      "name": "Kicking (bullish)",
+      "slug": "kicking-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Kicking",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2767
+    },
+    {
+      "name": "Long lower shadow (bullish)",
+      "slug": "long-lower-shadow-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Long%1Lower%1Shadow",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2249
+    },
+    {
+      "name": "Long upper shadow (bearish)",
+      "slug": "long-upper-shadow-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Long%1Upper%1Shadow",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2254
+    },
+    {
+      "name": "Marubozu black (bearish)",
+      "slug": "marubozu-black-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Marubozu%1Black",
+      "v": "35.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2418
+    },
+    {
+      "name": "Marubozu white (bullish)",
+      "slug": "marubozu-white-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Marubozu%1White",
+      "v": "35.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2412
+    },
+    {
+      "name": "Morning Doji star (bullish)",
+      "slug": "morning-doji-star-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Morning%1Doji%1Star",
+      "v": "23.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3320
+    },
+    {
+      "name": "Morning star (bullish)",
+      "slug": "morning-star-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Morning%1Star",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3112
+    },
+    {
+      "name": "On-neck (bearish)",
+      "slug": "on-neck-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1On%1Neck",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2989
+    },
+    {
+      "name": "Piercing (bullish)",
+      "slug": "piercing-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Piercing",
+      "v": "25.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3029
+    },
+    {
+      "name": "Rising three methods (bullish)",
+      "slug": "rising-three-methods-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Rising%1Three%1Methods",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3435
+    },
+    {
+      "name": "Rising window (bullish)",
+      "slug": "rising-window-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Rising%1Window",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2986
+    },
+    {
+      "name": "Shooting star (bearish)",
+      "slug": "shooting-star-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Shooting%1Star",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2850
+    },
+    {
+      "name": "Spinning top black (neutral)",
+      "slug": "spinning-top-black-neutral",
+      "id": "STD;Candlestick%1Pattern%1Spinning%1Top%1Black",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2342
+    },
+    {
+      "name": "Spinning top white (neutral)",
+      "slug": "spinning-top-white-neutral",
+      "id": "STD;Candlestick%1Pattern%1Spinning%1Top%1White",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2379
+    },
+    {
+      "name": "Three black crows (bearish)",
+      "slug": "three-black-crows-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Three%1Black%1Crows",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2692
+    },
+    {
+      "name": "Three white soldiers (bullish)",
+      "slug": "three-white-soldiers-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Three%1White%1Soldiers",
+      "v": "34.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 2695
+    },
+    {
+      "name": "Tri-star (bearish)",
+      "slug": "tri-star-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Tri-Star",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3075
+    },
+    {
+      "name": "Tri-star (bullish)",
+      "slug": "tri-star-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Tri-Star",
+      "v": "36.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3144
+    },
+    {
+      "name": "Tweezer bottom (bullish)",
+      "slug": "tweezer-bottom-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Tweezer%1Bottom",
+      "v": "23.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3082
+    },
+    {
+      "name": "Tweezer top (bearish)",
+      "slug": "tweezer-top-bearish",
+      "id": "STD;Candlestick%1Pattern%1Bearish%1Tweezer%1Top",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3048
+    },
+    {
+      "name": "Upside Tasuki gap (bullish)",
+      "slug": "upside-tasuki-gap-bullish",
+      "id": "STD;Candlestick%1Pattern%1Bullish%1Upside%1Tasuki%1Gap",
+      "v": "22.0",
+      "libs": 0,
+      "loose": [],
+      "bytes": 3219
+    }
+  ],
+  "failed": []
+}

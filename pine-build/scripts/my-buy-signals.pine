@@ -1,0 +1,17 @@
+//@version=6
+indicator("My Buy Signals", overlay=true)
+
+fastLen = input.int(9, "Fast EMA length")
+slowLen = input.int(21, "Slow EMA length")
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+
+buySignal = ta.crossover(fast, slow)
+sellSignal = ta.crossunder(fast, slow)
+
+plot(fast, "Fast EMA", color=color.green)
+plot(slow, "Slow EMA", color=color.red)
+plotshape(buySignal, "Buy", shape.triangleup, location.belowbar, color.green, size=size.small)
+plotshape(sellSignal, "Sell", shape.triangledown, location.abovebar, color.red, size=size.small)
+alertcondition(buySignal, "Buy Alert", "EMA cross BUY")

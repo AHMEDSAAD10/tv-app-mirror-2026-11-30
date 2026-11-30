@@ -1,0 +1,7 @@
+# Caddyfile — TLS + reverse proxy in front of the app.
+# Caddy fetches a Let's Encrypt certificate automatically for DOMAIN and
+# passes the WebSocket upgrade to the app by default (no extra config).
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:8288
+}

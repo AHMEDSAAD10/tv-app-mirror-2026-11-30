@@ -1,0 +1,13 @@
+//@version=5
+// Fixture: stop entries. "S1" (stop 103, bar 1) fills inside bar 2 at the
+// stop price 103 and is closed on bar 3 (fills bar 4's open, 101.5:
+// profit -1.5). "S2" (stop 100, bar 8) fills at bar 9's open 100.5 because
+// the bar gaps up through the stop (the worse price wins).
+strategy("Stop entry", initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1)
+if bar_index == 1
+    strategy.entry("S1", strategy.long, stop=103)
+if bar_index == 3
+    strategy.close("S1")
+if bar_index == 8
+    strategy.entry("S2", strategy.long, stop=100)
+plot(close)
