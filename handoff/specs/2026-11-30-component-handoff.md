@@ -258,7 +258,7 @@ fullscreen            38 x 38   label "Fullscreen mode"
 snapshot              38 x 38   label "Take a snapshot"
 ```
 
-25 controls, every one 38 px tall, every one a separate component with its own
+24 controls, every one 38 px tall, every one a separate component with its own
 popup. Below the breakpoint the text-bearing buttons collapse to 38 px icon
 buttons — that is the second measured state, and it must be reproduced, not
 approximated.
@@ -277,7 +277,7 @@ approximated.
 | fullscreen | browser fullscreen | trader focus mode | `web-sys Fullscreen` | one API call, no library | measured 38x38 |
 | snapshot | PNG of chart | sharing | `canvas.toBlob()` on the same canvas → PNG | must capture exactly what the canvas shows | `chart-screenshot-hint` |
 
-**Pass test:** 25 controls present, each with the measured size, label and
+**Pass test:** 24 controls present, each with the measured size, label and
 popup; collapsing behaviour reproduced at the breakpoint.
 
 ### 3.3 `layout__area--left` — drawing rail
@@ -575,7 +575,7 @@ placeholders present             {count}, {mdInternalRef1}, {backTick_3}
 | component | tool | why |
 |---|---|---|
 | label store | `apps/web` generated from `ui-strings.txt` | one string table, typed keys, no missing-label class of bug |
-| plural/number/date format | `icu` (via `icu_plurals`/`icu_datetime`) or `fluent` | the app formats percentages, prices and dates in many places; hand-rolled formatting drifts |
+| plural/number/date format | `icu_plurals` + `icu_datetime` (ICU4X). `fluent` is rejected: no measured property needs it, and ICU4X already carries the CLDR data | the app formats percentages, prices and dates in many places; hand-rolled formatting drifts |
 | locale switch | `html[lang]` + store | matches today's behaviour |
 
 ### 3.17 Theming
@@ -1063,7 +1063,8 @@ Nine rules, each one a bug in the current code that was already fixed once:
 | passwords | `argon2` (fallback `scrypt` verify for existing hashes) | current hashes are scrypt PHC; must verify then re-hash on login |
 | ids | `uuid` v4 | share ids, blob ids |
 | dates | `time` or `chrono` + `chrono-tz` | bar buckets in UTC, display in user tz |
-| JSON | `serde_json` for wire, `simd-json` for large layout blobs | layouts are 45 MB of JSON; simd parse is measurably faster |
+| JSON — number text | `serde_json` with a custom `Formatter` that delegates f64 to `ryu-js` (ECMAScript `Number::toString`) | the store re-export gate is 7,418,441 bytes; `2 not 2.0`, `1e+21 not 1e21`, `1e-7` below exponent -6, `0` for negative zero, and key order `symbol,tf,t,o,h,l,c,v,src` with compact separators (build-brief §9.4). Plain `serde_json` fails on every one of those |
+| JSON — large layout blobs | `serde_json` with `preserve_order` | layout JSON must round-trip byte-identically through the delta merge; a reordering parser breaks saved layouts. `simd-json` is not used on any parity path — its object order is not the input order. If a bulk non-parity parse later needs speed, benchmark first (build-brief §9.4) |
 | regex rewrites | `aho-corasick` + `regex` | only while the vendor tree is still served; deleted at P6 |
 | file watching | `notify` (dev only) | hot reload of our JS/CSS in dev |
 
@@ -1280,7 +1281,7 @@ Every gate prints a number. A gate that cannot print a number is not a gate.
 | Pine differential | 165 registry indicators, matrices, strategies | differential harness before deleting anything |
 | Monaco | only non-Rust component | isolated behind `PineEditorHost` |
 | SQLite write contention | single writer, live ticks, alerts | one writer, batching, `BEGIN IMMEDIATE`, measured p99 |
-| memory | 45 MB layout JSON, 85 MB DB, 100k bars in wasm | columnar buffers, streaming parse, `simd-json` on server only |
+| memory | 45 MB layout JSON, 85 MB DB, 100k bars in wasm | columnar buffers, streaming parse, `preserve_order` only on parity paths; `simd-json` never on parity paths |
 | scope | 114k modules of vendor code exist | the rebuild targets the enumerated component list, not the module count |
 
 ---
@@ -1308,7 +1309,8 @@ rusqlite           the data is already SQLite; bundled, no system dep
 r2d2_sqlite        reader pool, bounded
 reqwest + rustls   feed HTTP, no OpenSSL
 serde/serde_json   wire + storage
-simd-json          large layout blobs
+ryu-js             ECMAScript float text (2 not 2.0, 1e+21) for the byte gate
+preserve_order     layout JSON key order preserved on parity paths
 flate2             .gz multipart fields
 aho-corasick       serve-time rewrites while vendor tree exists
 lol_html           streaming HTML injection without corruption
@@ -1365,7 +1367,7 @@ in this document always means those numbers, never an opinion.
 Captured from the running page at 1000x700. Sizes in px. This is the checklist:
 each row must exist in the rebuild with the same label, size and behaviour.
 
-### A.1 Top toolbar — 25 controls, all 38 px tall
+### A.1 Top toolbar — 24 controls, all 38 px tall
 
 | control | label | size | behaviour |
 |---|---|---:|---|

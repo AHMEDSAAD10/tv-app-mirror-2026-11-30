@@ -210,7 +210,7 @@ hosts the page is outside this plan.
 ### 3.2 Main toolbar
 
 Today: React 18.2 components, CSS modules, one shared `Toolbar` widget class.
-Measured: 25 controls, all 38 px tall, exact widths recorded in the handoff
+Measured: 24 controls, all 38 px tall, exact widths recorded in the handoff
 Appendix A.
 
 | # | control | today | Rust | why |
@@ -534,7 +534,7 @@ interaction trace, never by description.
 | region | gate |
 |---|---|
 | window chrome | title text matches live quote; window controls behave |
-| toolbar | 25 controls, measured sizes ±0 px, every popup opens |
+| toolbar | 24 controls, measured sizes ±0 px, every popup opens |
 | left rail | 74 tools reachable, 8 groups in measured order |
 | pane | candles/grid/axes/legend match at 5 zoom levels, 2 scale modes |
 | price axis | ticks + pills identical, alert stacking identical |

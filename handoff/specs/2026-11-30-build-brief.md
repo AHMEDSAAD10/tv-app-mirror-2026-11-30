@@ -34,7 +34,7 @@ screens        chart page, my charts, pine editor, scripts list, account setting
                (measured route inventory: §3.0)
 chart          panes, candles, axes, grid, legend, crosshair, measurement,
                drawings, studies, volume, watermarks, alert lines
-toolbars       main toolbar (25 controls), left drawing rail (8 groups, 74 tools),
+toolbars       main toolbar (24 controls), left drawing rail (8 groups, 74 tools),
                right widgetbar (7 buttons), bottom panel, floating selection
                toolbar, chart bottom toolbar (9 range presets + go-to + timezone)
 panels         watchlist, data window, object tree, alerts, screener, news,
@@ -197,7 +197,7 @@ time axis         833 x  28
 legend row        821 x  24  at (60,46)
 ```
 
-### 3.2 Main toolbar — 25 controls, every one 38 px tall
+### 3.2 Main toolbar — 24 controls, every one 38 px tall
 
 ```
 symbol search 128x28 (text "XLM/USD")   data type 32x28    compare 38x38
@@ -655,7 +655,31 @@ fold cross-check                   the two folds diverge where the fixtures dive
 replay window vs probe-inv-replay  byte-identical
 study outputs vs current engine      0 difference, all 165 registry indicators
 socket trace replay                  identical sequence
+re-export of the bar store          7,418,441 bytes, byte-identical (not merely equal)
 ```
+
+**Re-export bytes.** The bar store re-exports as NDJSON and the byte count is a
+gate, so every formatting decision below is normative, not stylistic:
+
+```
+record     one JSON object per line, keys in this order:
+           symbol, tf, t, o, h, l, c, v, src
+separators compact: "," and ":", no space after either
+lines      LF (\n) between records; no trailing newline at end of file
+integers   t emitted as a JSON integer, no decimal point
+floats     ECMAScript Number::toString, i.e. what JSON.stringify prints:
+           shortest round-trip form; integral doubles print 2 not 2.0;
+           exponent form is 1e+21 / 1e-7 (sign always present, threshold at
+           exponent < -6 or >= 21); negative zero prints 0
+encoding   UTF-8, no BOM
+```
+
+`serde_json` alone fails this gate: it prints `2.0` for `2.0f64` and `1e21`
+without the `+`. The formatter must emit ECMAScript number text (the `ryu-js`
+crate does exactly this) on every wire and store path. A serializer that is
+"numerically equal" fails P1.
+
+See builder-answers §11 for the normative statement of the same rule.
 
 ---
 

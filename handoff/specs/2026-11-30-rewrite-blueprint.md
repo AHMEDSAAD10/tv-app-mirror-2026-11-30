@@ -54,7 +54,7 @@ rusqlite (bundled)       cloud.db, bars, study cache
 r2d2 + r2d2_sqlite       read pool; single writer via Mutex<Connection>
 reqwest (rustls)         upstream proxies + investing feed
 serde / serde_json       wire protocol, JSON stores
-simd-json                optional hot parse
+simd-json                never on parity paths; benchmarked bulk parse only
 flate2                   .gz multipart fields (pine save)
 aho-corasick + regex     serve-time rewrites (only while the vendor tree exists)
 rust-embed               vendor tree + our JS inside one binary

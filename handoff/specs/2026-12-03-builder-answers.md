@@ -24,6 +24,7 @@ corrected rather than argued with.
 | English labels | 19,549 | **19,549 authoritative (`locale.json` → `englishLabels`)**. `ui-strings.txt` holds 19,561 non-empty lines: 8 labels that contain newlines are split across lines there, so 20 line-fragments have no standalone locale entry and 8 locale entries have none. Neither file is a superset; `locale.json` is the label authority | set comparison of `englishLabels` against the txt lines: 20 only-in-txt, 8 only-in-locale, both explained by line breaks |
 | routes | "60+" / 63 / 72 | **74 literal matcher sites in `serve.js` (70 distinct literal paths) + 13 regex path matchers = 83 pathname surfaces**, plus 14 cloud API route+method conditions and 5 symbols-list segments = **102 endpoint shapes** | counted by regex over `serve.js`: `pathname === '<lit>'` 41 sites/41 distinct; `pathname.startsWith('<lit>')` 32 sites/29 distinct; `pathname.endsWith(<lit>)` 1; `.exec(pathname)` 9; `.test(pathname)` 4; `app-local/api/index.js` `route === '..' && method === '..'` 14 pairs/11 paths; `symbols-api.js` `seg[0] === '..'` = active, all, colored, custom, shared. The 63 came from adding a line count to a match count and is withdrawn; 72 does not reproduce under any rule stated here |
 | wasm bundle | 0.9 MB / 1.35 MB | **budget ≤ 900 KB gzip shell + ≤ 450 KB gzip engine = ≤ 1.35 MB**; 0.9 MB was the shell alone | blueprint §9.1 |
+| component-handoff decision rows | 310 (quoted in the r3 message) | **309** under the stated rule: 283 table data rows + 25 enumeration lines from the three code blocks (§2.2 crates, §6.2 datafeed, §7.2 route families) + 1 split row (§7.3 JSON becomes JSON-number-text and JSON-layout-blobs). The 310 came from summing the appendix headings, and the `§3.2` / `A.1` headings said "25 controls" while the tables list 24. Both headings are now 24. See §11 |
 
 Corrections applied to the package for each of the above. `index.json` carries
 only `file`, `kind`, `bytes` — the handoff's field list was wrong and is fixed;
@@ -310,3 +311,55 @@ code/tv-agg.js           unchanged, now loads without shims
 `BUILD-PACKAGE.zip` rev 3 also ships every document individually under `docs/`,
 including this file, which rev 2 omitted. The merged `BUILD-PACKAGE.md` now
 carries ten documents, not nine.
+
+---
+
+## 11. Serializer contract — normative (added after the builder's first report)
+
+The builder's verdict table row `7.3 JSON` rejected plain `serde_json` with a
+substitute (`ryu-js`), and the gate he was asked to print — 7,418,441
+re-exported bytes — was not written anywhere in the package. Both are now fixed.
+This section is the normative statement; build-brief §9.4 carries the same rule
+in the data-parity gate.
+
+**The bar-store re-export is a byte gate, not an equality gate.**
+
+```
+record      one JSON object per line, keys in this order:
+            symbol, tf, t, o, h, l, c, v, src
+separators  compact: "," and ":", no space after either
+line ends   LF (\n) between records; NO trailing newline at end of file
+t           JSON integer, no decimal point (t is i64 seconds)
+floats      ECMAScript Number::toString — exactly what JSON.stringify prints:
+              shortest round-trip representation
+              integral doubles print 2, not 2.0
+              exponent form prints 1e+21, 1e-7  (sign always present;
+                exponent used when exp < -6 or exp >= 21)
+              negative zero prints 0
+encoding    UTF-8, no BOM
+bytes       7,418,441 over the 60,156-row oracle
+```
+
+Why the substitute is forced, measured:
+
+```
+plain serde_json   2.0f64 prints "2.0"        -> gate fails
+                   1e21 prints "1e21"        -> gate fails (no sign)
+                   -0.0 prints "-0.0"        -> gate fails
+ryu-js             ECMAScript float text     -> gate passes
+```
+
+`ryu-js` is the crate that implements ECMAScript `Number::toString`; it is a
+formatter, so it plugs into a `serde_json` `Formatter` impl. It applies to every
+wire and store path that emits numbers. A serializer that is "numerically equal"
+is a failed gate.
+
+**Key order is contractual on both sides.** Wire frames and store rows emit
+`symbol,tf,t,o,h,l,c,v,src`; layout JSON is parsed with `preserve_order` so a
+delta merge round-trips byte-identically. `simd-json` is rejected from every
+parity path because its object order is not the input order; if a bulk
+non-parity parse later needs the speed, it is a benchmarked, isolated decision.
+
+Rows affected in the verdict table: `7.3 JSON` splits into two components —
+number text (above) and large layout blobs (`preserve_order`). Both verdicts are
+accepted.

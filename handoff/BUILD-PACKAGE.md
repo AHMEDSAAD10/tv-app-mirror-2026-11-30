@@ -11,7 +11,7 @@ symbols routes), the fold contract is split into two path-pinned functions
 (section 9 of 2026-12-03-builder-answers.md), and this archive finally carries the
 normative answers document as a standalone file.
 
-Generated 2026-11-30 17:41 UTC - 11 documents + 17 vendor dumps.
+Generated 2026-11-30 19:10 UTC - 11 documents + 17 vendor dumps.
 
 
 ---
@@ -48,6 +48,11 @@ Read this file first. It tells you what to read next, in what order, and what
 ```
 
 Rule: if `build-brief.md` and any other document disagree, **build-brief wins**.
+
+Rule: entries 1, 2, 3 and 6-10 are in `handoff/specs/`. Entries 4, 5, 11, 12, 13
+are vendor dumps and exist **only inside `BUILD-PACKAGE.zip` / `PARITY-FIXTURES.zip`**
+under `vendor/`. They are not in the repository, and no gate may be declared
+unverifiable because of that: open the zip.
 
 You do not need to read the six earlier exploratory documents
 (`application-structure-language-map.md` and the anatomy/contract pair above
@@ -243,8 +248,15 @@ No phase is reported complete without its numbers.
 
 ## 10. What already exists in this folder
 
+In the repository (`handoff/`), the ten documents:
+
 ```
+BUILDER-HANDOFF.md                            this file
+REPO-ACCESS.md                                clone and token mechanics
+REPLY-TO-VERIFIER-r3.md                       answers to the P0/P1 parity report
+BUILD-PACKAGE.md                              all ten documents merged, for grepping
 specs/2026-11-30-build-brief.md              27 KB    authoritative brief
+specs/2026-12-03-builder-answers.md          normative rulings, read second
 specs/2026-12-02-source-to-rust-ledger.md    every file, every family, deletions
 specs/2026-11-30-component-handoff.md        80.9 KB   per-component, 14 sections
 specs/2026-11-30-ui-technology-map.md        28.0 KB   UI now -> Rust, canvas rules
@@ -252,17 +264,54 @@ specs/2026-11-30-rewrite-blueprint.md        18.0 KB   stack, deps, route famili
 specs/2026-11-30-full-application-contract.md 11.8 KB  coverage ledger
 specs/2026-11-30-full-application-anatomy.md 16.4 KB   file census
 specs/2026-11-30-application-structure-language-map.md 7.5 KB  language map
-specs/vendor/                                 17 files token dumps and censuses
-    index.json          3,988 vendor files: family, bytes, modules, exports
-    census.md/.json     115,573 webpack modules, 2,575 unique chunks
-    tokens-shell.md     936 tokens with light/dark pairs
-    tokens-chart.md     953 tokens
-    tools.md            74 drawing tools with property keys
-    studies.md          265 study ids
-    ui-strings.txt      19,549 English labels
-    classes.md          18,635 class prefixes
-    api-surface.json    17,137 exports
 ```
+
+Vendor dumps are **not** in `handoff/specs/`. They ship inside `BUILD-PACKAGE.zip` and
+`PARITY-FIXTURES.zip` under `vendor/`, and both zips are committed in the repo at
+`handoff/artifacts/`:
+
+```
+handoff/artifacts/BUILD-PACKAGE.zip    1.41 MB   docs/ + vendor/ (17 dumps)
+handoff/artifacts/PARITY-FIXTURES.zip  1.69 MB   code/, db/, meta/, stores/, pine/,
+                                                 tests/, traces/ — the P1-P4 oracle
+handoff/artifacts/PARITY-PINE.zip      3.42 MB   165 registry scripts, 162 .pine,
+                                                 the 4 engine files
+```
+
+The P1 inputs are also committed **uncompressed**, so a reader that cannot open a
+zip still gets them:
+
+```
+handoff/fixtures/db/bars.ndjson      60,156 rows, 7,245 KB, NDJSON, symbols sorted
+handoff/fixtures/db/schema.sql       the exact schema, WAL and FK settings
+handoff/fixtures/db/bar_meta.json    23 rows
+handoff/fixtures/meta/fingerprint.json   revision B, generated 2026-11-30T16:50:17.194Z
+handoff/fixtures/meta/series.json    35 (symbol, tf) series with first/last t
+handoff/fixtures/meta/tables.json    11 tables with row counts and columns
+handoff/fixtures/meta/registry.json  165 registry scripts with byte sizes
+handoff/fixtures/README-FIXTURES.md  what each file is and how to read it
+```
+
+The vendor dumps inside the zips:
+
+```
+vendor/index.json          3,988 vendor files: file, kind, bytes
+vendor/census.md/.json     115,573 webpack modules, 2,575 unique chunks
+vendor/tokens-shell.md     936 tokens with light/dark pairs
+vendor/tokens-chart.md     953 tokens
+vendor/tokens.json         1,771 distinct CSS custom property names
+vendor/tools.md/.json      74 drawing tools with property keys
+vendor/studies.md/.json    265 study ids
+vendor/ui-strings.txt      19,561 lines (19,549 labels, 8 split across lines)
+vendor/classes.md/.json    18,635 class prefixes, 1,500 exported
+vendor/api-surface.json    17,137 exports, 4,000 exported
+vendor/chunks-named.txt    named chunk list
+vendor/summary.md          dump provenance
+```
+
+Section 1 of the read order lists the two `vendor/tokens-*.md` files as required
+reading. Read them from `handoff/artifacts/BUILD-PACKAGE.zip`, not from
+`handoff/specs/`. Everything else in the read order is in `handoff/specs/`.
 
 Measured scale of what is being replaced: 94 MB JS in 2,575 chunks, 5.45 MB CSS,
 2,067 DOM nodes, 294 stylesheets, 1,908 CSS custom properties, 7 canvases all
@@ -311,7 +360,7 @@ screens        chart page, my charts, pine editor, scripts list, account setting
                (measured route inventory: §3.0)
 chart          panes, candles, axes, grid, legend, crosshair, measurement,
                drawings, studies, volume, watermarks, alert lines
-toolbars       main toolbar (25 controls), left drawing rail (8 groups, 74 tools),
+toolbars       main toolbar (24 controls), left drawing rail (8 groups, 74 tools),
                right widgetbar (7 buttons), bottom panel, floating selection
                toolbar, chart bottom toolbar (9 range presets + go-to + timezone)
 panels         watchlist, data window, object tree, alerts, screener, news,
@@ -474,7 +523,7 @@ time axis         833 x  28
 legend row        821 x  24  at (60,46)
 ```
 
-### 3.2 Main toolbar — 25 controls, every one 38 px tall
+### 3.2 Main toolbar — 24 controls, every one 38 px tall
 
 ```
 symbol search 128x28 (text "XLM/USD")   data type 32x28    compare 38x38
@@ -932,7 +981,31 @@ fold cross-check                   the two folds diverge where the fixtures dive
 replay window vs probe-inv-replay  byte-identical
 study outputs vs current engine      0 difference, all 165 registry indicators
 socket trace replay                  identical sequence
+re-export of the bar store          7,418,441 bytes, byte-identical (not merely equal)
 ```
+
+**Re-export bytes.** The bar store re-exports as NDJSON and the byte count is a
+gate, so every formatting decision below is normative, not stylistic:
+
+```
+record     one JSON object per line, keys in this order:
+           symbol, tf, t, o, h, l, c, v, src
+separators compact: "," and ":", no space after either
+lines      LF (\n) between records; no trailing newline at end of file
+integers   t emitted as a JSON integer, no decimal point
+floats     ECMAScript Number::toString, i.e. what JSON.stringify prints:
+           shortest round-trip form; integral doubles print 2 not 2.0;
+           exponent form is 1e+21 / 1e-7 (sign always present, threshold at
+           exponent < -6 or >= 21); negative zero prints 0
+encoding   UTF-8, no BOM
+```
+
+`serde_json` alone fails this gate: it prints `2.0` for `2.0f64` and `1e21`
+without the `+`. The formatter must emit ECMAScript number text (the `ryu-js`
+crate does exactly this) on every wire and store path. A serializer that is
+"numerically equal" fails P1.
+
+See builder-answers §11 for the normative statement of the same rule.
 
 ---
 
@@ -1060,6 +1133,7 @@ corrected rather than argued with.
 | English labels | 19,549 | **19,549 authoritative (`locale.json` → `englishLabels`)**. `ui-strings.txt` holds 19,561 non-empty lines: 8 labels that contain newlines are split across lines there, so 20 line-fragments have no standalone locale entry and 8 locale entries have none. Neither file is a superset; `locale.json` is the label authority | set comparison of `englishLabels` against the txt lines: 20 only-in-txt, 8 only-in-locale, both explained by line breaks |
 | routes | "60+" / 63 / 72 | **74 literal matcher sites in `serve.js` (70 distinct literal paths) + 13 regex path matchers = 83 pathname surfaces**, plus 14 cloud API route+method conditions and 5 symbols-list segments = **102 endpoint shapes** | counted by regex over `serve.js`: `pathname === '<lit>'` 41 sites/41 distinct; `pathname.startsWith('<lit>')` 32 sites/29 distinct; `pathname.endsWith(<lit>)` 1; `.exec(pathname)` 9; `.test(pathname)` 4; `app-local/api/index.js` `route === '..' && method === '..'` 14 pairs/11 paths; `symbols-api.js` `seg[0] === '..'` = active, all, colored, custom, shared. The 63 came from adding a line count to a match count and is withdrawn; 72 does not reproduce under any rule stated here |
 | wasm bundle | 0.9 MB / 1.35 MB | **budget ≤ 900 KB gzip shell + ≤ 450 KB gzip engine = ≤ 1.35 MB**; 0.9 MB was the shell alone | blueprint §9.1 |
+| component-handoff decision rows | 310 (quoted in the r3 message) | **309** under the stated rule: 283 table data rows + 25 enumeration lines from the three code blocks (§2.2 crates, §6.2 datafeed, §7.2 route families) + 1 split row (§7.3 JSON becomes JSON-number-text and JSON-layout-blobs). The 310 came from summing the appendix headings, and the `§3.2` / `A.1` headings said "25 controls" while the tables list 24. Both headings are now 24. See §11 |
 
 Corrections applied to the package for each of the above. `index.json` carries
 only `file`, `kind`, `bytes` — the handoff's field list was wrong and is fixed;
@@ -1346,6 +1420,58 @@ code/tv-agg.js           unchanged, now loads without shims
 `BUILD-PACKAGE.zip` rev 3 also ships every document individually under `docs/`,
 including this file, which rev 2 omitted. The merged `BUILD-PACKAGE.md` now
 carries ten documents, not nine.
+
+---
+
+## 11. Serializer contract — normative (added after the builder's first report)
+
+The builder's verdict table row `7.3 JSON` rejected plain `serde_json` with a
+substitute (`ryu-js`), and the gate he was asked to print — 7,418,441
+re-exported bytes — was not written anywhere in the package. Both are now fixed.
+This section is the normative statement; build-brief §9.4 carries the same rule
+in the data-parity gate.
+
+**The bar-store re-export is a byte gate, not an equality gate.**
+
+```
+record      one JSON object per line, keys in this order:
+            symbol, tf, t, o, h, l, c, v, src
+separators  compact: "," and ":", no space after either
+line ends   LF (\n) between records; NO trailing newline at end of file
+t           JSON integer, no decimal point (t is i64 seconds)
+floats      ECMAScript Number::toString — exactly what JSON.stringify prints:
+              shortest round-trip representation
+              integral doubles print 2, not 2.0
+              exponent form prints 1e+21, 1e-7  (sign always present;
+                exponent used when exp < -6 or exp >= 21)
+              negative zero prints 0
+encoding    UTF-8, no BOM
+bytes       7,418,441 over the 60,156-row oracle
+```
+
+Why the substitute is forced, measured:
+
+```
+plain serde_json   2.0f64 prints "2.0"        -> gate fails
+                   1e21 prints "1e21"        -> gate fails (no sign)
+                   -0.0 prints "-0.0"        -> gate fails
+ryu-js             ECMAScript float text     -> gate passes
+```
+
+`ryu-js` is the crate that implements ECMAScript `Number::toString`; it is a
+formatter, so it plugs into a `serde_json` `Formatter` impl. It applies to every
+wire and store path that emits numbers. A serializer that is "numerically equal"
+is a failed gate.
+
+**Key order is contractual on both sides.** Wire frames and store rows emit
+`symbol,tf,t,o,h,l,c,v,src`; layout JSON is parsed with `preserve_order` so a
+delta merge round-trips byte-identically. `simd-json` is rejected from every
+parity path because its object order is not the input order; if a bulk
+non-parity parse later needs the speed, it is a benchmarked, isolated decision.
+
+Rows affected in the verdict table: `7.3 JSON` splits into two components —
+number text (above) and large layout blobs (`preserve_order`). Both verdicts are
+accepted.
 
 
 ---
@@ -1931,7 +2057,7 @@ fullscreen            38 x 38   label "Fullscreen mode"
 snapshot              38 x 38   label "Take a snapshot"
 ```
 
-25 controls, every one 38 px tall, every one a separate component with its own
+24 controls, every one 38 px tall, every one a separate component with its own
 popup. Below the breakpoint the text-bearing buttons collapse to 38 px icon
 buttons — that is the second measured state, and it must be reproduced, not
 approximated.
@@ -1950,7 +2076,7 @@ approximated.
 | fullscreen | browser fullscreen | trader focus mode | `web-sys Fullscreen` | one API call, no library | measured 38x38 |
 | snapshot | PNG of chart | sharing | `canvas.toBlob()` on the same canvas → PNG | must capture exactly what the canvas shows | `chart-screenshot-hint` |
 
-**Pass test:** 25 controls present, each with the measured size, label and
+**Pass test:** 24 controls present, each with the measured size, label and
 popup; collapsing behaviour reproduced at the breakpoint.
 
 ### 3.3 `layout__area--left` — drawing rail
@@ -2248,7 +2374,7 @@ placeholders present             {count}, {mdInternalRef1}, {backTick_3}
 | component | tool | why |
 |---|---|---|
 | label store | `apps/web` generated from `ui-strings.txt` | one string table, typed keys, no missing-label class of bug |
-| plural/number/date format | `icu` (via `icu_plurals`/`icu_datetime`) or `fluent` | the app formats percentages, prices and dates in many places; hand-rolled formatting drifts |
+| plural/number/date format | `icu_plurals` + `icu_datetime` (ICU4X). `fluent` is rejected: no measured property needs it, and ICU4X already carries the CLDR data | the app formats percentages, prices and dates in many places; hand-rolled formatting drifts |
 | locale switch | `html[lang]` + store | matches today's behaviour |
 
 ### 3.17 Theming
@@ -2736,7 +2862,8 @@ Nine rules, each one a bug in the current code that was already fixed once:
 | passwords | `argon2` (fallback `scrypt` verify for existing hashes) | current hashes are scrypt PHC; must verify then re-hash on login |
 | ids | `uuid` v4 | share ids, blob ids |
 | dates | `time` or `chrono` + `chrono-tz` | bar buckets in UTC, display in user tz |
-| JSON | `serde_json` for wire, `simd-json` for large layout blobs | layouts are 45 MB of JSON; simd parse is measurably faster |
+| JSON — number text | `serde_json` with a custom `Formatter` that delegates f64 to `ryu-js` (ECMAScript `Number::toString`) | the store re-export gate is 7,418,441 bytes; `2 not 2.0`, `1e+21 not 1e21`, `1e-7` below exponent -6, `0` for negative zero, and key order `symbol,tf,t,o,h,l,c,v,src` with compact separators (build-brief §9.4). Plain `serde_json` fails on every one of those |
+| JSON — large layout blobs | `serde_json` with `preserve_order` | layout JSON must round-trip byte-identically through the delta merge; a reordering parser breaks saved layouts. `simd-json` is not used on any parity path — its object order is not the input order. If a bulk non-parity parse later needs speed, benchmark first (build-brief §9.4) |
 | regex rewrites | `aho-corasick` + `regex` | only while the vendor tree is still served; deleted at P6 |
 | file watching | `notify` (dev only) | hot reload of our JS/CSS in dev |
 
@@ -2953,7 +3080,7 @@ Every gate prints a number. A gate that cannot print a number is not a gate.
 | Pine differential | 165 registry indicators, matrices, strategies | differential harness before deleting anything |
 | Monaco | only non-Rust component | isolated behind `PineEditorHost` |
 | SQLite write contention | single writer, live ticks, alerts | one writer, batching, `BEGIN IMMEDIATE`, measured p99 |
-| memory | 45 MB layout JSON, 85 MB DB, 100k bars in wasm | columnar buffers, streaming parse, `simd-json` on server only |
+| memory | 45 MB layout JSON, 85 MB DB, 100k bars in wasm | columnar buffers, streaming parse, `preserve_order` only on parity paths; `simd-json` never on parity paths |
 | scope | 114k modules of vendor code exist | the rebuild targets the enumerated component list, not the module count |
 
 ---
@@ -2981,7 +3108,8 @@ rusqlite           the data is already SQLite; bundled, no system dep
 r2d2_sqlite        reader pool, bounded
 reqwest + rustls   feed HTTP, no OpenSSL
 serde/serde_json   wire + storage
-simd-json          large layout blobs
+ryu-js             ECMAScript float text (2 not 2.0, 1e+21) for the byte gate
+preserve_order     layout JSON key order preserved on parity paths
 flate2             .gz multipart fields
 aho-corasick       serve-time rewrites while vendor tree exists
 lol_html           streaming HTML injection without corruption
@@ -3038,7 +3166,7 @@ in this document always means those numbers, never an opinion.
 Captured from the running page at 1000x700. Sizes in px. This is the checklist:
 each row must exist in the rebuild with the same label, size and behaviour.
 
-### A.1 Top toolbar — 25 controls, all 38 px tall
+### A.1 Top toolbar — 24 controls, all 38 px tall
 
 | control | label | size | behaviour |
 |---|---|---:|---|
@@ -3457,7 +3585,7 @@ hosts the page is outside this plan.
 ### 3.2 Main toolbar
 
 Today: React 18.2 components, CSS modules, one shared `Toolbar` widget class.
-Measured: 25 controls, all 38 px tall, exact widths recorded in the handoff
+Measured: 24 controls, all 38 px tall, exact widths recorded in the handoff
 Appendix A.
 
 | # | control | today | Rust | why |
@@ -3781,7 +3909,7 @@ interaction trace, never by description.
 | region | gate |
 |---|---|
 | window chrome | title text matches live quote; window controls behave |
-| toolbar | 25 controls, measured sizes ±0 px, every popup opens |
+| toolbar | 24 controls, measured sizes ±0 px, every popup opens |
 | left rail | 74 tools reachable, 8 groups in measured order |
 | pane | candles/grid/axes/legend match at 5 zoom levels, 2 scale modes |
 | price axis | ticks + pills identical, alert stacking identical |
@@ -3857,7 +3985,7 @@ rusqlite (bundled)       cloud.db, bars, study cache
 r2d2 + r2d2_sqlite       read pool; single writer via Mutex<Connection>
 reqwest (rustls)         upstream proxies + investing feed
 serde / serde_json       wire protocol, JSON stores
-simd-json                optional hot parse
+simd-json                never on parity paths; benchmarked bulk parse only
 flate2                   .gz multipart fields (pine save)
 aho-corasick + regex     serve-time rewrites (only while the vendor tree exists)
 rust-embed               vendor tree + our JS inside one binary
