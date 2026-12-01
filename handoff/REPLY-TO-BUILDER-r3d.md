@@ -65,6 +65,10 @@ registry coverage    83 of 165 ids = 50.3%
 parse errors         14 of 162 file-backed scripts = 8.6%
 ```
 
+Coverage is not blame: 59 of the 165 ids contain no `plot()` call at all, so a
+plot gate can reach about 106 of them. It cannot reach 165, and neither can §13
+as first written. That is our error, now fixed in §13.1.
+
 ## 3. Where comparisons vanish
 
 `p4_diff.py` drops a pair in three places without printing it:
