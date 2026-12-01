@@ -254,8 +254,10 @@ Vendor dumps are **not** in `handoff/specs/`. They ship inside `BUILD-PACKAGE.zi
 handoff/artifacts/BUILD-PACKAGE.zip    1.41 MB   docs/ + vendor/ (17 dumps)
 handoff/artifacts/PARITY-FIXTURES.zip  1.69 MB   code/, db/, meta/, stores/, pine/,
                                                  tests/, traces/ — the P1-P4 oracle
-handoff/artifacts/PARITY-PINE.zip      3.42 MB   165 registry scripts, 162 .pine,
-                                                 the 4 engine files
+handoff/artifacts/PARITY-PINE.zip      3.60 MB   revision B: 165 registry scripts,
+                                                 162 .pine, the whole pine-engine
+                                                 package (15 src + 18 test files,
+                                                 352/352), the facade, 2 harnesses
 ```
 
 The P1 inputs are also committed **uncompressed**, so a reader that cannot open a

@@ -103,6 +103,31 @@ your counting rule left it out. Those five are bindings anyway: P5 fails on them
 not on a crate choice. Confirm you have read them and that your benchmark plan
 (criterion, §9.2) gates all five.
 
+**P4 oracle, added in the same pass.** Checking your `5.1`–`5.4` approvals against
+the artifacts found a second gap of the same kind: `PARITY-PINE.zip` revision A
+had the engine bundle, the 165 registry scripts and the 162 sources, but not the
+engine source and not its test suite. So P4 was gated on a reference you could not
+run. Revision B, same filename, now ships the whole `pine-engine/` package:
+
+```
+pine-engine/src/     15 files, 10,747 lines
+pine-engine/test/    17 .test.js + bench, 6,349 lines, 14 fixtures
+engine/pine-engine-facade.js
+harness/heavy-swap-node.cjs       161/161 streaming == one-shot
+harness/test-pine-engine-swap.js  33/0
+```
+
+Run it without the app tree:
+
+```
+cd pine-engine
+node --test test/*.test.js
+```
+
+Measured from an extraction of the shipped zip on 2026-12-01, Node v24:
+**352 tests, 352 pass, 0 fail, 2.7 s.** That is the P4 oracle, reproducible on
+your side.
+
 ## 6. Repo head, and what to send next
 
 ```
