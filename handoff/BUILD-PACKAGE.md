@@ -11,7 +11,7 @@ symbols routes), the fold contract is split into two path-pinned functions
 (section 9 of 2026-12-03-builder-answers.md), and this archive finally carries the
 normative answers document as a standalone file.
 
-Generated 2026-11-30 19:10 UTC - 11 documents + 17 vendor dumps.
+Generated 2026-12-01 06:37 UTC - 11 documents + 17 vendor dumps.
 
 
 ---
@@ -274,8 +274,10 @@ Vendor dumps are **not** in `handoff/specs/`. They ship inside `BUILD-PACKAGE.zi
 handoff/artifacts/BUILD-PACKAGE.zip    1.41 MB   docs/ + vendor/ (17 dumps)
 handoff/artifacts/PARITY-FIXTURES.zip  1.69 MB   code/, db/, meta/, stores/, pine/,
                                                  tests/, traces/ — the P1-P4 oracle
-handoff/artifacts/PARITY-PINE.zip      3.42 MB   165 registry scripts, 162 .pine,
-                                                 the 4 engine files
+handoff/artifacts/PARITY-PINE.zip      3.60 MB   revision B: 165 registry scripts,
+                                                 162 .pine, the whole pine-engine
+                                                 package (15 src + 18 test files,
+                                                 352/352), the facade, 2 harnesses
 ```
 
 The P1 inputs are also committed **uncompressed**, so a reader that cannot open a
@@ -1472,6 +1474,50 @@ non-parity parse later needs the speed, it is a benchmarked, isolated decision.
 Rows affected in the verdict table: `7.3 JSON` splits into two components —
 number text (above) and large layout blobs (`preserve_order`). Both verdicts are
 accepted.
+
+---
+
+## 12. Pine oracle, revision B (added after the builder's first report)
+
+`PARITY-PINE.zip` revision A shipped 4 engine artifacts, 165 registry scripts and
+162 `.pine` sources. That runs a script. It does not prove parity, because the
+engine **source** and its **352-test suite** were not in the archive: the P4 gate
+("165 indicators, 0 difference") had no executable oracle behind it. The verdict
+table approved `bt-pine` against a reference the builder could not run.
+
+Revision B ships the whole `pine-engine/` package unmodified from the live tree:
+
+```
+pine-engine/index.js, package.json, LICENSE, README.md, examples/
+pine-engine/src/     15 files, 10,747 lines   lexer, parser, compile, runtime,
+                                              ta, stdlib, strategy, matrix, ...
+pine-engine/test/    17 .test.js + bench.perf.js, 6,349 lines, 14 strategy fixtures
+engine/pine-engine-facade.js   chart-side facade
+harness/heavy-swap-node.cjs    streaming == one-shot, 161/161
+harness/test-pine-engine-swap.js   app-side swap checks, 33/0
+```
+
+Run it exactly as the package defines:
+
+```
+cd pine-engine
+node --test test/*.test.js
+```
+
+Measured here on 2026-12-01, Node v24, from an extraction of the shipped zip:
+**tests 352, pass 352, fail 0, 2.7 s.** That number is the P4 oracle. It is
+reproducible without the app tree.
+
+The engine is ours (v0.8.0), not vendor code, so shipping it breaks no rule. It is
+a reference to port, not a file to copy: `bt-pine` must match its outputs within
+`1e-9` relative on the same bars, and the 352 tests define the language surface
+that must survive.
+
+One correction to an earlier statement: the data-engine handoff of 2026-11-29
+says "the compute engine is finished, do not rewrite it". That is true of the
+**JavaScript** mirror, where the engine is done and 352/352. It is not a ruling
+about `bt-pine`, which is a Rust port of that finished engine. Two different
+projects, one shared oracle.
 
 
 ---
