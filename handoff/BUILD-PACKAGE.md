@@ -11,7 +11,7 @@ symbols routes), the fold contract is split into two path-pinned functions
 (section 9 of 2026-12-03-builder-answers.md), and this archive finally carries the
 normative answers document as a standalone file.
 
-Generated 2026-12-01 06:37 UTC - 11 documents + 17 vendor dumps.
+Generated 2026-12-01 12:22 UTC - 11 documents + 17 vendor dumps.
 
 
 ---
@@ -1518,6 +1518,50 @@ says "the compute engine is finished, do not rewrite it". That is true of the
 **JavaScript** mirror, where the engine is done and 352/352. It is not a ruling
 about `bt-pine`, which is a Rust port of that finished engine. Two different
 projects, one shared oracle.
+
+---
+
+## 13. The P4 gate, defined (added after the round-7 report)
+
+P4 has now been quoted three ways: "165 indicators, 0 difference" (package),
+"368 scripts" (round-7 status), "341/368 exact plot tails" (same). One definition,
+binding from here:
+
+```
+corpus unit     (registry id, tf)
+registry ids    app-local/pinets/registry.json = 165
+timeframes      the captured set only: 1, 5, 15, 60, 1D
+pairs           165 x 5 = 825, minus pairs with no bars
+no-data ids     open-interest, 24-hour-volume,
+                volume-weighted-average-price, ultimate-oscillator
+                -> reported as skipped-by-declaration, never counted as passes
+```
+
+Per pair, the comparison is:
+
+```
+bars            ONE symbol's series. Never a merged multi-symbol series: dedup by
+                t across symbols silently interleaves instruments
+points          the WHOLE series, every point. A tail is not a comparison
+tolerance       max relative difference <= 1e-9 over all finite points,
+                |a-b| <= 1e-9 * max(1,|a|,|b|)
+shape           identical series lengths and identical NaN/NA positions
+report          per pair: max abs diff, max rel diff, first divergent index
+```
+
+Scripts outside `registry.json` — recovered sources, experiments, user scripts —
+are reported separately and never enter the denominator. There is no "368": the
+gate denominator is the 165 registry ids, and it shrinks only by the declared
+no-data list.
+
+Reproducibility is part of the gate. A run that cannot be repeated on another
+machine is not evidence:
+
+```
+no absolute paths in any binary
+no silent continue: every skipped pair prints its reason
+the corpus list, the reference JSON and the diff tool ship with the result
+```
 
 
 ---
