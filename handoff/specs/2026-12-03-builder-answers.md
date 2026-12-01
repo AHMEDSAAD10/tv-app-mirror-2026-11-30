@@ -451,3 +451,52 @@ no absolute paths in any binary
 no silent continue: every skipped pair prints its reason
 the corpus list, the reference JSON and the diff tool ship with the result
 ```
+
+### 13.1 Unit and coverage — measured from the builder's own files
+
+`p4_diff.py` compares `(id, tf, plot title)`. Given his `p4-ref.json`,
+`p4-rust.jsonl` and that script, the run reproduces exactly:
+
+```
+EXACT 341   MISMATCH 13   PARSE-ERRORS 14
+```
+
+The arithmetic of the headline follows, and so does its fault:
+
+```
+341 + 13 = 354        plot-title comparisons
+368 = 354 + 14        fourteen scripts added to a count of plot series
+```
+
+A rate may not mix those units. The honest lines are:
+
+```
+plot comparisons     341/354 = 96.3%
+scripts, all plots   83 of the 92 compared
+registry coverage    83 of 165 ids (59 of the other 82 emit no plot at all)
+parse errors         14 of 162 file-backed scripts
+```
+
+Two further limits, both structural:
+
+```
+series length   both sides keep five values: the reference writes arr.slice(-5),
+                and p4_gate.rs:62 does .rev().take(5).rev(). No whole-series
+                comparison exists in these files.
+bars            p4_ref_run.js barsOf() filters by tf only, so all 19 symbols are
+                deduped by t into one series; tf=1 has 7,070 unique times against
+                5,028 for the largest single symbol. Both engines ran on the same
+                interleaved prices, so matches are real but not per-instrument.
+```
+
+Titles are a silent filter. An unnamed Rust plot is written as `""`, the JS
+reference falls back to `plotN`, and `p4_diff.py` drops the pair. Twenty-eight
+plot series left the gate this way, including aroon-oscillator, ulcer-index,
+up-down-volume and trend-strength-index. Eight `(id, tf)` records with no ref key
+were dropped too: bollinger-bars, cumulative-volume-delta, volume-delta,
+williams-fractal. A gate compares by plot index when titles differ; it does not
+drop the pair.
+
+Drawing-only ids: 59 registry ids contain no `plot()` call at all. A plot gate
+cannot cover them. They are compared on drawing objects or declared out, by
+name, in the gate line. The denominator is not 165 × 5.

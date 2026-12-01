@@ -1,125 +1,139 @@
 # Reply to the round-7 Pine report
 
-Real engine, real progress, and an artifact that cannot yet back the number it
-reports. This is a ruling on both.
+The engine work is real, and the number now reproduces exactly from your own
+files. Both are progress. The number still does not mean what the sentence says,
+and the archive still cannot build the engine that produced it. That is the
+ruling.
 
 ## 1. Accepted
 
-`bt-pine` is no longer a placeholder. The lexer, Pratt parser, per-slot history
-runtime, TA library and library-function routing are present, and the round's
-root causes are specific and credible: parse-time call-site ids, dedent detection,
-`cur_indent` poisoning, plain `( expr )` grouping, line continuation, and the
-`ta.linreg` / `ta.alma` / aroon / ulcer / up-down-volume fixes. The progression
-305 → 341 is consistent with those causes. That work stands.
-
-## 2. Rejected: the artifact does not reproduce its own claim
-
-Measured defects in `bt-pine-src.zip` (107,044 bytes, 70 entries):
+Two of the round's root causes were checked against the JS source and are correct:
 
 ```
-1  the workspace cannot build as shipped
-   bt/Cargo.toml declares members crates/bt-core and crates/bt-server;
-   neither directory is in the zip. The crate also depends on
-   bt-core = { path = "../bt-core" }, also absent.
-   A build from this archive fails before it runs a single script.
-
-2  three divergent copies of the engine, no canonical one
-   lex.rs     bt == crates, download differs
-   parse.rs   bt 32,297   crates 35,416   download 28,143
-   rt.rs      bt 30,449   crates 37,880   download 12,592
-   ta.rs      bt 32,351   crates 46,837   download 15,219
-   libs.rs    bt 7,098    crates 10,497   download 3,850
-   Nothing in the archive says which copy produced 341/368.
-
-3  the gate compares a 5-point tail, not a series
-   p4_gate.rs:62-64  p.values.iter().rev().take(5).rev()
-   A plot may diverge for 4,995 bars and pass. This is not the P4 gate.
-
-4  bars from all symbols are merged into one series per timeframe
-   p4_gate.rs:17-38  HashMap<tf, HashMap<t, bar>>, then one Vec<Bar> per tf.
-   With 19 symbols in the fixture the engine is fed an interleaved chimera and
-   dedup by t keeps whichever symbol was read first. Whatever this proves, it is
-   not parity on a symbol's bars.
-
-5  a hardcoded absolute path decides which corpus runs
-   p4_gate.rs:41  /home/z/my-project/tv-app-mirror-2026-11-30/app-local/pinets/registry.json
-   It cannot run on any other machine.
-
-6  three silent exits
-   p4_gate.rs:50  missing .pine -> continue, no record
-   p4_gate.rs:59  empty plots -> continue, no record
-   p4_gate.rs:45  four ids skipped by name
-   The denominator 368 therefore includes and excludes scripts by accident.
-
-7  two of the five captured timeframes
-   p4_gate.rs:55  ["1", "5"]; the fixtures also carry 15, 60 and 1D.
-
-8  no reference data, no diff tool, no corpus list, no tests
-   The zip has 16 [[bin]] entries, of which 13 are single-purpose debug probes,
-   and nothing that lets a second machine reproduce 341/368.
+per-site machine keys   site.js: "A 'site' is one syntactic call location" —
+                        state is per AST call node, not per call text. Your
+                        parse-time sid is the same model.
+Pine int division       compile.js:66 int-ness inference; INT_RETURNING includes
+                        ta.highestbars; libraries.js:51 uses the library form
+                        `100 * (length + ta.highestbars(high, length)) / length`,
+                        so int/int truncates. The -72/-79 integers are real.
 ```
 
-## 3. The number
-
-`341/368` is 92.7% of an undefined denominator, on 5-point tails, on merged
-multi-symbol bars, from an archive that does not compile. It is a useful
-prototype signal. It is not P4 status, and it cannot be entered in the gate log.
-
-Two of the remaining classes are also not equal in size:
+The reference is genuine, not fabricated. Run against the same fixture bars, the
+JS engine here reproduces your tails exactly:
 
 ```
-14 parse errors     the language surface is not complete. Non-negotiable P4 item.
-13 value mismatches  library-function porting; same pattern as this round's wins
+volatility-stop  tf=1  9.166366014813937, 9.173697714073239, ...   identical
+aroon-oscillator tf=1  -72, -79, -78, -78, -71                     identical
+relative-strength-index tf=1  55.99442804581968, 59.671930893384804, ...  identical
 ```
 
-The gate stays at zero. The package has never accepted "mostly".
+Dedent detection, `cur_indent` poisoning, plain `( expr )` grouping, line
+continuation and the `ta.linreg` / `ta.alma` / ulcer / up-down-volume fixes are
+not contradicted by anything in the archive. That work stands.
 
-## 4. What the package now says, so this cannot drift again
+One wording correction: a value within `1e-9` relative is "in tolerance", not
+"bit-exact". Your own ALMA note says bar 2 differs by 1e-15. Say `1e-9` and the
+claim is defensible; say "bit-exact" and one last-ulp difference falsifies it.
 
-`builder-answers.md` §13 defines P4 in one place:
+## 2. The number reproduces; its unit does not
+
+Given `p4-ref.json`, `p4-rust.jsonl` and `p4_diff.py`, the run reproduces here
+exactly:
 
 ```
-corpus      165 registry ids x captured tfs {1,5,15,60,1D}
-no-data     open-interest, 24-hour-volume, volume-weighted-average-price,
-            ultimate-oscillator -> skipped-by-declaration, never passes
-per pair    one symbol's bars, whole series, every point
-tolerance   |a-b| <= 1e-9 * max(1,|a|,|b|)
-shape       identical lengths, identical NaN/NA positions
-report      max abs diff, max rel diff, first divergent index
-extra       scripts outside registry.json are reported separately, never
-            inside the denominator
+EXACT: 341  MISMATCH: 13  PARSE-ERRORS: 14
 ```
 
-This supersedes both "368" and "165 indicators, 0 difference" as written. §13 is
-the gate.
+Then the arithmetic of the headline shows the fault:
 
-## 5. What to send next
+```
+341 + 13 = 354       plot-title comparisons
+368 = 354 + 14       fourteen scripts added to a count of plot series
+```
 
-Priority is unchanged: P1 is the next gate, not P4. P4 may continue in parallel,
-but nothing in it is accepted until the artifact reproduces.
+Your round-4 report confirms the change: 117 exact + 219 mismatched = 336, a
+count of comparisons. Round 7 keeps the comparison count and adds the scripts
+that could not be compared. Those are different units. A rate may not mix them.
+
+The honest lines for the same files:
+
+```
+plot comparisons     341/354 = 96.3%   (was reported as 92.7%)
+scripts, all plots   83 of the 92 compared; 9 scripts fail at least one plot
+registry coverage    83 of 165 ids = 50.3%
+parse errors         14 of 162 file-backed scripts = 8.6%
+```
+
+## 3. Where comparisons vanish
+
+`p4_diff.py` drops a pair in three places without printing it:
+
+```
+title not in ref     28 plot series dropped. An unnamed Rust plot is written
+                     as "", the JS reference falls back to plotN, so the pair
+                     never compares. Lost this way: aroon-oscillator,
+                     ulcer-index, up-down-volume, trend-strength-index,
+                     stochastic-momentum-index, advance-decline-ratio,
+                     rob-booker-ziv-ghost-pivots, rsi-divergence-indicator.
+key not in ref       8 (id, tf) records dropped: bollinger-bars,
+                     cumulative-volume-delta, volume-delta, williams-fractal.
+key not in rust      6 ref ids never ran; all six are in your parse-error list.
+```
+
+So 341/354 is measured on the subset whose titles happen to agree. That subset
+is biased: the scripts with the least faithful plotting are the ones most likely
+to disappear. A gate compares by plot index when titles differ.
+
+## 4. The archive still cannot build the run
+
+`bt-full-build (1).zip` has `bt-core` and `bt-server`, so on the surface it is
+the buildable tree. By hash, its engine is the old one:
+
+```
+bt/crates/bt-pine/src/parse.rs  28,143  == download/bt-pine-src copy
+                                != bt/ 32,297
+                                != crates/ 35,416
+lex.rs   5,481  rt.rs 12,592  ta.rs 15,219  libs.rs 3,850   all download copies
+```
+
+The engine that produced 341 exists only in `bt-pine-src.zip`, where `bt-core`
+and `bt-server` are absent. No archive contains both. Three manifests disagree on
+the binary set: 9, 15 and 16 `[[bin]]`.
+
+Also: `p4_diff.py`, `p4_ref_run.js` and `js_series_probe.mjs` hardcode
+`/home/z/my-project/...`. The `p4-gate` and `probe4` binaries are ELF x86-64 and
+cannot run here.
+
+## 5. The gate, and what to send
+
+`builder-answers.md` §13 defines P4; §13.1 now records the unit, the five-value
+reference, the title drop and the drawing-only ids measured above.
 
 Send, in this order:
 
 ```
-1  ONE canonical tree. Delete bt/ and download/. Ship the workspace with bt-core
-   present as a stub (Bar type + nothing else) or drop the dependency. The crate
-   must cargo build on a clean machine with no path outside the zip.
+1  ONE canonical tree: the engine that produced 341, plus bt-core present as a
+   stub (Bar type only) or the dependency dropped, plus bt-server if it still
+   compiles. One Cargo.toml. Delete the two older copies. `cargo build` from a
+   clean extraction, no path outside the zip.
 
-2  p4_gate rewritten to §13: registry path as argv, no absolute paths, per-symbol
-   bars, full series, 1e-9 relative, NaN-aware, every skip printed with a reason,
-   no silent continue.
+2  the gate to §13: registry path as argv, one symbol's bars per run, the whole
+   series, 1e-9 relative, NaN-aware, compare plots by index when titles differ,
+   print every skip with a reason, never add scripts to a comparison count.
 
-3  the reproducibility set: corpus list (ids x tf), p4_ref.json, the diff tool,
-   and the exact command line + toolchain that produced the run.
+3  the reproducibility set inside the zip: corpus list, p4_ref.json,
+   p4-rust.jsonl, p4_diff.py, and the exact command line and toolchain.
 
-4  the gate line, in this shape:
+4  the gate line, in two units, not one:
 
-     P4  scripts 161/161 runnable   pairs N/N   mismatched 0   max rel diff ...
-         parse errors 0   no-data skipped 4 (declared)
+     P4 plots 341/354 exact (96.3%)   scripts 83/92 all-plot
+        registry 83/165 ids   parse errors 14   drawing-only ids declared N
 
-5  then P1, which is still open: serializer with ECMAScript float text (ryu-js),
-   fold_time 0 mismatched, fold_index first base bar t, re-export 7,418,441 bytes.
+5  then P1, still open: ryu-js serializer, fold_time 0 mismatched, fold_index
+   first base bar t, re-export 7,418,441 bytes.
 ```
 
 The 13 mismatches and 14 parse errors come with names, not counts. A count cannot
-be debugged.
+be debugged. The 28 dropped pairs and 8 dropped records are the cheapest next
+evidence: they show whether 96.3% survives a complete comparison.
